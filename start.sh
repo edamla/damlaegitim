@@ -34,7 +34,7 @@ case "$DAMLA_DATA_IMPORT" in
   always) run_import=true ;;
   never) run_import=false ;;
   auto)
-    if [ ! -f "assets/data/okullar.json" ] && [ -f "${DAMLA_SITE_ZIP:-$ROOT/../data/data/zip/damla_site.zip}" ]; then
+    if [ ! -d "assets/data/okullar" ] && [ -f "${DAMLA_SITE_ZIP:-$ROOT/../data/data/zip/damla_site.zip}" ]; then
       run_import=true
     fi
     ;;
@@ -46,8 +46,8 @@ esac
 if [ "$run_import" = true ] && [ -f "scripts/import_site_data.sh" ]; then
   sh scripts/import_site_data.sh
   echo ""
-elif [ ! -f "assets/data/okullar.json" ] && [ "$DAMLA_DATA_IMPORT" != "never" ]; then
-  echo "Uyarı: /ogretmen ve /okullar için site verisi yok. DAMLA_SITE_ZIP=... sh scripts/import_site_data.sh" >&2
+elif [ ! -d "assets/data/okullar" ] && [ "$DAMLA_DATA_IMPORT" != "never" ]; then
+  echo "Uyarı: /ogretmen ve /kitapla-buyuyen-siniflar için okul verisi yok. DAMLA_SITE_ZIP=... sh scripts/import_site_data.sh" >&2
   echo ""
 fi
 

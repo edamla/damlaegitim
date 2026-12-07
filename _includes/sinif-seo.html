@@ -7,7 +7,7 @@
 {% capture sinif_seo_description %}
 {% if grade_num == 0 %}Damla Okul okul öncesi yayınları{% else %}Damla Okul {{ grade_label }} yayınları{% endif %}{% if education_books.size > 0 %}: {{ education_books.size }} eğitim seti{% endif %}{% if story_books.size > 0 %}{% if education_books.size > 0 %},{% endif %} {{ story_books.size }} hikaye kitabı{% endif %}. Yeni Maarif Modeli uyumlu okul materyalleri.
 {% endcapture %}
-{% assign sinif_seo_description = sinif_seo_description | strip | strip_newlines | truncate: 155, "…" %}
+{% assign sinif_seo_description = sinif_seo_description | strip | normalize_whitespace | truncate: 155, "…" %}
 {% assign sinif_canonical = grade_page_url %}
 <title>{{ page.title }} | {{ site.name }}</title>
 <meta name="description" content="{{ sinif_seo_description | xml_escape }}" />

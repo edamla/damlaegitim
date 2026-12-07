@@ -3,12 +3,12 @@
   var TOTAL_STEPS = 4;
   var STEP_LABELS = ['Branş', 'Sınıf', 'İletişim', 'Gönder'];
 
-  var config = { submitUrl: '', recaptchaSiteKey: '', okullarUrl: '' };
+  var config = { submitUrl: '', recaptchaSiteKey: '', okullarBase: '' };
   var recaptchaWidgetId = null;
   var recaptchaRetryCount = 0;
   var adresIlIlce = { iller: [] };
-  var okullarData = null;
-  var okullarFetchPromise = null;
+  var okullarByIl = {};
+  var schoolRequestId = 0;
   var citySelectInitialized = false;
 
   var state = {
@@ -26,7 +26,7 @@
       var parsed = JSON.parse(el.textContent);
       config.submitUrl = parsed.submitUrl || '';
       config.recaptchaSiteKey = parsed.recaptchaSiteKey || '';
-      config.okullarUrl = parsed.okullarUrl || '';
+      config.okullarBase = parsed.okullarBase || '';
     } catch (e) { /* ignore */ }
   }
 
@@ -144,28 +144,22 @@
     };
   }
 
-  function loadOkullarData() {
-    if (okullarData) return Promise.resolve(okullarData);
-    if (okullarFetchPromise) return okullarFetchPromise;
-    if (!config.okullarUrl) {
-      okullarData = { iller: {} };
-      return Promise.resolve(okullarData);
-    }
-    okullarFetchPromise = fetch(config.okullarUrl)
+  /** Seçilen ilin okul listesini indirir (il başına bir kez). */
+  function loadOkullarData(ilKod) {
+    var key = String(ilKod);
+    if (okullarByIl[key]) return okullarByIl[key];
+    if (!config.okullarBase) return Promise.resolve({ ilceler: {} });
+    okullarByIl[key] = fetch(config.okullarBase + encodeURIComponent(key) + '.json')
       .then(function(res) {
-        if (!res.ok) throw new Error('okullar.json yüklenemedi');
+        if (!res.ok) throw new Error('Okul listesi yüklenemedi (il ' + key + ')');
         return res.json();
-      })
-      .then(function(data) {
-        okullarData = data || {};
-        return okullarData;
       })
       .catch(function(err) {
         console.log('Okul listesi yüklenemedi:', err);
-        okullarData = { iller: {} };
-        return okullarData;
+        delete okullarByIl[key]; // sonraki seçimde yeniden dene
+        return { ilceler: {} };
       });
-    return okullarFetchPromise;
+    return okullarByIl[key];
   }
 
   function populateSchoolList(ilKod, ilceKod, selectedSchool) {
@@ -174,6 +168,7 @@
     var hint = document.getElementById('kbs-school-hint');
     if (!schoolInput || !datalist) return;
 
+    var requestId = ++schoolRequestId;
     datalist.innerHTML = '';
     if (!ilKod || !ilceKod) {
       schoolInput.placeholder = 'Önce il ve ilçe seçin';
@@ -184,10 +179,10 @@
     schoolInput.placeholder = 'Okul arayın veya yazın…';
     if (hint) hint.textContent = 'Kurum listesi yükleniyor…';
 
-    loadOkullarData().then(function(data) {
+    loadOkullarData(ilKod).then(function(data) {
+      if (requestId !== schoolRequestId) return; // bu arada başka il/ilçe seçildi
       datalist.innerHTML = '';
-      var ilNode = data.iller && data.iller[String(ilKod)];
-      var ilceNode = ilNode && ilNode.ilceler && ilNode.ilceler[String(ilceKod)];
+      var ilceNode = data.ilceler && data.ilceler[String(ilceKod)];
       var kurumlar = (ilceNode && ilceNode.kurumlar) || [];
       kurumlar.slice().sort(function(a, b) {
         return (a.ad || '').localeCompare(b.ad || '', 'tr');

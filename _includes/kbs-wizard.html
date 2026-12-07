@@ -30,7 +30,7 @@
 <script type="application/json" id="kbs-wizard-config">{
   "submitUrl": {{ site.kbs_submit_url | default: '' | jsonify }},
   "recaptchaSiteKey": {{ site.ogretmen_recaptcha_site_key | default: '' | jsonify }},
-  "okullarUrl": {{ site.baseurl | append: '/assets/data/okullar.json' | jsonify }}
+  "okullarBase": {{ site.baseurl | append: '/assets/data/okullar/' | jsonify }}
 }</script>
 
 {% if site.ogretmen_recaptcha_site_key != '' %}

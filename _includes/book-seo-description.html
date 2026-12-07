@@ -2,11 +2,11 @@
   Kitap sayfaları için otomatik meta description (GitHub Pages uyumlu Liquid).
   Bu include yalnızca description metnini çıktı olarak üretir.
 {% endcomment %}
-{% assign content_stripped = page.content | strip_html | strip_newlines | strip %}
+{% assign content_stripped = page.content | strip_html | normalize_whitespace | strip %}
 {% if page.description and page.description != "" %}
-{{ page.description | strip_newlines | truncate: 155, "…" }}
+{{ page.description | normalize_whitespace | truncate: 155, "…" }}
 {% elsif page.excerpt and page.excerpt != "" %}
-  {% assign excerpt_stripped = page.excerpt | strip_html | strip_newlines | strip %}
+  {% assign excerpt_stripped = page.excerpt | strip_html | normalize_whitespace | strip %}
   {% if excerpt_stripped.size > 10 %}
 {{ excerpt_stripped | truncate: 155, "…" }}
   {% elsif content_stripped.size > 25 %}

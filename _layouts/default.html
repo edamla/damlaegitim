@@ -13,11 +13,11 @@
     {% endunless %}
 
     {% if page.url contains '/urunler/' %}
-      {% assign content_stripped = page.content | strip_html | strip_newlines | strip %}
+      {% assign content_stripped = page.content | strip_html | normalize_whitespace | strip %}
       {% if page.description and page.description != "" %}
-        {% assign book_seo_description = page.description | strip_newlines | truncate: 155, "…" %}
+        {% assign book_seo_description = page.description | normalize_whitespace | truncate: 155, "…" %}
       {% elsif page.excerpt and page.excerpt != "" %}
-        {% assign excerpt_stripped = page.excerpt | strip_html | strip_newlines | strip %}
+        {% assign excerpt_stripped = page.excerpt | strip_html | normalize_whitespace | strip %}
         {% if excerpt_stripped.size > 10 %}
           {% assign book_seo_description = excerpt_stripped | truncate: 155, "…" %}
         {% elsif content_stripped.size > 25 %}
@@ -47,11 +47,11 @@
       {% endunless %}
       {% include book-seo-tags.html %}
     {% elsif page.url contains '/paketler/' %}
-      {% assign content_stripped = page.content | strip_html | strip_newlines | strip %}
+      {% assign content_stripped = page.content | strip_html | normalize_whitespace | strip %}
       {% if page.description and page.description != "" %}
-        {% assign book_seo_description = page.description | strip_newlines | truncate: 155, "…" %}
+        {% assign book_seo_description = page.description | normalize_whitespace | truncate: 155, "…" %}
       {% elsif page.excerpt and page.excerpt != "" %}
-        {% assign excerpt_stripped = page.excerpt | strip_html | strip_newlines | strip %}
+        {% assign excerpt_stripped = page.excerpt | strip_html | normalize_whitespace | strip %}
         {% if excerpt_stripped.size > 10 %}
           {% assign book_seo_description = excerpt_stripped | truncate: 155, "…" %}
         {% elsif content_stripped.size > 25 %}

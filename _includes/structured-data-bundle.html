@@ -11,7 +11,7 @@
   {% assign bundle_image_url = site.url | append: site.baseurl | append: '/assets/images/logo.png' %}
 {% endif %}
 {% if b.description and b.description != '' %}
-  {% assign bundle_seo_description = b.description | strip_newlines | truncate: 155, "…" %}
+  {% assign bundle_seo_description = b.description | normalize_whitespace | truncate: 155, "…" %}
 {% else %}
   {% capture bundle_seo_description %}{{ b.title }} — Damla Okul ürün paketi.{% endcapture %}
 {% endif %}

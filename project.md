@@ -2,7 +2,7 @@
 
 > **Dokümantasyon:** [README.md](README.md), [project.md](project.md) *(bu dosya)*, [design.md](design.md). Site runtime verisi: [edamla/data](https://github.com/edamla/data).
 
-Bu belge, [damlaokul.com](https://damlaokul.com) (Damla Okul) statik sitesinin teknik yapısını, dosya organizasyonunu ve geliştirme kurallarını açıklar. Stil için [design.md](design.md). Harita / wizard / TYMM runtime verisi [edamla/data](https://github.com/edamla/data) → `damla_site.zip` → `scripts/import_site_data.sh`.
+Bu belge, [damlaokul.com](https://damlaokul.com) (Damla Okul) statik sitesinin teknik yapısını, dosya organizasyonunu ve geliştirme kurallarını açıklar. Stil için [design.md](design.md). Wizard / TYMM runtime verisi [edamla/data](https://github.com/edamla/data) → `damla_site.zip` → `scripts/import_site_data.sh`.
 
 ## Genel Bakış
 
@@ -209,9 +209,7 @@ flowchart LR
 | `assets/css/ogretmen-wizard.css` | Wizard stilleri ([design.md](design.md#14-öğretmen-talep-formu-wizard)) |
 | `assets/js/book-filter.js` | TYMM filtreleri |
 | `_data/turkiye_adres_il_ilce.json` | İl / ilçe wizard embed (`damla_site.zip` import) |
-| `assets/data/okullar.json` | Wizard okul datalist (`import`) |
-| `assets/data/okullar-harita/` | `/okullar` lazy fetch (`import`) |
-| `assets/data/geodata/` | Harita sınır overlay (`import`) |
+| `assets/data/okullar/{il}.json` | Wizard okul datalist; yalnız seçilen il indirilir (`import` → `scripts/split_okullar.py`) |
 | `_data/tymm.json` | Hikâye filtre + öğretmen sihirbazı TYMM (`import`) |
 | `scripts/ogretmen-submit.gs` | Backend referansı (Workspace’te dağıtılır) |
 
@@ -254,6 +252,7 @@ Mail hatası Sheet kaydını iptal etmez.
 |-------------------|--------|
 | `UrlFetchApp… izniniz yok` | `izinleriAl` + izin ver + yeni sürüm deploy |
 | `invalid-input-secret` | `RECAPTCHA_SECRET` = gizli anahtar (site key değil) |
+| `missing_secret` | Script Properties’te `RECAPTCHA_SECRET` yok; tanımlanmadan form kabul edilmez |
 | `missing_token` | reCAPTCHA yeniden işaretle |
 | Sheet var, mail yok | `NOTIFY_EMAIL` / MailApp kotası |
 | Eski davranış | Deploy → New version |

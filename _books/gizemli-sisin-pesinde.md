@@ -2,7 +2,7 @@
 layout: book
 title:  "Gizemli Sisin Peşinde"
 description: "Maarif Modeli Türkçe ve Hayat Bilgisi Kazanımlarına Uygun Gizemli Sisin Peşinde"
-Categories: [Hikaye, İlkokul]
+categories: [Hikaye, İlkokul]
 
 # Standart Book Attributes
 ean: 9786254115806

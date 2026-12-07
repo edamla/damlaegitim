@@ -6,7 +6,7 @@
 > - [project.md](project.md) — Teknik mimari ve geliştirme kuralları
 > - [design.md](design.md) — Stil, tasarım sistemi ve UI bileşenleri
 >
-> Harita / wizard / TYMM runtime verisi: [edamla/data](https://github.com/edamla/data) → `damla_site.zip` → `sh scripts/import_site_data.sh`
+> Wizard / TYMM runtime verisi: [edamla/data](https://github.com/edamla/data) → `damla_site.zip` → `sh scripts/import_site_data.sh`
 
 [damlaokul.com](https://damlaokul.com) — Damla Yayınevi’nin okul yayınları ve eğitim materyallerini tanıtan statik web sitesi.
 
@@ -232,7 +232,7 @@ Windows Git Bash'te sıfırdan kurulum: `sh install.sh` → geliştirme: `sh sta
 _books/          Ürünler (kitap / eğitim seti)
 _catalogs/       Kataloglar
 _data/           Jekyll data (webp_manifest, dersler, anatemalar; tymm/adres import ile)
-assets/data/     Harita/wizard JSON (damla_site.zip import; Pages için repoda commit)
+assets/data/     Wizard okul listesi (il bazında JSON) (damla_site.zip import; Pages için repoda commit)
 _pages/          Statik sayfalar + search-index.json
 _layouts/        HTML şablonları
 _includes/       Ortak bileşenler (menü, kart, filtre, arama, ai-seo-crawler)

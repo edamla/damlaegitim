@@ -4,7 +4,7 @@
  *
  * Script Properties:
  *   NOTIFY_EMAIL — virgülle ayrılmış alıcılar
- *   RECAPTCHA_SECRET — reCAPTCHA v2 secret key (site key _config.yml'de)
+ *   RECAPTCHA_SECRET — ZORUNLU; reCAPTCHA v2 secret key (site key _config.yml'de). Yoksa form reddedilir.
  */
 var BASVURULAR_SHEET = 'Basvurular';
 
@@ -51,7 +51,7 @@ function doPost(e) {
 
 function verifyRecaptcha_(token) {
   var secret = PropertiesService.getScriptProperties().getProperty('RECAPTCHA_SECRET');
-  if (!secret) return { ok: true };
+  if (!secret) return { ok: false, detail: 'missing_secret' };
   if (!token) return { ok: false, detail: 'missing_token' };
   var resp = UrlFetchApp.fetch('https://www.google.com/recaptcha/api/siteverify', {
     method: 'post',
@@ -91,6 +91,11 @@ function indexOfHeader_(headers, canonicalName) {
     if (normalizeHeaderName_(headers[i]) === want) return i;
   }
   return -1;
+}
+
+/** Kullanıcı metni Sheets'te formül olarak çalışmasın: baştaki ' hücreyi düz metin yapar. */
+function safeCell_(value) {
+  return typeof value === 'string' && /^\s*[=+\-@]/.test(value) ? "'" + value : value;
 }
 
 function cellValueForHeader_(header, data) {
@@ -136,7 +141,7 @@ function appendBasvuruRow_(data) {
   var sheet = getOrCreateSheet_(BASVURULAR_SHEET, BASVURULAR_HEADERS);
   var headers = getBasvurularHeaderRow_(sheet);
   var row = headers.map(function(h) {
-    return cellValueForHeader_(h, data);
+    return safeCell_(cellValueForHeader_(h, data));
   });
   sheet.appendRow(row);
 }

@@ -38,7 +38,7 @@
 {% capture kademe_seo_description %}
 Damla Okul {{ kademe_heading | downcase }} yayınları ({{ kademe_range_label }}){% if kademe_education_count > 0 %}: {{ kademe_education_count }} eğitim seti{% endif %}{% if kademe_story_count > 0 %}{% if kademe_education_count > 0 %},{% endif %} {{ kademe_story_count }} hikaye kitabı{% endif %}. Yeni Maarif Modeli uyumlu okul materyalleri.
 {% endcapture %}
-{% assign kademe_seo_description = kademe_seo_description | strip | strip_newlines | truncate: 155, "…" %}
+{% assign kademe_seo_description = kademe_seo_description | strip | normalize_whitespace | truncate: 155, "…" %}
 <title>{{ page.title }} | {{ site.name }}</title>
 <meta name="description" content="{{ kademe_seo_description | xml_escape }}" />
 <meta property="og:title" content="{{ page.title | xml_escape }}" />

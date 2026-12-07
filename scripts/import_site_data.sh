@@ -42,7 +42,12 @@ if ! command -v unzip >/dev/null 2>&1; then
 fi
 
 echo ">>> Site veri import: $DAMLA_SITE_ZIP"
-unzip -o -q "$DAMLA_SITE_ZIP" -d "$ROOT"
+# Okul haritası siteden kaldırıldı; zip içindeki harita verisi alınmaz
+unzip -o -q "$DAMLA_SITE_ZIP" -d "$ROOT" -x "assets/data/geodata/*" "assets/data/okullar-harita/*"
+
+# Okul listesini illere böl (formlar yalnız seçilen ili indirir)
+if command -v python3 >/dev/null 2>&1; then PY=python3; else PY=python; fi
+"$PY" scripts/split_okullar.py
 
 cleanup_stale
 echo "Import tamamlandı (_data/turkiye_adres_il_ilce.json, _data/tymm.json, assets/data/)."
