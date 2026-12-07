@@ -89,6 +89,7 @@ damlaegitim/
 │   │   ├── fontawesome-all.min.css
 │   │   ├── ogretmen-wizard.css   # Öğretmen talep formu (/ogretmen)
 │   │   ├── curriculum-browse.css # /anatemalar, /degerler, /egilimler, /beceriler
+│   │   ├── kbs.css               # Kitapla Büyüyen Sınıflar
 │   │   └── oku360.css            # Oku360 tanıtım (/oku360)
 │   ├── fonts/
 │   │   ├── fontawesome/          # Font Awesome 5.15.4 webfonts (tam paket)
@@ -279,6 +280,7 @@ Yerel test: `sh start.sh` → `http://localhost:4000/ogretmen` (reCAPTCHA admin�
 | `_pages/kitapla-buyuten-siniflar.html` | Proje içeriği + `{% include kbs-wizard.html %}` |
 | `_includes/kbs-wizard.html` | Wizard iskeleti, config JSON, reCAPTCHA |
 | `_includes/kbs-wizard/step-*.html` | 4 adım UI |
+| `assets/css/kbs.css` | Sayfa stili: kitap ağacı (SVG + `assets/images/kbs/kitap-1…9.webp`, 200×310), sayılar, adımlar, sınıf fotoğrafı (`sinif.webp`; `damlayayinevi` gönderisinden). "Son çekilişler" Behold akışından gelir (metninde "çekiliş" veya proje adı geçen en yeni 3 gönderi); elle güncellenmez |
 | `assets/js/kbs-wizard.js` | State, validasyon, gönderim |
 | `assets/css/ogretmen-wizard.css` | Paylaşılan wizard stilleri + çoklu seçim |
 | `scripts/kbs-submit.gs` | Backend referansı |

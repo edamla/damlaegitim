@@ -106,6 +106,7 @@
     grid.querySelectorAll('[data-value]').forEach(function(btn) {
       var val = btn.dataset.value;
       btn.classList.toggle('is-selected', selectedValues.indexOf(val) >= 0);
+      btn.setAttribute('aria-pressed', String(selectedValues.indexOf(val) >= 0));
     });
   }
 
@@ -656,6 +657,7 @@
       if (!btn) return;
       toggleMultiValue(state[stateKey], btn.dataset.value);
       btn.classList.toggle('is-selected', state[stateKey].indexOf(btn.dataset.value) >= 0);
+      btn.setAttribute('aria-pressed', String(state[stateKey].indexOf(btn.dataset.value) >= 0));
       saveState();
     });
   }

@@ -1,10 +1,10 @@
 <div class="ogretmen-wizard__panel" data-step="2" id="kbs-step-2">
   <h2 class="h4 mb-3">2. Sınıf seviyesi</h2>
   <p class="text-muted mb-3">Sınıf öğretmeni olduğunuz sınıfın seviyesi nedir? Birden fazla seçebilirsiniz.</p>
-  <div class="ogretmen-wizard__grade-grid" id="kbs-grade-grid" role="group" aria-label="Sınıf seviyesi seçimi">
-    {% for g in (1..8) %}
-    <button type="button" class="ogretmen-wizard__grade-btn ogretmen-wizard__choice-btn" data-value="{{ g }}. Sınıf">{{ g }}. Sınıf</button>
-    {% endfor %}
-    <button type="button" class="ogretmen-wizard__grade-btn ogretmen-wizard__choice-btn" data-value="Okul Öncesi">Okul Öncesi</button>
+  {% comment %} Görünüm grade-picker.html ile aynı; burada çoklu seçim var ve değerler e-tabloya yazıldığı gibi kalmalı (data-value) {% endcomment %}
+  <div class="grade-picker" id="kbs-grade-grid" role="group" aria-label="Sınıf seviyesi seçimi">
+    <div class="grade-picker__group" style="--n:1"><span class="grade-picker__label" aria-hidden="true">Okul ö.</span><button type="button" class="ogretmen-wizard__choice-btn grade-box" data-value="Okul Öncesi" aria-label="Okul öncesi">OÖ</button></div>
+    <div class="grade-picker__group" style="--n:4"><span class="grade-picker__label" aria-hidden="true">İlkokul</span>{% for g in (1..4) %}<button type="button" class="ogretmen-wizard__choice-btn grade-box" data-value="{{ g }}. Sınıf" aria-label="{{ g }}. sınıf">{{ g }}</button>{% endfor %}</div>
+    <div class="grade-picker__group" style="--n:4"><span class="grade-picker__label" aria-hidden="true">Ortaokul</span>{% for g in (5..8) %}<button type="button" class="ogretmen-wizard__choice-btn grade-box" data-value="{{ g }}. Sınıf" aria-label="{{ g }}. sınıf">{{ g }}</button>{% endfor %}</div>
   </div>
 </div>
