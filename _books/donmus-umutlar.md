@@ -36,8 +36,8 @@ youtube:
 # For adding excerpt add <!--more--> and break the line
 ---
 1914 yılının o dondurucu kışında, Allahuekber Dağları’nın zirvesinde yazılan acı
-dolu bir kahramanlık ve hüzün destanı... İttihat ve Terakki yönetiminin hayalpe-
-rest planları arasına sıkışan, düşmandan ziyade amansız dondurucu soğukla
+dolu bir kahramanlık ve hüzün destanı... İttihat ve Terakki yönetiminin hayalperest
+planları arasına sıkışan, düşmandan ziyade amansız dondurucu soğukla
 ve yoklukla mücadele eden on binlerce vatan evladının, Hasanların ve Ayşelerin
 yarım kalan hikâyesi.
 Sara Gürbüz Özeren, bu tarihi romanda Sarıkamış Harekâtı’nın o buz tutan

@@ -1,6 +1,7 @@
 ---
 layout: previewbook
 title:  "Hafta Sonu Ödevlerim 2. Sınıf"
+description: "2. sınıf öğrencileri için hafta sonu ödev kitabı. Örnek sayfaları sitede inceleyebilirsiniz."
 categories: [Eğitim, İlkokul]
 
 # Standart Book Attributes

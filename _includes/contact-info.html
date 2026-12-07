@@ -22,22 +22,9 @@
   {% endif %}
 </div>
 {% else %}
-<div class="contact-info contact-info--page">
-  {% if site.contact_address %}
-  <h5>Adres</h5>
-  <p class="contact-info__item">{{ site.contact_address }}</p>
-  {% endif %}
-  {% if site.contact_phone %}
-  <h5>Telefon</h5>
-  <p class="contact-info__item">
-    <a href="{{ site.contact_phone_href }}">{{ site.contact_phone }}</a>
-  </p>
-  {% endif %}
-  {% if site.contact_email %}
-  <h5>E-posta</h5>
-  <p class="contact-info__item">
-    <a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a>
-  </p>
-  {% endif %}
+<div class="contact-cards">
+  {% if site.contact_phone %}<a class="contact-card" href="{{ site.contact_phone_href }}"><i class="fas fa-phone-alt" aria-hidden="true"></i><span><small>Telefon</small><strong>{{ site.contact_phone }}</strong></span></a>{% endif %}
+  {% if site.contact_email %}<a class="contact-card" href="mailto:{{ site.contact_email }}"><i class="fas fa-envelope" aria-hidden="true"></i><span><small>E-posta</small><strong>{{ site.contact_email }}</strong></span></a>{% endif %}
+  {% if site.contact_address %}<div class="contact-card"><i class="fas fa-map-marker-alt" aria-hidden="true"></i><span><small>Adres</small><strong>{{ site.contact_address }}</strong></span></div>{% endif %}
 </div>
 {% endif %}

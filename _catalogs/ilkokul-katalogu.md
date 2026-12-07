@@ -1,6 +1,7 @@
 ---
 layout: catalog
 title:  "İlkokul Çocuk Edebiyatı Kataloğu"
+description: "Damla Okul İlkokul Çocuk Edebiyatı Kataloğu: 1–4. sınıf hikâye kitaplarını çevrim içi sayfalayarak inceleyin."
 
 
 publisher: damlapublishing

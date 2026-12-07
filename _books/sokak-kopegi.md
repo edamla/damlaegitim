@@ -37,8 +37,8 @@ youtube:
 ---
 Annesini kaybetmenin ağır yükünü omuzlayan Yüksel ve babasının hayattaki en
 büyük arzusu, başlarını sokabilecekleri sıcak bir yuvaya kavuşmaktır. Harabeye
-dönmüş arsaların arasında, yaşam mücadelesi veren bu iki yalnız kalbe beklen-
-medik bir dost katılır: ürkek ama sadık bir sokak köpeği. Kendi acılarını bir kenara
+dönmüş arsaların arasında, yaşam mücadelesi veren bu iki yalnız kalbe beklenmedik
+bir dost katılır: ürkek ama sadık bir sokak köpeği. Kendi acılarını bir kenara
 bırakıp bu sessiz dosta kucak açan Yüksel, sevginin sadece insanlara değil;
 yeryüzündeki tüm canlılara duyulduğunda mucizeler yarattığını keşfedecektir.
 Sokak Köpeği, umudun ve merhametin sokak aralarından yeşerdiği sımsıcak

@@ -35,15 +35,15 @@ youtube:
 
 # For adding excerpt add <!--more--> and break the line
 ---
-Napolyon’un yenilmez orduları Rusya sınırlarına dayanırken, koca bir impara-
-torluk hem savaş meydanlarında hem de lüks balo salonlarında kendi kaderiyle
+Napolyon’un yenilmez orduları Rusya sınırlarına dayanırken, koca bir imparatorluk
+hem savaş meydanlarında hem de lüks balo salonlarında kendi kaderiyle
 yüzleşiyor! Aristokrasinin parıltılı dünyasından köylülerin zorlu yaşamlarına
 uzanan bu devasa panoramada; hayatın anlamını arayan idealist Pierre, büyük
 bir aşkın eşiğindeki zarif Nataşa ve savaşın soğuk gerçeğiyle çarpışan Prens
 Andrey’in yolları kesişiyor.
 Lev Tolstoy, insan ruhunun en karanlık ve en aydınlık köşelerini eşsiz bir dehayla
-resmederken, tarihin akışını sadece kralların değil, sıradan insanların da belirle-
-yebildiğini gözler önüne seriyor.
+resmederken, tarihin akışını sadece kralların değil, sıradan insanların da belirleyebildiğini
+gözler önüne seriyor.
 Aşkın, ihanetin, onurun ve varoluşun destanı olan Savaş ve Barış, edebiyat
 tarihinin tartışmasız en büyük zirvesi!
 

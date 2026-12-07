@@ -4,6 +4,8 @@ description: "Okulunuz için Damla Okul programı teklifi isteyin. Talebiniz 48 
 layout: page
 permalink: "/teklif"
 footer_show: true
+noindex: true # form bağlanınca (teklif_form_url) noindex ve sitemap satırlarını kaldırın
+sitemap: false
 ---
 
 <style>
@@ -23,7 +25,7 @@ footer_show: true
 
 <div class="container py-4">
   <section class="teklif-hero">
-    <h1 class="display-6">Okul Programı Teklif Talebi</h1>
+    <h2 class="display-6">Okul Programı Teklif Talebi</h2>
     <p class="lead text-muted mb-0">
       Okulunuz veya sınıfınız için Damla Okul programı (eğitim seti + hikaye + öğretmen desteği) hakkında teklif almak için formu doldurun.
       Talebiniz yetkili bayimize iletilir; <strong>iş günü içinde 48 saat</strong> içinde sizinle iletişime geçilir.

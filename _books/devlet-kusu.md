@@ -36,8 +36,8 @@ youtube:
 # For adding excerpt add <!--more--> and break the line
 ---
 İstanbul’un kıyısında, yoksulluğun kol gezdiği dar sokaklarda yaşayan Cemil ve
-ailesi için hayat, her gün yeniden verilmesi gereken zorlu bir sınavdır. İşsiz ba-
-bası Remzi ve çaresiz annesi Dürdane ile birlikte bir gecekondunun karanlığında
+ailesi için hayat, her gün yeniden verilmesi gereken zorlu bir sınavdır. İşsiz babası
+Remzi ve çaresiz annesi Dürdane ile birlikte bir gecekondunun karanlığında
 hayata tutunmaya çalışan bu ailenin kaderi, başlarına konan beklenmedik bir
 “devlet kuşu” ile tamamen değişir. Ancak paranın, yeni işlerin ve lüksün getirdiği
 o parıltılı dünya; aileyi kıskançlıkların, kurnazlıkların ve yepyeni sorumlulukların

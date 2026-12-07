@@ -40,7 +40,7 @@ Trafik canavarının sokaklarda kol gezdiği bir şehirde, kuralları hiçe saya
 karşı amansız bir mücadele... Ersin ve Hilal, polis okulunun ideallerle dolu iki
 genç öğrencisidir. Kendi canlarını tehlikeye atma pahasına, yaya ve araç trafiğini
 düzene sokmak için zekâ dolu planlar geliştirirler.
-O Canavarı Yakala, sadece trafik kurallarını değil, toplumsal duyarlılığı ve yaşa-
-mın ne denli pamuk ipliğine bağlı olduğunu hatırlatan aksiyon dolu bir serüven.
+O Canavarı Yakala, sadece trafik kurallarını değil, toplumsal duyarlılığı ve yaşamın
+ne denli pamuk ipliğine bağlı olduğunu hatırlatan aksiyon dolu bir serüven.
 
 <!--more-->

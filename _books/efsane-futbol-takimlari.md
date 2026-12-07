@@ -35,13 +35,13 @@ youtube:
 
 # For adding excerpt add <!--more--> and break the line
 ---
-Zaman makinesi Ertuğrul ile geçmişin derinliklerine dalıp, Türk futbolunun te-
-mellerinin atıldığı o görkemli yıllara tanıklık etmeye hazır mısınız? Türkiye’nin
+Zaman makinesi Ertuğrul ile geçmişin derinliklerine dalıp, Türk futbolunun temellerinin
+atıldığı o görkemli yıllara tanıklık etmeye hazır mısınız? Türkiye’nin
 ilk spor kulübü Beşiktaş’ın kırmızı beyazdan siyah beyaza dönen hüzünlü forma
 hikâyesi... Galatasaray’ın göğsümüzü kabartan Avrupa zaferleri... Ve yıl 1923;
 İstanbul işgal altındayken, Fenerbahçe’nin işgalci General Harrington’ın takımı
 karşısında aldığı efsanevi galibiyet!
-Sadece bir spor müsabakasını değil, bir milletin “Biz buradayız, ayaktayız!” haykı-
-rışını anlatan bu kitap; sporun birleştirici ve iyileştirici gücünü gözler önüne seriyor.
+Sadece bir spor müsabakasını değil, bir milletin “Biz buradayız, ayaktayız!” haykırışını
+anlatan bu kitap; sporun birleştirici ve iyileştirici gücünü gözler önüne seriyor.
 
 <!--more-->

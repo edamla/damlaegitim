@@ -1,6 +1,7 @@
 ---
 layout: previewbook
 title:  "Cankurtaran Denemeler Fen Bilimleri 8. Sınıf"
+description: "8. sınıf öğrencileri için fen bilimleri deneme kitabı. Örnek sayfaları sitede inceleyebilirsiniz."
 categories: [Eğitim, Ortaokul]
 
 # Standart Book Attributes

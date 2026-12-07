@@ -1,0 +1,28 @@
+---
+title: "Temaya Göre Hikâye Kitapları"
+description: "Hikâye kitaplarını tema ve değere göre bulun. Konuyu seçin, kitapları sınıfa göre süzün ve öğretmen listenize ekleyin."
+layout: default
+permalink: "/temalar"
+sitemap:
+  priority: 0.8
+  changefreq: monthly
+---
+<div class="container">
+  <header class="page-header">
+    <h1>{{ page.title }}</h1>
+    <p>Derste işleyeceğiniz konuyu seçin; uygun kitapları sınıfa göre süzün ve listenize ekleyin.</p>
+  </header>
+  {% assign alanlar = "anatema,degerler" | split: "," %}
+  {% for alan in alanlar %}
+  <section class="mb-5" aria-labelledby="tema-{{ alan }}">
+    <h2 id="tema-{{ alan }}">{% if alan == "anatema" %}Temalar{% else %}Değerler{% endif %}</h2>
+    <ul class="tema-grid">
+      {% assign temalar = site.data.temalar | where: "alan", alan %}
+      {% for t in temalar %}{% assign n = 0 %}{% for b in site.books %}{% if b[alan] contains t.ad %}{% assign n = n | plus: 1 %}{% endif %}{% endfor %}
+      <li><a class="tema-card" href="{{ site.baseurl }}/temalar/{{ t.slug }}"><strong>{{ t.ad }}</strong><span>{{ n }} kitap</span></a></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+  <p class="text-muted">Daha ayrıntılı süzmek için: <a href="{{ site.baseurl }}/anatemalar">Anatemalar</a>, <a href="{{ site.baseurl }}/degerler">Değerler</a>, <a href="{{ site.baseurl }}/egilimler">Eğilimler</a>, <a href="{{ site.baseurl }}/beceriler">Beceriler</a>.</p>
+</div>

@@ -24,14 +24,18 @@
 {% assign kademe_book_count = 0 %}
 {% assign kademe_education_count = 0 %}
 {% assign kademe_story_count = 0 %}
-{% for g in kademe_grade_list %}
-  {% assign gn = g | plus: 0 %}
-  {% assign gb = site.books | where_exp: "b", "b.grades contains gn" %}
-  {% assign eb = gb | where_exp: "b", "b.genre == 'education'" %}
-  {% assign sb = gb | where_exp: "b", "b.genre == 'story'" %}
-  {% assign kademe_book_count = kademe_book_count | plus: gb.size %}
-  {% assign kademe_education_count = kademe_education_count | plus: eb.size %}
-  {% assign kademe_story_count = kademe_story_count | plus: sb.size %}
+{% comment %} Birden çok sınıfa ait kitap bir kez sayılır {% endcomment %}
+{% for b in site.books %}
+  {% assign in_kademe = false %}
+  {% for g in kademe_grade_list %}
+    {% assign gn = g | plus: 0 %}
+    {% if b.grades contains gn %}{% assign in_kademe = true %}{% break %}{% endif %}
+  {% endfor %}
+  {% if in_kademe %}
+    {% assign kademe_book_count = kademe_book_count | plus: 1 %}
+    {% if b.genre == 'education' %}{% assign kademe_education_count = kademe_education_count | plus: 1 %}{% endif %}
+    {% if b.genre == 'story' %}{% assign kademe_story_count = kademe_story_count | plus: 1 %}{% endif %}
+  {% endif %}
 {% endfor %}
 {% assign kademe_page_url = site.url | append: site.baseurl | append: page.url %}
 {% unless include.data_only %}

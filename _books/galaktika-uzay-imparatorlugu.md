@@ -38,8 +38,8 @@ youtube:
 Andromeda Galaksisi’nin kalbinde, sayısız gezegene hükmeden devasa Galaktika
 Uzay İmparatorluğu... Adaletli İmparator Seta’nın ani ölümüyle bu kusursuz düzen
 yerini derin bir kaosa ve iktidar savaşına bırakır. Güç hırsıyla yanıp tutuşan ve
-sürgüne gönderilen zalim Zegar, intikam ateşiyle tüm galaksiyi karanlığa sürük-
-leyecek şeytani bir planı devreye sokar. Artık barışı yeniden tesis etmek ve bu
+sürgüne gönderilen zalim Zegar, intikam ateşiyle tüm galaksiyi karanlığa sürükleyecek
+şeytani bir planı devreye sokar. Artık barışı yeniden tesis etmek ve bu
 amansız haini durdurmak, Galaktika’nın cesur yöneticilerine ve ordusuna kalmıştır.
 Galaktika, ihanetin, aklın ve destansı uzay savaşlarının nefes kesen öyküsünü
 sunuyor.

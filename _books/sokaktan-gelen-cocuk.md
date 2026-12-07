@@ -35,8 +35,8 @@ youtube:
 
 # For adding excerpt add <!--more--> and break the line
 ---
-Henüz on bir yaşındayken en güvendiği limanlardan, anne ve babasından ko-
-parılan Murat, kendini acımasız sokakların dondurucu yüzüyle baş başa bulur.
+Henüz on bir yaşındayken en güvendiği limanlardan, anne ve babasından koparılan
+Murat, kendini acımasız sokakların dondurucu yüzüyle baş başa bulur.
 Yardımsever bir polisin uzattığı şefkatli elle, köhne bir dükkânda kunduracı çırağı
 olarak hayata tutunmaya çalışan bu küçük çocuk; rutubetli duvarların arasında
 en çetin hayat derslerini alacaktır. Şehrin tüm karanlığına ve yoksulluğun getirdiği

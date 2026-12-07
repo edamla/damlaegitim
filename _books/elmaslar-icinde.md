@@ -37,8 +37,8 @@ youtube:
 ---
 Cingöz Recai’nin gözü bu kez paha biçilemez elmaslarda! Sıradan hırsızlıklarla
 yetinmeyen, yalnızca haksız kazanç sağlayanları hedefine oturtan “iyilik abidesi”
-hırsızımız, İstanbul’un en gösterişli mekânlarında kusursuz bir kaçış planı tasar-
-lıyor. Başkomiser Mehmed Rıza ile arasındaki o ezeli rekabet ve gizli saygı, bu
+hırsızımız, İstanbul’un en gösterişli mekânlarında kusursuz bir kaçış planı tasarlıyor.
+Başkomiser Mehmed Rıza ile arasındaki o ezeli rekabet ve gizli saygı, bu
 elmas soygunuyla yepyeni bir boyuta taşınıyor.
 Soğukkanlılığını ve metanetini asla kaybetmeyen Cingöz, etrafındaki çember
 daralırken bile zekâsıyla bir adım önde olmayı başarabilecek mi? Akıl oyunlarının,

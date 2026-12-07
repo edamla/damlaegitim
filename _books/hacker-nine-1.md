@@ -36,8 +36,8 @@ youtube:
 # For adding excerpt add <!--more--> and break the line
 ---
 Mahalledeki gizemli şatodan gelen garip sesler, sıradan bir günü olağanüstü bir
-maceraya dönüştürüyor! Kodlamaya meraklı Emir, şatoya adım attığında kendi-
-ni piksel piksel ayrışan, dijital bir dünyanın tam ortasında bulur. Karşısında ise
+maceraya dönüştürüyor! Kodlamaya meraklı Emir, şatoya adım attığında kendini
+piksel piksel ayrışan, dijital bir dünyanın tam ortasında bulur. Karşısında ise
 sıradan bir yaşlı teyze değil, pofuduk terlikleriyle sanal âleme hükmeden Hacker
 Nine durmaktadır! Emir’in zorlu şifreleri çözüp gerçek dünyaya dönmesi hiç de
 kolay olmayacaktır.

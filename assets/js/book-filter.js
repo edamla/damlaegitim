@@ -308,102 +308,13 @@ var BookFilter = (function() {
   };
 })();
 
-function getSelectedGrades(checkboxSelector) {
-    var selected = [];
-    document.querySelectorAll(checkboxSelector).forEach(function(checkbox) {
-        if (checkbox.checked) {
-            selected.push(checkbox.value);
-        }
-    });
-    return selected;
-}
-
-function bookMatchesGrades(bookElement, selectedGrades) {
-    if (selectedGrades.length === 0) {
-        return false;
-    }
-    var bookGrades = (bookElement.dataset.grades || '').split(',').filter(Boolean);
-    return selectedGrades.some(function(grade) {
-        return bookGrades.indexOf(grade) !== -1;
-    });
-}
-
-function getSelectedClassPrefixes(checkboxSelector, prefix) {
-    var selected = [];
-    document.querySelectorAll(checkboxSelector).forEach(function(checkbox) {
-        if (checkbox.checked) {
-            selected.push(prefix + checkbox.value);
-        }
-    });
-    return selected;
-}
-
-function bookMatchesClassPrefixes(bookElement, classPrefixes) {
-    if (classPrefixes.length === 0) {
-        return false;
-    }
-    return classPrefixes.some(function(className) {
-        return bookElement.classList.contains(className);
-    });
-}
-
-function filterBooksByGradesAndGenres(bookSelector, gradeCheckboxSelector, genreCheckboxSelector) {
-    var selectedGrades = getSelectedGrades(gradeCheckboxSelector);
-    var genres = getSelectedClassPrefixes(genreCheckboxSelector, 'genre-');
-
-    document.querySelectorAll(bookSelector).forEach(function(book) {
-        var gradeFound = bookMatchesGrades(book, selectedGrades);
-        var genreFound = bookMatchesClassPrefixes(book, genres);
-        book.style.display = (gradeFound && genreFound) ? 'block' : 'none';
-    });
-}
-
-function filterHomeBooksNav(bookSelector, sectionSelector, activeGrade, activeGenre) {
-    var kademeGrades = getKademeGrades();
-    document.querySelectorAll(bookSelector).forEach(function(book) {
-        var gradeFound;
-        if (activeGrade !== null) {
-            gradeFound = bookMatchesGrades(book, [activeGrade]);
-        } else if (kademeGrades.length > 0) {
-            gradeFound = bookMatchesGrades(book, kademeGrades);
-        } else {
-            gradeFound = true;
-        }
-        var genreFound = activeGenre === null || book.dataset.genre === activeGenre;
-        book.style.display = (gradeFound && genreFound) ? '' : 'none';
-    });
-
-    document.querySelectorAll(sectionSelector).forEach(function(section) {
-        var hasVisible = false;
-        section.querySelectorAll(bookSelector).forEach(function(book) {
-            if (book.style.display !== 'none') {
-                hasVisible = true;
-            }
-        });
-        section.style.display = hasVisible ? '' : 'none';
-    });
-}
-
-function filterBooksByGradesGenresAndMore(bookSelector, gradeCheckboxSelector, genreCheckboxSelector, categoryCheckboxSelector, publisherCheckboxSelector) {
-    var selectedGrades = getSelectedGrades(gradeCheckboxSelector);
-    var genres = getSelectedClassPrefixes(genreCheckboxSelector, 'genre-');
-    var categories = getSelectedClassPrefixes(categoryCheckboxSelector, 'cat-');
-    var publishers = getSelectedClassPrefixes(publisherCheckboxSelector, 'publisher-');
-
-    document.querySelectorAll(bookSelector).forEach(function(book) {
-        var gradeFound = bookMatchesGrades(book, selectedGrades);
-        var genreFound = bookMatchesClassPrefixes(book, genres);
-        var categoryFound = categories.length === 0 || bookMatchesClassPrefixes(book, categories);
-        var publisherFound = publishers.length === 0 || bookMatchesClassPrefixes(book, publishers);
-        book.style.display = (gradeFound && genreFound && categoryFound && publisherFound) ? 'block' : 'none';
-    });
-}
-
 // --- Anasayfa filtreleri ---
 
-var homeFilterState = { grade: null, genre: null };
+var homeFilterState = { grade: null, genre: null, theme: null };
 var homeFiltersInitialized = false;
 var syncingFromHash = false;
+var BOOK_PAGE_SIZE = 20;
+var bookLimits = {};
 
 function getKademeGrades() {
     var section = document.getElementById('books-section');
@@ -413,17 +324,6 @@ function getKademeGrades() {
     return section.dataset.kademeGrades.split(',').map(function(g) {
         return g.trim();
     }).filter(Boolean);
-}
-
-function initKademeGradeNav() {
-    var kademeGrades = getKademeGrades();
-    if (kademeGrades.length === 0) {
-        return;
-    }
-    document.querySelectorAll('.grade-nav-item').forEach(function(item) {
-        var grade = item.dataset.grade;
-        item.style.display = kademeGrades.indexOf(grade) !== -1 ? '' : 'none';
-    });
 }
 
 var GRADE_TO_SLUG = {
@@ -476,70 +376,29 @@ function normalizeSlug(raw) {
     return slug;
 }
 
-function parseFilterHash() {
-    var hash = window.location.hash.replace(/^#/, '');
-    if (!hash) {
-        return null;
-    }
-
-    var parts = hash.split('/').map(normalizeSlug).filter(Boolean);
-    if (parts.length === 0 || parts.length > 2) {
-        return null;
-    }
-
-    if (parts.length === 1) {
-        var genreOnly = SLUG_TO_GENRE[parts[0]];
-        if (genreOnly !== undefined) {
-            return { grade: null, genre: genreOnly };
-        }
-
-        var gradeOnly = SLUG_TO_GRADE[parts[0]];
-        if (gradeOnly !== undefined) {
-            return { grade: gradeOnly, genre: null };
-        }
-
-        return null;
-    }
-
-    var grade = SLUG_TO_GRADE[parts[0]];
-    if (grade === undefined) {
-        return null;
-    }
-
-    var genre = SLUG_TO_GENRE[parts[1]];
-    if (genre === undefined) {
-        return null;
-    }
-
-    return { grade: grade, genre: genre };
+function getThemeSelect() {
+    return document.getElementById('filter-theme');
 }
 
-function buildFilterHash(grade, genre) {
-    if (grade === null || grade === undefined) {
-        if (genre) {
-            var genreOnlySlug = GENRE_TO_SLUG[genre];
-            if (genreOnlySlug) {
-                return '#' + genreOnlySlug;
-            }
-        }
-        return '';
+// #5-sinif/hikaye/gizem — her parça isteğe bağlı; tanınmayan parça varsa filtre uygulanmaz
+function parseFilterHash() {
+    var parts = window.location.hash.replace(/^#/, '').split('/').map(normalizeSlug).filter(Boolean);
+    if (!parts.length) return null;
+    var select = getThemeSelect();
+    var parsed = { grade: null, genre: null, theme: null };
+    for (var i = 0; i < parts.length; i++) {
+        var part = parts[i];
+        if (SLUG_TO_GRADE[part] !== undefined) parsed.grade = SLUG_TO_GRADE[part];
+        else if (SLUG_TO_GENRE[part] !== undefined) parsed.genre = SLUG_TO_GENRE[part];
+        else if (select && /^[a-z0-9-]+$/.test(part) && select.querySelector('option[value="' + part + '"]')) parsed.theme = part;
+        else return null;
     }
+    return parsed;
+}
 
-    var gradeSlug = GRADE_TO_SLUG[grade];
-    if (!gradeSlug) {
-        return '';
-    }
-
-    if (!genre) {
-        return '#' + gradeSlug;
-    }
-
-    var genreSlug = GENRE_TO_SLUG[genre];
-    if (!genreSlug) {
-        return '#' + gradeSlug;
-    }
-
-    return '#' + gradeSlug + '/' + genreSlug;
+function buildFilterHash(state) {
+    var parts = [GRADE_TO_SLUG[state.grade], GENRE_TO_SLUG[state.genre], state.theme].filter(Boolean);
+    return parts.length ? '#' + parts.join('/') : '';
 }
 
 function updateFilterHash() {
@@ -547,108 +406,147 @@ function updateFilterHash() {
         return;
     }
 
-    var hash = buildFilterHash(homeFilterState.grade, homeFilterState.genre);
+    var hash = buildFilterHash(homeFilterState);
     var url = window.location.pathname + window.location.search + hash;
     history.replaceState(null, '', url);
 }
 
-function closeAllGradeMenus() {
-    document.querySelectorAll('.grade-nav-item').forEach(function(item) {
-        item.classList.remove('open');
-        var caret = item.querySelector('.grade-nav-caret');
-        if (caret) caret.setAttribute('aria-expanded', 'false');
-    });
-}
-
-function updateGradeLabels() {
-    document.querySelectorAll('.grade-nav-item').forEach(function(item) {
-        var labelText = item.querySelector('.grade-nav-text');
-        if (!labelText) return;
-
-        item.classList.remove('has-genre');
-        labelText.removeAttribute('data-genre-label');
-        if (item.classList.contains('active') && homeFilterState.genre) {
-            item.classList.add('has-genre');
-            labelText.setAttribute('data-genre-label', ' · ' + (homeFilterState.genre === 'education' ? 'Eğitim' : 'Hikaye'));
-        }
-        item.querySelectorAll('.grade-submenu button').forEach(function(btn) {
-            btn.classList.remove('active');
-        });
-        if (item.classList.contains('active') && homeFilterState.genre) {
-            var activeBtn = item.querySelector('.grade-submenu button[onclick*="' + homeFilterState.genre + '"]');
-            if (activeBtn) activeBtn.classList.add('active');
-        }
-    });
+function bookMatchesState(book, kademeGrades) {
+    var grades = (book.dataset.grades || '').split(',').filter(Boolean);
+    var genreOk = homeFilterState.genre === null || book.dataset.genre === homeFilterState.genre;
+    if (!genreOk) return false;
+    if (homeFilterState.theme && (book.dataset.themes || '').split(',').indexOf(homeFilterState.theme) === -1) return false;
+    if (homeFilterState.grade !== null) return grades.indexOf(homeFilterState.grade) !== -1;
+    if (kademeGrades.length) return grades.some(function(g) { return kademeGrades.indexOf(g) !== -1; });
+    return true;
 }
 
 function filterHomeBooks() {
-    filterHomeBooksNav('.listbooks-home-item', '.book-genre-group', homeFilterState.grade, homeFilterState.genre);
-    updateGradeLabels();
-}
+    var kademeGrades = getKademeGrades();
+    var total = 0;
 
-function scrollToBookResults() {
-    if (!document.getElementById('books-section')) {
-        return;
-    }
-
-    var target = null;
-    document.querySelectorAll('.book-genre-group').forEach(function(section) {
-        if (section.style.display === 'none') {
-            return;
-        }
-        if (!target) {
-            target = section.querySelector('.book-genre-heading') || section;
-        }
-    });
-
-    if (!target) {
-        return;
-    }
-
-    var nav = document.getElementById('MagicMenu');
-    var navOffset = nav ? nav.offsetHeight : 64;
-    var extraGap = 12;
-    var rect = target.getBoundingClientRect();
-
-    if (rect.top >= navOffset + extraGap && rect.top <= window.innerHeight * 0.35) {
-        return;
-    }
-
-    var top = rect.top + window.pageYOffset - navOffset - extraGap;
-    window.scrollTo({
-        top: Math.max(0, top),
-        behavior: 'smooth'
-    });
-}
-
-function applyFilterState(grade, genre, options) {
-    options = options || {};
-    homeFilterState.grade = grade;
-    homeFilterState.genre = genre;
-
-    document.querySelectorAll('.grade-nav-item').forEach(function(el) {
-        el.classList.remove('active');
-    });
-
-    if (grade !== null) {
-        var activeItem = document.querySelector('.grade-nav-item[data-grade="' + grade + '"]');
-        if (activeItem) {
-            activeItem.classList.add('active');
-        }
-    }
-
-    closeAllGradeMenus();
-    filterHomeBooks();
-
-    if ((grade !== null || genre !== null) && options.scrollToResults !== false) {
-        requestAnimationFrame(function() {
-            scrollToBookResults();
+    document.querySelectorAll('#books-section .book-genre-group').forEach(function(section) {
+        var limit = bookLimits[section.dataset.genre] || BOOK_PAGE_SIZE;
+        var matched = 0;
+        section.querySelectorAll('.listbooks-home-item').forEach(function(book) {
+            var ok = bookMatchesState(book, kademeGrades);
+            if (ok) matched += 1;
+            book.hidden = !ok || matched > limit;
         });
-    }
+        section.hidden = matched === 0;
+        total += matched;
 
-    if (options.updateHash !== false) {
-        updateFilterHash();
+        var more = section.querySelector('.load-more');
+        if (more) {
+            more.hidden = matched <= limit;
+            more.textContent = 'Daha fazla göster (' + Math.max(0, matched - limit) + ')';
+        }
+    });
+
+    var count = document.getElementById('filter-count');
+    if (count) count.textContent = (homeFilterState.grade !== null ? (homeFilterState.grade === '0' ? 'Okul öncesi' : homeFilterState.grade + '. sınıf') + ': ' : '') + total + ' kitap';
+    var empty = document.getElementById('filter-empty');
+    if (empty) empty.hidden = total > 0;
+}
+
+function updateFilterButtons() {
+    document.querySelectorAll('#books-section [data-grade]').forEach(function(btn) {
+        btn.setAttribute('aria-pressed', String((btn.dataset.grade || null) === homeFilterState.grade));
+    });
+    document.querySelectorAll('#books-section [data-genre-filter]').forEach(function(btn) {
+        btn.setAttribute('aria-pressed', String((btn.dataset.genreFilter || null) === homeFilterState.genre));
+    });
+
+    var select = getThemeSelect();
+    if (!select) return;
+    select.value = homeFilterState.theme || '';
+    select.classList.toggle('is-set', !!homeFilterState.theme);
+    // Tema yalnız hikâyelerde var; seçili sınıfta kitabı olmayan tema seçilemez
+    select.hidden = homeFilterState.genre === 'education';
+    var kademeGrades = getKademeGrades();
+    var available = {};
+    document.querySelectorAll('#books-section [data-themes]').forEach(function(book) {
+        var grades = (book.dataset.grades || '').split(',');
+        var ok = homeFilterState.grade !== null ? grades.indexOf(homeFilterState.grade) !== -1
+            : !kademeGrades.length || grades.some(function(g) { return kademeGrades.indexOf(g) !== -1; });
+        if (ok) book.dataset.themes.split(',').forEach(function(slug) { available[slug] = true; });
+    });
+    var any = false;
+    select.querySelectorAll('option').forEach(function(option) {
+        if (!option.value) return;
+        option.disabled = !available[option.value];
+        if (available[option.value]) any = true;
+    });
+    if (!any) select.hidden = true;
+}
+
+// Aşağı inince çubuk tek satıra iner. Boşalan yükseklik alt boşluğa eklenir ki liste zıplamasın
+function initCompactBar(section) {
+    var bar = section.querySelector('.filter-bar');
+    if (!bar || !bar.querySelector('.grade-picker')) return;
+    var ticking = false;
+    function measure() {
+        ticking = false;
+        var offset = parseFloat(getComputedStyle(bar).top) || 0;
+        var compact = section.getBoundingClientRect().top < offset - 24;
+        if (compact === bar.classList.contains('is-compact')) return;
+        bar.style.marginBottom = '';
+        var before = bar.offsetHeight + parseFloat(getComputedStyle(bar).marginBottom);
+        bar.classList.toggle('is-compact', compact);
+        if (compact) bar.style.marginBottom = (before - bar.offsetHeight) + 'px';
     }
+    window.addEventListener('scroll', function() {
+        if (!ticking) { ticking = true; requestAnimationFrame(measure); }
+    }, { passive: true });
+    window.addEventListener('resize', function() {
+        bar.classList.remove('is-compact');
+        bar.style.marginBottom = '';
+        measure();
+    });
+    measure();
+}
+
+// Filtre değişince liste başına dön; liste başı zaten görünüyorsa sayfayı oynatma
+function scrollToBookResults(force) {
+    var section = document.getElementById('books-section');
+    if (!section) return;
+    var nav = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) * 16;
+    var offset = window.matchMedia('(min-width: 1200px)').matches ? nav : 0;
+    var top = section.getBoundingClientRect().top;
+    if (!force && top >= offset) return;
+    window.scrollTo({ top: Math.max(0, top + window.pageYOffset - offset), behavior: 'auto' });
+}
+
+function applyFilterState(next, options) {
+    options = options || {};
+    homeFilterState = { grade: next.grade, genre: next.genre, theme: next.genre === 'education' ? null : next.theme };
+    bookLimits = {};
+
+    updateFilterButtons();
+    // Yeni sınıfta kitabı olmayan tema boş liste göstermesin
+    var select = getThemeSelect();
+    var option = select && homeFilterState.theme && select.selectedOptions[0];
+    if (option && option.disabled) {
+        homeFilterState.theme = null;
+        updateFilterButtons();
+    }
+    filterHomeBooks();
+    if (options.scrollToResults !== false) scrollToBookResults(options.forceScroll);
+    if (options.updateHash !== false) updateFilterHash();
+}
+
+function changeFilter(changes, options) {
+    applyFilterState(Object.assign({}, homeFilterState, changes), options);
+}
+
+function rememberGrade(grade) {
+    if (window.DamlaGrade) DamlaGrade.set(grade);
+}
+
+// Hatırlanan sınıf bu sayfada varsa o, yoksa null
+function rememberedGrade() {
+    var grade = window.DamlaGrade ? DamlaGrade.get() : null;
+    return grade !== null && document.querySelector('#books-section [data-grade="' + grade + '"]') ? grade : null;
 }
 
 function applyFilterFromHash() {
@@ -666,39 +564,14 @@ function applyFilterFromHash() {
         }
     }
 
+    // Bağlantıdaki filtre hatırlanan sınıftan önce gelir
     if (parsed === null) {
-        applyFilterState(null, null, { updateHash: false, scrollToResults: false });
+        applyFilterState({ grade: rememberedGrade(), genre: null, theme: null }, { updateHash: false, scrollToResults: false });
     } else {
-        applyFilterState(parsed.grade, parsed.genre, { updateHash: false, scrollToResults: true });
+        applyFilterState(parsed, { updateHash: false, forceScroll: true });
     }
 
     syncingFromHash = false;
-}
-
-function selectGrade(btn, grade) {
-    var item = btn.closest('.grade-nav-item');
-    if (item.classList.contains('active') && homeFilterState.grade === grade && homeFilterState.genre === null) {
-        applyFilterState(null, null, { scrollToResults: false });
-    } else {
-        applyFilterState(grade, null);
-    }
-}
-
-function selectGenre(btn, genre) {
-    var item = btn.closest('.grade-nav-item');
-    var grade = item.dataset.grade;
-    applyFilterState(grade, genre);
-}
-
-function toggleGradeMenu(caret, event) {
-    event.stopPropagation();
-    var item = caret.closest('.grade-nav-item');
-    var isOpen = item.classList.contains('open');
-    closeAllGradeMenus();
-    if (!isOpen) {
-        item.classList.add('open');
-        caret.setAttribute('aria-expanded', 'true');
-    }
 }
 
 function initHomeBookFilters() {
@@ -707,70 +580,50 @@ function initHomeBookFilters() {
     }
     homeFiltersInitialized = true;
 
-    document.addEventListener('click', function(event) {
-        if (!event.target.closest('.grade-nav-item')) {
-            closeAllGradeMenus();
+    var section = document.getElementById('books-section');
+    section.addEventListener('click', function(event) {
+        var gradeBtn = event.target.closest('button[data-grade]');
+        if (gradeBtn) {
+            var grade = gradeBtn.dataset.grade || null;
+            grade = homeFilterState.grade === grade ? null : grade;
+            changeFilter({ grade: grade });
+            rememberGrade(grade);
+            return;
+        }
+        var genreBtn = event.target.closest('[data-genre-filter]');
+        if (genreBtn) {
+            changeFilter({ genre: genreBtn.dataset.genreFilter || null });
+            return;
+        }
+        if (event.target.closest('[data-filter-reset]')) {
+            changeFilter({ grade: null, genre: null, theme: null });
+            rememberGrade(null);
+            return;
+        }
+        var more = event.target.closest('.load-more');
+        if (more) {
+            var group = more.closest('.book-genre-group');
+            var genre = group.dataset.genre;
+            var shown = group.querySelectorAll('.listbooks-home-item:not([hidden])').length;
+            bookLimits[genre] = (bookLimits[genre] || BOOK_PAGE_SIZE) + BOOK_PAGE_SIZE * 2;
+            filterHomeBooks();
+            var next = group.querySelectorAll('.listbooks-home-item:not([hidden]) a')[shown];
+            if (next) next.focus({ preventScroll: true });
         }
     });
 
-    if (window.matchMedia('(hover: hover)').matches) {
-        document.querySelectorAll('.grade-nav-item').forEach(function(item) {
-            item.addEventListener('mouseenter', function() {
-                closeAllGradeMenus();
-                item.classList.add('open');
-            });
-            item.addEventListener('mouseleave', function() {
-                item.classList.remove('open');
-            });
-        });
-    }
+    var select = getThemeSelect();
+    if (select) select.addEventListener('change', function() { changeFilter({ theme: select.value || null }); });
+    // Sınıf arama kutusunda değişince liste de değişsin
+    document.addEventListener('damlaokul:sinif', function() {
+        var grade = rememberedGrade();
+        if (grade !== homeFilterState.grade) changeFilter({ grade: grade }, { scrollToResults: false });
+    });
 
     window.addEventListener('hashchange', applyFilterFromHash);
-    initKademeGradeNav();
     applyFilterFromHash();
-}
-
-// --- Ürünler sayfası filtreleri ---
-
-function gradeselectall() {
-    var checkboxes = document.querySelectorAll('input.check-grade');
-    var selectAllCheckbox = document.getElementById('gradeselectall');
-    checkboxes.forEach(function(checkbox) {
-        checkbox.checked = selectAllCheckbox.checked;
-    });
-}
-
-function genreselectall() {
-    var checkboxes = document.querySelectorAll('input.check-genre');
-    var selectAllCheckbox = document.getElementById('genreselectall');
-    checkboxes.forEach(function(checkbox) {
-        checkbox.checked = selectAllCheckbox.checked;
-    });
-    filterBooks();
-}
-
-function categoryselectall() {
-    var checkboxes = document.querySelectorAll('input.check-category');
-    var selectAllCheckbox = document.getElementById('categoryselectall');
-    checkboxes.forEach(function(checkbox) {
-        checkbox.checked = selectAllCheckbox.checked;
-    });
-}
-
-function publisherselectall() {
-    var checkboxes = document.querySelectorAll('input.check-publisher');
-    var selectAllCheckbox = document.getElementById('publisherselectall');
-    checkboxes.forEach(function(checkbox) {
-        checkbox.checked = selectAllCheckbox.checked;
-    });
-}
-
-function filterBooks() {
-    filterBooksByGradesAndGenres('.listbooks-item', '.check-grade', '.check-genre');
-}
-
-function initBooksPageFilters() {
-    // Filtreler onclick ile bağlı; ek init gerekmez
+    initCompactBar(section);
+    section.classList.add('is-ready');
 }
 
 // --- Başlatma ---
@@ -781,22 +634,8 @@ function bootBookFilters() {
     }
 }
 
-function scheduleBookFilters() {
-    if ('requestIdleCallback' in window) {
-        requestIdleCallback(bootBookFilters);
-    } else {
-        setTimeout(bootBookFilters, 1);
-    }
-}
-
 if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', scheduleBookFilters);
+    document.addEventListener('DOMContentLoaded', bootBookFilters);
 } else {
-    scheduleBookFilters();
+    bootBookFilters();
 }
-
-window.addEventListener('pageshow', function(event) {
-    if (document.getElementById('books-section')) {
-        applyFilterFromHash();
-    }
-});

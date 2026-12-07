@@ -31,7 +31,7 @@
             <ul class="book-curriculum__chips" role="list">
               {% for tema in hb.anatema %}
               <li>
-                <span class="book-curriculum__chip book-curriculum__chip--anatema" aria-label="Anatema: {{ tema }}">{{ tema }}</span>
+                {% assign tp = site.data.temalar | where: "ad", tema | first %}{% if tp %}<a class="book-curriculum__chip book-curriculum__chip--anatema" href="{{ site.baseurl }}/temalar/{{ tp.slug }}">{{ tema }}</a>{% else %}<span class="book-curriculum__chip book-curriculum__chip--anatema">{{ tema }}</span>{% endif %}
               </li>
               {% endfor %}
             </ul>
@@ -48,7 +48,7 @@
             <ul class="book-curriculum__chips" role="list">
               {% for deger in hb.degerler %}
               <li>
-                <span class="book-curriculum__chip book-curriculum__chip--degerler" aria-label="Erdem ve değer: {{ deger }}">{{ deger }}</span>
+                {% assign tp = site.data.temalar | where: "ad", deger | first %}{% if tp %}<a class="book-curriculum__chip book-curriculum__chip--degerler" href="{{ site.baseurl }}/temalar/{{ tp.slug }}">{{ deger }}</a>{% else %}<span class="book-curriculum__chip book-curriculum__chip--degerler">{{ deger }}</span>{% endif %}
               </li>
               {% endfor %}
             </ul>

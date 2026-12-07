@@ -83,7 +83,7 @@ check_source_fonts() {
 }
 
 check_css_references() {
-  local theme="$ROOT/assets/css/theme.css"
+  local theme="$ROOT/assets/css/ui.css"
   local ref path bytes rel
 
   [ -f "$theme" ] || return 0
@@ -95,7 +95,7 @@ check_css_references() {
     path="$ROOT/assets/css/../${ref#../}"
 
     if [ ! -f "$path" ]; then
-      add_warning "CSS EKSİK|—|${ref#../fonts/}|theme.css referansı bulunamadı"
+      add_warning "CSS EKSİK|—|${ref#../fonts/}|ui.css referansı bulunamadı"
       continue
     fi
 
@@ -114,7 +114,7 @@ check_turkish_glyphs() {
     return 0
   fi
 
-  local theme="$ROOT/assets/css/theme.css"
+  local theme="$ROOT/assets/css/ui.css"
   local ref path rel missing
 
   [ -f "$theme" ] || return 0

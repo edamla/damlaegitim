@@ -4,9 +4,9 @@ layout: default
 <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/ogretmen-wizard.css?v={{ site.time | date: '%s' }}">
 
 <div class="container ogretmen-wizard">
-  <header class="mb-3">
-    <h1 class="display-6">{{ page.title | default: "Öğretmen Köşesi" }}</h1>
-    <p class="text-muted">{{ page.description | default: "Sınıfınıza uygun ürünleri seçin, listenizi oluşturun ve talebinizi gönderin." }}</p>
+  <header class="page-header">
+    <h1>{{ page.title | default: "Öğretmen Köşesi" }}</h1>
+    <p>{{ page.description | default: "Sınıfınıza uygun ürünleri seçin, listenizi oluşturun ve talebinizi gönderin." }}</p>
   </header>
 
   <div class="ogretmen-wizard__progress" id="ow-progress" role="progressbar" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1" aria-label="Sihirbaz ilerlemesi">
@@ -141,6 +141,7 @@ window.owOnRecaptchaReady = function() {
 
   function saveState() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    document.dispatchEvent(new Event('damlaokul:list'));
   }
 
   function uuid() {
@@ -155,9 +156,11 @@ window.owOnRecaptchaReady = function() {
   }
 
   function syncGradeFromDom() {
-    var selected = document.querySelector('.ogretmen-wizard__grade-btn.is-selected');
-    if (selected && !hasGrade()) {
-      state.grade = selected.dataset.grade;
+    var selected = document.querySelector('#ow-grade-grid [aria-pressed="true"]');
+    // Form sınıfı boşsa sitede hatırlanan sınıfla açılır
+    var remembered = window.DamlaGrade ? DamlaGrade.get() : null;
+    if (!hasGrade() && (selected || remembered !== null)) {
+      state.grade = selected ? selected.dataset.grade : remembered;
       saveState();
     }
   }
@@ -416,6 +419,53 @@ window.owOnRecaptchaReady = function() {
       '<button type="button" class="btn btn-sm btn-outline-danger" data-remove-idx="' + idx + '">Çıkar</button></div>';
   }
 
+  // 4. adım önerileri: önce seri devamı, sonra ortak tema; diğer türden en az iki ürün
+  function seriesKey(slug) {
+    var m = /^(.*)-\d+$/.exec(slug);
+    return m ? m[1] : '';
+  }
+  function getSuggestions() {
+    var chosen = state.list.map(function(i) {
+      return catalog.find(function(b) { return b.slug === i.slug; });
+    }).filter(Boolean);
+    var series = {};
+    var themes = {};
+    chosen.forEach(function(b) {
+      if (b.genre === 'story' && seriesKey(b.slug)) series[seriesKey(b.slug)] = true;
+      (b.anatema || []).forEach(function(t) { themes[t] = (themes[t] || 0) + 1; });
+    });
+    function pick(genre) {
+      return BookFilter.filterCatalog(catalog, { grade: state.grade, genre: genre }).filter(function(b) {
+        return !state.list.some(function(i) { return i.slug === b.slug; });
+      }).map(function(b) {
+        var shared = (b.anatema || []).filter(function(t) { return themes[t]; });
+        var isSeries = genre === 'story' && !!series[seriesKey(b.slug)];
+        return {
+          book: b,
+          score: (isSeries ? 1000 : 0) + shared.reduce(function(n, t) { return n + themes[t]; }, 0),
+          reason: isSeries ? 'Serinin devamı' : shared.length ? 'Ortak: ' + shared.slice(0, 2).join(', ') : genre === 'education' ? 'Sınıfınızın eğitim ürünü' : 'Sınıfınıza uygun hikâye'
+        };
+      }).sort(function(a, b) { return b.score - a.score; });
+    }
+    var story = pick('story');
+    var education = pick('education');
+    var eduCount = Math.min(education.length, Math.max(2, 6 - story.length));
+    return story.slice(0, 6 - eduCount).concat(education.slice(0, eduCount));
+  }
+  function renderSuggestions() {
+    var box = document.getElementById('ow-suggest');
+    if (!box || state.step !== 4) return;
+    var items = state.list.length && hasGrade() && window.BookFilter ? getSuggestions() : [];
+    box.hidden = !items.length;
+    document.getElementById('ow-suggest-items').innerHTML = items.map(function(s) {
+      return '<article class="ogretmen-wizard__product">' +
+        (s.book.cover ? '<img src="{{ site.baseurl }}/' + escapeHtml(s.book.cover) + '" alt="" loading="lazy" width="80" height="120">' : '') +
+        '<small class="ogretmen-wizard__product-unite">' + escapeHtml(s.reason) + '</small>' +
+        '<div class="ogretmen-wizard__product-title">' + escapeHtml(s.book.title) + '</div>' +
+        '<button type="button" class="btn btn-sm btn-outline-primary" data-add-slug="' + escapeHtml(s.book.slug) + '">Listeye ekle</button></article>';
+    }).join('');
+  }
+
   function renderList(highlightIdx) {
     state.list = state.list || [];
     var flatHtml = state.list.map(function(item, idx) {
@@ -489,6 +539,10 @@ window.owOnRecaptchaReady = function() {
       countEl.textContent = state.list.length > 0 ? state.list.length + ' ürün' : '';
     });
 
+    if (state.step === 2 || state.step === 3) {
+      document.getElementById('ow-btn-next').textContent = state.list.length ? 'İleri (' + state.list.length + ' ürün)' : 'İleri';
+    }
+
     document.querySelectorAll('.ow-list-box').forEach(function(listBox) {
       listBox.classList.toggle('has-items', state.list.length > 0);
     });
@@ -496,6 +550,8 @@ window.owOnRecaptchaReady = function() {
     document.querySelectorAll('.ow-btn-clear-list').forEach(function(btn) {
       btn.hidden = state.list.length === 0;
     });
+
+    renderSuggestions();
 
     if (highlightIdx != null) {
       document.querySelectorAll('.ogretmen-wizard__list-item.is-new').forEach(function(item) {
@@ -1082,6 +1138,7 @@ window.owOnRecaptchaReady = function() {
       }
       showSuccessView();
       localStorage.removeItem(STORAGE_KEY);
+      document.dispatchEvent(new Event('damlaokul:list'));
     }).catch(function(err) {
       console.log('Gönderim hatası:', err);
       resetRecaptcha();
@@ -1138,15 +1195,19 @@ window.owOnRecaptchaReady = function() {
     fillContactForm();
     syncGradeFromDom();
 
-    document.querySelectorAll('.ogretmen-wizard__grade-btn').forEach(function(btn) {
-      if (String(btn.dataset.grade) === String(state.grade)) btn.classList.add('is-selected');
+    document.querySelectorAll('#ow-grade-grid [data-grade]').forEach(function(btn) {
+      if (String(btn.dataset.grade) === String(state.grade)) btn.setAttribute('aria-pressed', 'true');
       btn.addEventListener('click', function() {
         var previousGrade = state.grade;
-        document.querySelectorAll('.ogretmen-wizard__grade-btn').forEach(function(b) { b.classList.remove('is-selected'); });
-        btn.classList.add('is-selected');
+        document.querySelectorAll('#ow-grade-grid [data-grade]').forEach(function(b) { b.setAttribute('aria-pressed', String(b === btn)); });
         state.grade = btn.dataset.grade;
+        if (window.DamlaGrade) DamlaGrade.set(state.grade);
         if (previousGrade !== null && previousGrade !== undefined && String(previousGrade) !== String(state.grade)) {
-          state.list = [];
+          // Sitede gezerken eklenenler kaybolmasın: yeni sınıfa uyan kitaplar listede kalır
+          state.list = state.list.filter(function(item) {
+            var book = catalog.find(function(b) { return b.slug === item.slug; });
+            return book && BookFilter.matchesGrade(book, state.grade);
+          });
           state.filters.storyQ = '';
           state.filters.educationQ = '';
         }
@@ -1209,12 +1270,14 @@ window.owOnRecaptchaReady = function() {
         renderList(state.list.length - 1);
         highlightListBox();
         var activeListBox = document.querySelector('.ogretmen-wizard__panel.is-active .ow-list-box');
-        if (activeListBox) activeListBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        // Mobilde katalog uzun: listeye kaydırmak seçim akışını böler; sayı "İleri" butonunda görünür
+        if (activeListBox && window.matchMedia('(min-width: 768px)').matches) activeListBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       });
     }
 
     bindCatalogAddHandler('ow-catalog-story');
     bindCatalogAddHandler('ow-catalog-education');
+    bindCatalogAddHandler('ow-suggest-items');
 
     var storySearch = document.getElementById('ow-search-story');
     if (storySearch) {

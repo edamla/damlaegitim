@@ -36,11 +36,11 @@ youtube:
 # For adding excerpt add <!--more--> and break the line
 ---
 Kumaş pazarlamacısı Gregor Samsa, sıradan ve kasvetli bir sabaha uyanırken
-hayatının tamamen değiştiğini fark eder: O artık devasa, iğrenç bir böcektir! İn-
-sanlığını kaybetmenin verdiği dehşetle başa çıkmaya çalışırken, bir yandan da
+hayatının tamamen değiştiğini fark eder: O artık devasa, iğrenç bir böcektir! İnsanlığını
+kaybetmenin verdiği dehşetle başa çıkmaya çalışırken, bir yandan da
 ailesinin ona karşı değişen acımasız tutumuyla yüzleşmek zorunda kalır.
-Franz Kafka’nın edebiyat tarihine kazandırdığı bu sarsıcı başyapıt, modern in-
-sanın topluma, ailesine ve en önemlisi kendine ne kadar yabancılaşabileceğini
+Franz Kafka’nın edebiyat tarihine kazandırdığı bu sarsıcı başyapıt, modern insanın
+topluma, ailesine ve en önemlisi kendine ne kadar yabancılaşabileceğini
 gözler önüne seriyor.
 İnsanın varoluşsal krizini, görev bilincinin eziciliğini ve “özgürlük” yanılsamasını
 bir böcek kabuğunun altından anlatan unutulmaz bir klasik.

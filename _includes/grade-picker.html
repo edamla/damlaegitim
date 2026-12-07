@@ -1,0 +1,26 @@
+{%- comment -%}
+Sınıf kutuları: filtre çubuğu, arama, /ogretmen, müfredat sayfaları, mobil menü.
+grades: "5,6,7,8" (varsayılan hepsi) · all=true: "Tümü" kutusu · links=true: düğme yerine /siniflar/* bağlantısı · id
+{%- endcomment -%}
+{%- assign gp_csv = include.grades | default: "0,1,2,3,4,5,6,7,8" -%}
+{%- assign gp_groups = "Okul öncesi:0|İlkokul:1,2,3,4|Ortaokul:5,6,7,8" | split: "|" -%}
+<div class="grade-picker"{% if include.id %} id="{{ include.id }}"{% endif %} role="group" aria-label="Sınıf">
+  {%- for gp_raw in gp_groups -%}
+  {%- assign gp_parts = gp_raw | split: ":" -%}{%- assign gp_keys = gp_parts[1] | split: "," -%}{%- assign gp_n = 0 -%}
+  {%- for g in gp_keys -%}{%- if gp_csv contains g -%}{%- assign gp_n = gp_n | plus: 1 -%}{%- endif -%}{%- endfor -%}
+  {%- if gp_n > 0 %}
+  <div class="grade-picker__group" style="--n:{{ gp_n }}">
+    <span class="grade-picker__label" aria-hidden="true">{% if gp_parts[1] == "0" %}<span class="grade-picker__long">Okul öncesi</span><span class="grade-picker__short">Okul ö.</span>{% else %}{{ gp_parts[0] }}{% endif %}</span>
+    {%- for g in gp_keys -%}{%- if gp_csv contains g -%}
+    {%- if g == "0" -%}{%- assign gp_name = "Okul öncesi" -%}{%- assign gp_text = "OÖ" -%}{%- assign gp_slug = "okul-oncesi" -%}
+    {%- else -%}{%- assign gp_name = g | append: ". sınıf" -%}{%- assign gp_text = g -%}{%- assign gp_slug = g | append: "-sinif" -%}{%- endif %}
+    {% if include.links %}<a class="grade-box" href="{{ site.baseurl }}/siniflar/{{ gp_slug }}" aria-label="{{ gp_name }}">{{ gp_text }}</a>
+    {%- else %}<button type="button" class="grade-box" data-grade="{{ g }}" aria-pressed="false" aria-label="{{ gp_name }}" title="{{ gp_name }}">{{ gp_text }}</button>{% endif -%}
+    {%- endif -%}{%- endfor %}
+  </div>
+  {%- endif -%}
+  {%- endfor -%}
+  {%- if include.all %}
+  <div class="grade-picker__group grade-picker__group--all" style="--n:1"><button type="button" class="grade-box" data-grade="" aria-pressed="true" aria-label="Tümü: bütün sınıflar">Tümü</button></div>
+  {%- endif %}
+</div>

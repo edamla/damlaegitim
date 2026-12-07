@@ -36,8 +36,8 @@ youtube:
 # For adding excerpt add <!--more--> and break the line
 ---
 Bir zamanların saygın veznedarı, kumarın karanlık girdabında itibarını ve yuvasını
-yitirdiğinde, elinde kalan tek aydınlık masum oğlu Selim’dir. Geçmişin ağır bedel-
-lerinden kaçıp ıssız ve çorak bir araziye sığınan bu yaralı baba-oğul, kavurucu
+yitirdiğinde, elinde kalan tek aydınlık masum oğlu Selim’dir. Geçmişin ağır bedellerinden
+kaçıp ıssız ve çorak bir araziye sığınan bu yaralı baba-oğul, kavurucu
 güneşin altında hem büyük bir yaşam mücadelesi verir hem de umudunu yitirmiş
 kalplerini yeniden onarmaya çalışırlar.
 Güllü Bahçe, merhametin ve alın terinin, en verimsiz toprakları bile nasıl umut

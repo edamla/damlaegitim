@@ -10,22 +10,29 @@ sitemap:
 ---
 
 <div class="container">
-
-{% if page.url == "/" %}
-
 <h1 class="visually-hidden">Damla Okul — Yeni Maarif Modeli Eğitim Setleri ve Hikaye Kitapları</h1>
-
 {% include slider.html %}
-
-{% include instagram-carousel.html %}
-
-<hr>
-
+<section class="mission" aria-labelledby="mission-title">
+<h2 class="mission__title" id="mission-title">Öğretmenim, bugün nereye gidiyoruz?</h2>
+{% comment %} 3B kitap sahnesi (space3d.js). Süs niteliğinde: kitaplar aşağıdaki listede de var. Tam yüz (çevresi boş olmayan) kapaklar seçin {% endcomment %}
+{% assign stage_slugs = "cesaret-adasi-1,haftasonu-odevlerim,zamanin-kapilari-1,tum-dersler-sorubankasi3,denizler-kasifi-kraken,pisa-turkce,cesaret-adasi-2,cilgin-problemler3" | split: "," %}
+<div class="stage3d" data-scene="books" aria-hidden="true">
+<script type="application/json">[{% assign stage_sep = "" %}{% for s in stage_slugs %}{% assign stage_url = "/urunler/" | append: s %}{% for b in site.books %}{% assign b_url = b.url | remove: ".html" %}{% if b_url == stage_url %}{% include ean-cover-resolve.html ean=b.ean %}{% assign stage_cover = ean_cover_src %}{% if ean_cover_manifest_webp %}{% assign stage_cover = ean_cover_webp %}{% endif %}{{ stage_sep }}{"title":{{ b.title | strip | jsonify }},"url":{{ site.baseurl | append: b.url | jsonify }},"cover":{{ site.baseurl | append: "/" | append: stage_cover | jsonify }}}{% assign stage_sep = "," %}{% break %}{% endif %}{% endfor %}{% endfor %}]</script>
+</div>
+<nav class="shortcuts" aria-label="Öğretmenler için kısa yollar">
+  <a class="shortcut" href="{{ site.baseurl }}/ogretmen"><i class="fas fa-clipboard-list" aria-hidden="true"></i><span><strong>Okuma listesi hazırla</strong><small>Sınıfına göre seç, talep gönder</small></span></a>
+  <a class="shortcut" href="{{ site.baseurl }}/temalar"><i class="fas fa-lightbulb" aria-hidden="true"></i><span><strong>Temaya göre kitap bul</strong><small>Konunu seç, sınıfına göre süz</small></span></a>
+  <a class="shortcut" href="{{ site.baseurl }}/urun-inceleme-linkleri"><i class="fas fa-book-open" aria-hidden="true"></i><span><strong>Örnek sayfaları incele</strong><small>Almadan önce göz at</small></span></a>
+  <a class="shortcut" href="{{ site.baseurl }}/akillitahta"><i class="fas fa-chalkboard" aria-hidden="true"></i><span><strong>Akıllı tahta indir</strong><small>Windows, Pardus, macOS</small></span></a>
+</nav>
+</section>
 <div id="books-section">
     {% include book-grade-nav.html %}
     {% include book-home-groups.html %}
 </div>
-
-{% endif %}
-
+{% include instagram-carousel.html %}
+<section class="about-strip" aria-labelledby="about-strip-title">
+  <h2 id="about-strip-title">Damla Okul hakkında</h2>
+  <p>Damla Okul, 1974’te kurulan Damla Yayınevi’nin okul yayınları markasıdır. Okul öncesinden 8. sınıfa eğitim setlerini ve hikâye kitaplarını sınıf, tema, değer ve kazanım bilgisiyle bir arada sunar. <a href="{{ site.baseurl }}/hakkimizda">Hakkımızda</a> · <a href="{{ site.baseurl }}/sss">Sıkça sorulan sorular</a></p>
+</section>
 </div>

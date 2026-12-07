@@ -37,12 +37,12 @@ youtube:
 ---
 Sevecenliğiyle tanınan Bayan Ferguson, aniden ortaya çıkan tuhaf ve ürkütücü
 davranışlarıyla tüm aileyi dehşete düşürmüştür. Kocası Robert Ferguson’u asıl
-kahreden olay ise, karısını kendi öz bebeğinin boynundan kan emerken yakala-
-masıdır! Bir annenin “vampir” efsanelerini andıran bu kan dondurucu eyleminin
-arkasında doğaüstü güçler mi yatmaktadır? Çaresiz kalan baba, gerçeği aydın-
-latması için mantığın sarsılmaz savunucusu Sherlock Holmes’e başvurur.
+kahreden olay ise, karısını kendi öz bebeğinin boynundan kan emerken yakalamasıdır!
+Bir annenin “vampir” efsanelerini andıran bu kan dondurucu eyleminin
+arkasında doğaüstü güçler mi yatmaktadır? Çaresiz kalan baba, gerçeği aydınlatması
+için mantığın sarsılmaz savunucusu Sherlock Holmes’e başvurur.
 Dedektifimiz batıl inançları ve korkuyu bir kenara bırakıp, bu tüyler ürpertici
-“Sussex Vampiri” vakasının ardındaki trajik ve akılalmaz sırrı gün yüzüne çıkar-
-mak zorundadır.
+“Sussex Vampiri” vakasının ardındaki trajik ve akılalmaz sırrı gün yüzüne çıkarmak
+zorundadır.
 
 <!--more-->

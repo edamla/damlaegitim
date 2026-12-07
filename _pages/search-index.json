@@ -5,7 +5,9 @@ search: exclude
 sitemap: false
 ---
 {% assign counter = 0 %}{
-  "authorNames": [{% for author in site.authors %}{{ author.title | jsonify }}{% unless forloop.last %}, {% endunless %}{% endfor %}],
+  "pages": [{% for p in site.data.arama %}{"title": {{ p.ad | jsonify }}, "note": {{ p.aciklama | jsonify }}, "url": {{ site.baseurl | append: p.url | jsonify }}, "icon": {{ p.simge | jsonify }}, "words": {{ p.kelimeler | jsonify }}, "quick": {{ p.sik | default: false }}},{% endfor %}{% for c in site.catalogs %}{% unless c.sitemap == false %}{"title": {{ c.title | strip | jsonify }}, "note": "Katalog", "url": {{ site.baseurl | append: c.url | jsonify }}, "icon": "fa-newspaper", "words": "katalog", "quick": false},{% endunless %}{% endfor %}{"title": "Ürünler", "note": "Bütün kitaplar ve setler", "url": {{ site.baseurl | append: "/urunler" | jsonify }}, "icon": "fa-book", "words": "ürün kitaplar", "quick": false}],
+  "themes": [{% for t in site.data.temalar %}{"title": {{ t.ad | jsonify }}, "note": "{% if t.alan == 'anatema' %}Tema{% else %}Değer{% endif %}", "url": {{ site.baseurl | append: "/temalar/" | append: t.slug | jsonify }}}{% unless forloop.last %}, {% endunless %}{% endfor %}],
+  {% capture author_raw %}{% for book in site.books %}{% for author in book.authors %}{{ author }}|{% endfor %}{% endfor %}{% endcapture %}{% assign author_names = author_raw | split: "|" | uniq | sort %}{% assign author_sep = "" %}"authors": [{% for name in author_names %}{% if name != "" %}{{ author_sep }}{"title": {{ name | jsonify }}, "note": "Yazar", "url": "{{ site.baseurl }}/yazarlar#yazar-{{ name | slugify }}"}{% assign author_sep = ", " %}{% endif %}{% endfor %}],
   "documents": [{% for book in site.books %}{% assign search_cover = book.image %}{% if book.ean %}{% include ean-cover-resolve.html ean=book.ean %}{% if ean_cover_available %}{% assign search_cover = ean_cover_src %}{% endif %}{% endif %}{
     "id": {{ counter }},
     "url": "{{ site.url }}{{ site.baseurl }}{{ book.url }}",

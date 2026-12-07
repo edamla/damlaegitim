@@ -39,8 +39,8 @@ Osmanlı’nın derinliklerinden günümüze uzanan tarihi bir sır gün yüzün
 Sultan Abdülaziz’den kalan efsanevi mirasın ve paha biçilmez mücevherlerin
 peşine düşen uluslararası çeteler İstanbul’a akın ederken, bu karmaşık düğümü
 çözmek vatansever hırsızımız Cingöz Recai’ye düşer. Gizli şifreler, karanlık
-dehlizler ve acımasız rakiplerle dolu bu tarihi macerada Cingöz, sadece emni-
-yet güçlerini atlatmakla kalmayacak; aynı zamanda bir imparatorluğun kültürel
+dehlizler ve acımasız rakiplerle dolu bu tarihi macerada Cingöz, sadece emniyet
+güçlerini atlatmakla kalmayacak; aynı zamanda bir imparatorluğun kültürel
 mirasını da koruyacaktır.
 Tarih, gizem ve polisiye heyecanının kusursuz bir şekilde harmanlandığı bu serüven,
 yerel zekânın uluslararası çetelere karşı kazandığı destansı bir zaferi anlatıyor.

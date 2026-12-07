@@ -1,6 +1,7 @@
 ---
 layout: previewbook
 title:  "Arda ile Damla Eko Set"
+description: "Arda ile Damla Eko Set: 1. sınıf öğrencileri için eğitim seti. Örnek sayfaları sitede inceleyebilirsiniz."
 categories: [Eğitim, İlkokul]
 
 # Standart Book Attributes

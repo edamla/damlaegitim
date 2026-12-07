@@ -12,7 +12,7 @@ show_title: false
 <style>
 .akillitahta-page {
   width: 100%;
-  max-width: 44rem;
+  max-width: none;
   margin: 0 auto;
   font-family: var(--font-sans);
 }
@@ -49,9 +49,10 @@ show_title: false
   border: 1px solid var(--color-border);
   background: #fff;
   color: var(--color-text);
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   font-weight: 600;
-  padding: 0.4rem 0.75rem;
+  min-height: 2.5rem;
+  padding: 0.4rem 0.875rem;
   border-radius: 999px;
   cursor: pointer;
   transition: background 0.2s, border-color 0.2s, color 0.2s;
@@ -79,7 +80,7 @@ show_title: false
   border-radius: var(--radius);
   border: 1px solid var(--color-border);
   background: #fff;
-  font-size: 0.95rem;
+  font-size: 1rem;
   font-family: var(--font-sans);
   outline: none;
   box-shadow: var(--shadow-sm);
@@ -92,9 +93,9 @@ show_title: false
 }
 
 .akillitahta-page__list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.625rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+  gap: 0.75rem;
 }
 
 .akillitahta-page__card {
@@ -162,7 +163,7 @@ show_title: false
   align-self: flex-start;
   background: rgba(3, 168, 124, 0.12);
   color: var(--color-primary-dark);
-  font-size: 0.7rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   letter-spacing: 0.02em;
   padding: 0.2rem 0.5rem;
@@ -200,10 +201,10 @@ show_title: false
   justify-content: center;
   gap: 0.35rem;
   font-weight: 600;
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   padding: 0.45rem 0.5rem;
   border-radius: 8px;
-  white-space: nowrap;
+  min-width: 0;
 }
 
 .akillitahta-page__actions .btn i {
@@ -211,7 +212,7 @@ show_title: false
 }
 
 .akillitahta-page__pending {
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   color: var(--color-muted);
   margin: 0.25rem 0 0;
   line-height: 1.35;
@@ -334,13 +335,14 @@ show_title: false
                 class="btn btn-primary btn-sm js-book-action"
                 data-popup-type="akillitahta"
                 data-popup-title="Akıllı Tahta İndir"
+                aria-label="İndir: {{ book.title | strip | escape }}"
                 data-at-exe="{{ at_exe }}"
                 data-at-deb="{{ at_deb }}"
                 data-at-appimage="{{ at_appimage }}"
                 data-at-dmg="{{ at_dmg }}"
               >
-                <i class="fas fa-chalkboard" aria-hidden="true"></i>
-                <span>Akıllı Tahta İndir</span>
+                <i class="fas fa-download" aria-hidden="true"></i>
+                <span>İndir</span>
               </button>
               {% else %}
               <p class="akillitahta-page__pending">İndirme bağlantısı yakında eklenecek.</p>

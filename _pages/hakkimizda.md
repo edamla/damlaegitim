@@ -10,43 +10,12 @@ footer_order: 10
 ---
 
 <style>
-    .history {
-        margin: 25px 0;
-        padding: 0;
-        clear: both;
-    }
-
-    .history .thumb {
-        *background: transparent url(../images/history-thumb.png) no-repeat 0 0;
-        width: 227px;
-        height: 160px;
-        margin: 0 0 30px;
-        padding: 0;
-        float: left;
-    }
-    .history .thumb img {
-    border-radius: 50%;
-    margin: 7px 8px;
-    width: 145px;
-    height: 145px;
-    }
-    img {
-    border: 0;
-    vertical-align: top;
-    }
-
-    .history .featured-box {
-    text-align: left;
-    margin-left: 225px;
-    margin-bottom: 35px;
-    min-height: 115px;
-    }
-
-    .featured-box .box-content {
-    border-radius: 8px;
-    border-top: 4px solid #7d7d7d;
-    padding: 30px 20px 0;
-    }
+    .history { display: flex; gap: 1.25rem; align-items: flex-start; margin: 1.5rem 0; }
+    .history .thumb { flex: 0 0 5rem; }
+    .history .thumb img { width: 5rem; height: 5rem; border-radius: 50%; object-fit: cover; }
+    .history .featured-box { flex: 1; min-width: 0; padding: 1.125rem; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--card); }
+    .history .featured-box p:last-child { margin-bottom: 0; }
+    @media (min-width: 768px) { .history .thumb { flex-basis: 8rem; } .history .thumb img { width: 8rem; height: 8rem; } }
 </style>
 <!-- <div class="row justify-content-between"> -->
 <div class="entry-content">

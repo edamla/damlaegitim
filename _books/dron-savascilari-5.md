@@ -37,8 +37,8 @@ youtube:
 ---
 ”
 Dron Savaşçıları serisinin nefes kesen finaline hazır olun! Bu kez Kenan ve
-Necdet, emniyet güçlerinin bile bulamayacağı kadar tehlikeli bir kapana kısılmış-
-tır. Yaren, Okan ve Ümit bir yandan Karanlık Orman’ın çözülemeyen sırlarıyla
+Necdet, emniyet güçlerinin bile bulamayacağı kadar tehlikeli bir kapana kısılmıştır.
+Yaren, Okan ve Ümit bir yandan Karanlık Orman’ın çözülemeyen sırlarıyla
 boğuşurken, diğer yandan kayıp arkadaşlarını kurtarmak için zamanla yarışır.
 Ayılar, Sırtlanlar ve Karaibo çeteleri ellerindeki tüm teknolojik güçleri sahaya
 sürerken, emniyet güçleriyle omuz omuza veren minik kahramanlarımız son ve

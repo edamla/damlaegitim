@@ -42,7 +42,7 @@ bıraktığı acılar, düğünlerdeki coşku ve en önemlisi de uğruna yollara
 büyük sevdalar; âşıkların dilinden dökülüp günümüze ulaşıyor.
 Sara Gürbüz Özeren, bu eserinde Türk kültürünün en kıymetli taşıyıcıları olan
 halk ozanlarımızın hayatlarını, atışmalarını ve sönmeyen aşk ateşlerini okurla
-buluşturuyor. Bağlamanın teline dokunup, o asırlık türkülerin hikâyeleriyle hem-
-dem olmaya davetlisiniz.
+buluşturuyor. Bağlamanın teline dokunup, o asırlık türkülerin hikâyeleriyle hemdem
+olmaya davetlisiniz.
 
 <!--more-->

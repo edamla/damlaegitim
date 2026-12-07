@@ -1,6 +1,7 @@
 ---
 layout: previewbook
 title:  "Yeni Nesil Paragraf 8. Sınıf"
+description: "8. sınıf öğrencileri için yeni nesil paragraf soruları kitabı. Örnek sayfaları sitede inceleyebilirsiniz."
 categories: [Eğitim, Ortaokul]
 
 # Standart Book Attributes

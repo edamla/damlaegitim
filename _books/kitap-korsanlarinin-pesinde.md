@@ -38,8 +38,8 @@ youtube:
 Mehmet ve yakın arkadaşları, hayatı kitap sayfalarında keşfeden tam birer kitap
 kurdudur. Ancak bir gün, Soner’in çok ucuza aldığı bir kitabın arkasındaki karanlık
 gerçeği fark etmeleriyle tüm sakin hayatları altüst olur. “Kitap Kurtları Korsanların
-Peşinde Ekibi”ni kuran bu cesur gençler, emeğe saygısı olmayan korsan yayın-
-cıların peşine düşerek adeta usta birer dedektife dönüşürler.
+Peşinde Ekibi”ni kuran bu cesur gençler, emeğe saygısı olmayan korsan yayıncıların
+peşine düşerek adeta usta birer dedektife dönüşürler.
 Adaleti sağlamak için atıldıkları bu tehlikeli ama onurlu yolculuk; dostluğun,
 kararlılığın ve dürüstlüğün en güzel örneklerini okurlara sunuyor.
 

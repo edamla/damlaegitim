@@ -1,5 +1,5 @@
-<div class="container remove-site-content-margin slider">
-        <div class="base" id="base">
+<section class="carousel hero-slider" data-carousel data-carousel-autoplay="6000" aria-label="Öne çıkanlar">
+        <div class="carousel__track" tabindex="-1">
             {% for slide in site.slides %}
             {% assign img_webp = slide.img | replace: '.jpg', '.webp' | replace: '.jpeg', '.webp' | replace: '.png', '.webp' %}
             {% assign mobile_webp = slide.mobile-img | replace: '.jpg', '.webp' | replace: '.jpeg', '.webp' | replace: '.png', '.webp' %}
@@ -11,7 +11,7 @@
             {% if site.data.webp_manifest and site.data.webp_manifest.assets contains mobile_webp %}
               {% assign has_mobile_webp = true %}
             {% endif %}
-            <div class="item w-100 img img-{{forloop.index}}">
+            <div>
                     <a href="{{ slide.href }}" target="{{ slide.target }}">
                         <picture>
                             {% if has_mobile_webp %}
@@ -23,17 +23,14 @@
                             {% endif %}
                             <source media="(min-width: 768px)" srcset="{{ site.baseurl }}/{{ slide.img }}">
                             {% if forloop.first %}
-                            <img class="w-100 img-fluid"
-                                 src="{{ site.baseurl }}/{{ slide.mobile-img }}"
+                            <img src="{{ site.baseurl }}/{{ slide.mobile-img }}"
                                  alt="{{ slide.title }}"
                                  width="1250"
                                  height="504"
                                  fetchpriority="high"
                                  decoding="async">
                             {% else %}
-                            <img class="tns-lazy-img w-100 img-fluid"
-                                 data-src="{{ site.baseurl }}/{{ slide.img }}"
-                                 src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1250 504'%3E%3C/svg%3E"
+                            <img src="{{ site.baseurl }}/{{ slide.img }}"
                                  alt="{{ slide.title }}"
                                  width="1250"
                                  height="504"
@@ -45,4 +42,7 @@
             </div>
             {% endfor %}
         </div>
-</div>
+        <button type="button" class="btn btn-outline btn-icon hero-slider__arrow hero-slider__arrow--prev" data-carousel-prev aria-label="Önceki görsel"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+        <button type="button" class="btn btn-outline btn-icon hero-slider__arrow hero-slider__arrow--next" data-carousel-next aria-label="Sonraki görsel"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+        <div class="hero-slider__dots" data-carousel-dots></div>
+</section>

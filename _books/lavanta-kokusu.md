@@ -35,8 +35,8 @@ youtube:
 
 # For adding excerpt add <!--more--> and break the line
 ---
-Gülbeyaz, yılın altı ayı karla kaplı, zorlu şartların hüküm sürdüğü bir köyde ya-
-şam mücadelesi veren dokuz yaşında bir kız çocuğudur. Kızların okutulmadığı,
+Gülbeyaz, yılın altı ayı karla kaplı, zorlu şartların hüküm sürdüğü bir köyde yaşam
+mücadelesi veren dokuz yaşında bir kız çocuğudur. Kızların okutulmadığı,
 hayallerin karların altına gömüldüğü bu köyde, onun kaderi de diğer kızlardan
 farksız görünmektedir. Ta ki köye “lavanta kokulu” İsmet Öğretmen gelene kadar...
 İsmet Öğretmen’in uzattığı yardım eli, sadece Gülbeyaz’ın değil, bütün bir köyün

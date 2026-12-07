@@ -39,8 +39,8 @@ Aranızda onu hâlâ tanımayan var mı? Enerjisiyle sınır tanımayan kahraman
 Gizem, bu kez ailesiyle birlikte efsanevi peri bacalarının diyarı Kapadokya’ya
 gidiyor! Sakin geçmesi beklenen bu tatil, yaramaz kuzeni Tayfun’un ortadan
 kaybolmasıyla bir anda kontrolden çıkar. Toraman adındaki baloncu bir çocukla
-birlikte gökyüzüne havalanan Gizem, kendini Nevşehir’in uçsuz bucaksız coğ-
-rafyasında, âdeta bir sinema filminin tam ortasında bulur.
+birlikte gökyüzüne havalanan Gizem, kendini Nevşehir’in uçsuz bucaksız coğrafyasında,
+âdeta bir sinema filminin tam ortasında bulur.
 Sırların, tehlikelerin ve unutulmaz anıların iç içe geçtiği bu macera, dostluğun ve
 cesaretin gücünü bir kez daha kanıtlıyor.
 

@@ -1,0 +1,55 @@
+---
+layout: default
+---
+{% assign tema = site.data.temalar | where: "slug", page.tema | first %}
+{% assign alan = tema.alan %}
+{% assign tema_books = "" | split: "" %}
+{% assign grade_csv = "" %}
+{% for b in site.books %}{% if b[alan] contains tema.ad %}{% assign tema_books = tema_books | push: b %}{% endif %}{% endfor %}
+{% for g in (0..8) %}{% for b in tema_books %}{% if b.grades contains g %}{% assign grade_csv = grade_csv | append: g | append: "," %}{% break %}{% endif %}{% endfor %}{% endfor %}
+{% assign tema_books = tema_books | sort: "title" %}
+<div class="container tema-page">
+  <nav aria-label="Sayfa yolu">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="{{ site.baseurl }}/">Anasayfa</a></li>
+      <li class="breadcrumb-item"><a href="{{ site.baseurl }}/temalar">Temalar</a></li>
+      <li class="breadcrumb-item active" aria-current="page">{{ tema.ad }}</li>
+    </ol>
+  </nav>
+  <header class="page-header">
+    <h1>{{ page.title }}</h1>
+    <p>{{ tema.giris }}</p>
+  </header>
+
+  {% if alan == "degerler" %}{% assign tymm = site.data.tymm.cerceveler.degerler.degerler | where: "ad", tema.ad | first %}{% if tymm.aciklama %}
+  <p class="tema-page__tymm"><strong>Maarif Modeli’nde {{ tema.ad }} ({{ tymm.kod }}):</strong> {{ tymm.aciklama }} <a href="{{ site.data.tymm.cerceveler.degerler.kaynak }}" target="_blank" rel="noopener">Kaynak: MEB</a></p>
+  {% endif %}{% endif %}
+
+  <div id="books-section">
+    {% include book-grade-nav.html grades=grade_csv genres="none" %}
+    <section class="book-genre-group" data-genre="story" aria-label="Kitaplar">
+      <div class="row gap-y listbooks-home">
+        {% for book in tema_books %}
+        <div class="listbooks-home-item" data-grades="{{ book.grades | join: ',' }}" data-genre="{{ book.genre }}">{% include book-card.html book=book %}</div>
+        {% endfor %}
+      </div>
+      <button type="button" class="btn btn-outline btn-lg load-more" hidden>Daha fazla göster</button>
+    </section>
+    <div class="filter-empty" id="filter-empty" hidden><p>Bu sınıf için kitap bulunamadı.</p><button type="button" class="btn btn-outline" data-filter-reset>Filtreyi temizle</button></div>
+  </div>
+
+  {% include teacher-guide.html tema=tema.ad %}
+
+  <nav class="tema-page__more" aria-labelledby="tema-more">
+    <h2 id="tema-more">Diğer {% if alan == "anatema" %}temalar{% else %}değerler{% endif %}</h2>
+    <ul class="book-curriculum__chips">{% assign others = site.data.temalar | where: "alan", alan %}{% for t in others %}{% unless t.slug == tema.slug %}
+      <li><a class="btn btn-outline btn-sm" href="{{ site.baseurl }}/temalar/{{ t.slug }}">{{ t.ad }}</a></li>{% endunless %}{% endfor %}
+    </ul>
+  </nav>
+</div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ItemList","name":{{ page.title | jsonify }},"numberOfItems":{{ tema_books.size }},"itemListElement":[{% for b in tema_books %}{"@type":"ListItem","position":{{ forloop.index }},"url":"{{ site.url }}{{ site.baseurl }}{{ b.url }}","name":{{ b.title | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Anasayfa","item":"{{ site.url }}/"},{"@type":"ListItem","position":2,"name":"Temalar","item":"{{ site.url }}{{ site.baseurl }}/temalar"},{"@type":"ListItem","position":3,"name":{{ tema.ad | jsonify }},"item":"{{ site.url }}{{ site.baseurl }}{{ page.url }}"}]}
+</script>

@@ -35,13 +35,13 @@ youtube:
 
 # For adding excerpt add <!--more--> and break the line
 ---
-Melih, ailesiyle birlikte şehirden uzakta, ıssız bir dağ evinde yaşamaktadır. Günle-
-rini yalnız geçirip arkadaşlarının yolunu gözlerken, ormanın derinliklerinde tüyler
+Melih, ailesiyle birlikte şehirden uzakta, ıssız bir dağ evinde yaşamaktadır. Günlerini
+yalnız geçirip arkadaşlarının yolunu gözlerken, ormanın derinliklerinde tüyler
 ürpertici bir sırrın varlığını keşfeder: Bir hayalet!
-Arkadaşlarının gelmesiyle birlikte ailelerinden gizlice bu esrarengiz varlığın pe-
-şine düşen cesur çocuklar, kendilerini hiç beklemedikleri tehlikelerin ve sırların
+Arkadaşlarının gelmesiyle birlikte ailelerinden gizlice bu esrarengiz varlığın peşine
+düşen cesur çocuklar, kendilerini hiç beklemedikleri tehlikelerin ve sırların
 ortasında bulurlar. Bu gizemli gölge kimdir ve çocuklardan ne istemektedir?
-Dağdaki Hayalet, gerilimin ve merakın hiç düşmediği, arkadaşlığın gücüyle ay-
-dınlanan nefes kesici bir serüven sunuyor.
+Dağdaki Hayalet, gerilimin ve merakın hiç düşmediği, arkadaşlığın gücüyle aydınlanan
+nefes kesici bir serüven sunuyor.
 
 <!--more-->

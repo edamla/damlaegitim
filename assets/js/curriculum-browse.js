@@ -47,6 +47,8 @@
   }
 
   function readStoredGrade() {
+    var shared = window.DamlaGrade ? DamlaGrade.get() : null;
+    if (shared && shared !== '0') return shared;
     try {
       var stored = sessionStorage.getItem(GRADE_STORAGE_KEY);
       if (stored && /^[1-8]$/.test(stored)) return stored;
@@ -145,7 +147,10 @@
       '<h3 class="book-card__title">' + escapeHtml(book.title) + '</h3>' +
       (book.authors ? '<p class="book-card__author">' + escapeHtml(book.authors) + '</p>' : '') +
       (anatema ? '<span class="book-card__theme">' + escapeHtml(anatema) + '</span>' : '') +
-      '</div></a></article></div>';
+      '</div></a>' +
+      '<button type="button" class="list-toggle" data-list-toggle="' + escapeHtml(book.slug) + '" data-title="' + escapeHtml(book.title) +
+      '" data-ean="' + escapeHtml(book.ean) + '" data-genre="' + escapeHtml(book.genre) + '" aria-pressed="false" aria-label="Listeme ekle: ' + escapeHtml(book.title) +
+      '" title="Listeme ekle"><i class="fas fa-plus" aria-hidden="true"></i></button></article></div>';
   }
 
   function updateUrl() {
@@ -189,8 +194,8 @@
 
   function syncGradeButtons() {
     if (!gradeGrid) return;
-    gradeGrid.querySelectorAll('.curriculum-browse__grade-btn').forEach(function(btn) {
-      btn.classList.toggle('is-selected', String(btn.dataset.grade) === String(state.grade));
+    gradeGrid.querySelectorAll('[data-grade]').forEach(function(btn) {
+      btn.setAttribute('aria-pressed', String(String(btn.dataset.grade) === String(state.grade)));
     });
   }
 
@@ -265,6 +270,7 @@
     resultsEl.innerHTML = filtered.length
       ? filtered.map(renderBookCard).join('')
       : '<div class="col-12"><p class="text-muted">Bu kriterlere uygun kitap bulunamadı.</p></div>';
+    document.dispatchEvent(new Event('damlaokul:list'));
   }
 
   function render() {
@@ -289,8 +295,9 @@
   function bindEvents() {
     if (gradeGrid) {
       gradeGrid.addEventListener('click', function(e) {
-        var btn = e.target.closest('.curriculum-browse__grade-btn');
+        var btn = e.target.closest('[data-grade]');
         if (!btn) return;
+        if (window.DamlaGrade) DamlaGrade.set(btn.dataset.grade);
         onGradeClick(btn.dataset.grade);
       });
     }
@@ -323,7 +330,8 @@
     render();
   }
 
-  if (document.readyState === 'loading') {
+  // ui.js (DamlaGrade) bu dosyadan sonra çalışır; onu bekle
+  if (document.readyState !== 'complete') {
     document.addEventListener('DOMContentLoaded', init);
   } else {
     init();

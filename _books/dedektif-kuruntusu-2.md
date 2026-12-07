@@ -36,8 +36,8 @@ youtube:
 ---
 Okulda büyük bir coşkuyla beklenen Yerli Malı Haftası, spor salonundaki devasa
 yemek sergisinin darmadağın edilmesiyle bir anda kaosa dönüşür! Kilometrelerce
-uzayan kantin sıraları, Ali Bozkurt’un tuhaf kavgası ve olay yerindeki yarım ısırıl-
-mış bir kaşar peyniri... Üstelik tüm okları üzerine çeken baş şüpheliler, “Dünya
+uzayan kantin sıraları, Ali Bozkurt’un tuhaf kavgası ve olay yerindeki yarım ısırılmış
+bir kaşar peyniri... Üstelik tüm okları üzerine çeken baş şüpheliler, “Dünya
 üzerinde açlık” bildirileri dağıtan ünlü ikilimiz Fatma ve Ali’dir!
 Haksızlığa karşı çıkan kahramanlarımız, masumiyetlerini kanıtlamak ve gerçek
 suçluyu bulmak için kolları sıvar. Küçük dedektiflerin analitik düşünme yeteneklerini

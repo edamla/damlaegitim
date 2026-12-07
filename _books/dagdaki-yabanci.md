@@ -41,8 +41,8 @@ birer birer şehre göçtüğü bu yorgun köyde, Erol’un yolu dağlarda tek b
 yaşayan gizemli Demir Bey ile kesişir. Yanında sadık köpeği Boğaç’tan başka
 kimsesi olmayan bu yabancı, köylüler için bir korku kaynağıdır.
 Ancak Erol’un saf kalbi, Demir Bey’in sakladığı o büyük sırrı ve içindeki iyiliği
-çabucak keşfeder. İki farklı dünyanın, hem toprağı hem de kalpleri suya kavuş-
-turmak için verdiği bu amansız mücadele, unutulmaz bir dayanışma destanına
+çabucak keşfeder. İki farklı dünyanın, hem toprağı hem de kalpleri suya kavuşturmak
+için verdiği bu amansız mücadele, unutulmaz bir dayanışma destanına
 dönüşüyor.
 
 <!--more-->

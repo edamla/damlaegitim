@@ -36,11 +36,11 @@ youtube:
 # For adding excerpt add <!--more--> and break the line
 ---
 Üniversiteyi kazanıp taşradan İstanbul’a gelen Erdem için bu devasa şehir,
-yıllardır hayalini kurduğu sınırsız özgürlüğün kapısıdır. Dedesiyle birlikte yaşa-
-maya başlayan genç adam, yeni arkadaşlıkların ve modern hayatın cazibesine
+yıllardır hayalini kurduğu sınırsız özgürlüğün kapısıdır. Dedesiyle birlikte yaşamaya
+başlayan genç adam, yeni arkadaşlıkların ve modern hayatın cazibesine
 kapılarak köklerinden hızla uzaklaşır. Dedesinin öğütlerini “eski kafalılık” olarak
-gören Erdem’i, ışıltılı sokakların ardında gizlenen tehlikeli tuzaklar ve sahte dost-
-luklar beklemektedir. Özgürlüğün aslında ne anlama geldiğini acı tecrübelerle
+gören Erdem’i, ışıltılı sokakların ardında gizlenen tehlikeli tuzaklar ve sahte dostluklar
+beklemektedir. Özgürlüğün aslında ne anlama geldiğini acı tecrübelerle
 öğrenecek olan Erdem, çok geç olmadan ailesinin koşulsuz sevgisine ve gerçek
 benliğine dönebilecek mi?
 Kuşak çatışmasını ve gençliğin o savrulgan heyecanını tüm gerçekliğiyle yansıtan

@@ -1,0 +1,18 @@
+{% comment %} Öneri satırı (related-books.html). keys: "puan:sıra" dizisi; themes: karttaki "Ortak tema" satırı için {% endcomment %}
+<section class="related-books" aria-labelledby="{{ include.id }}-heading">
+  <div class="carousel" data-carousel>
+    <div class="section-header">
+      <div><h2 class="h3" id="{{ include.id }}-heading">{{ include.title }}</h2><p class="related-books__text">{{ include.text }}</p></div>
+      <div class="carousel__nav">
+        <button type="button" class="btn btn-outline btn-icon" data-carousel-prev aria-label="Önceki ürünler"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+        <button type="button" class="btn btn-outline btn-icon" data-carousel-next aria-label="Sonraki ürünler"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+      </div>
+    </div>
+    <div class="carousel__track">
+      {% for k in include.keys limit: 12 %}{% assign i = k | split: ":" | last | plus: 0 %}{% assign b = site.books[i] %}
+      {% assign reason = "" %}{% for t in include.themes %}{% if b.anatema contains t %}{% if reason == "" %}{% assign reason = "Ortak: " | append: t %}{% else %}{% assign reason = reason | append: ", " | append: t %}{% endif %}{% endif %}{% endfor %}
+      <div>{% include book-card.html book=b reason=reason %}</div>
+      {% endfor %}
+    </div>
+  </div>
+</section>

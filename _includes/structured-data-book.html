@@ -1,4 +1,4 @@
-{% comment %} schema.org Product + Book + BreadcrumbList for book pages {% endcomment %}
+{% comment %} schema.org Book + BreadcrumbList. Fiyat/stok bilgisi yok: Product/Offer eklemeyin for book pages {% endcomment %}
 {% assign b = page %}
 {% capture book_seo_description %}{% include book-seo-description.html %}{% endcapture %}
 {% assign book_seo_description = book_seo_description | strip %}
@@ -24,36 +24,28 @@
 {% if b.grades and b.grades.size > 0 %}
   {% assign grade_list = b.grades | join: ', ' %}
 {% endif %}
+{% assign ean_text = b.ean | append: '' %}
+{% assign isbn_prefix = ean_text | slice: 0, 3 %}
+{% assign page_words = b.page | append: '' | strip | split: ' ' %}
+{% assign page_count = page_words[0] | plus: 0 %}
+{% assign no_labels = "" | split: "" %}{% assign label_values = b.degerler | default: no_labels %}{% assign about_list = b.anatema | default: no_labels | concat: label_values | uniq %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Product",
+  "@type": "Book",
   "name": {{ b.title | jsonify }},
   "description": {{ book_seo_description | jsonify }},
   "url": {{ book_url | jsonify }},
   "image": {{ book_image_url | jsonify }},
-  {% if b.ean %}"sku": {{ b.ean | jsonify }},{% endif %}
-  "brand": {
-    "@type": "Brand",
-    "name": "Damla Okul"
-  },
-  "category": {{ genre_label | jsonify }},
-  {% if grade_list %}"audience": {
-    "@type": "EducationalAudience",
-    "educationalRole": "student",
-    "audienceType": {{ grade_list | append: '. sınıf' | jsonify }}
-  },{% endif %}
-  "offers": {
-    "@type": "Offer",
-    "availability": "https://schema.org/InStock",
-    "url": {{ book_url | jsonify }}
-  },
-  "additionalType": "https://schema.org/Book",
+  {% if isbn_prefix == '978' or isbn_prefix == '979' %}"isbn": {{ ean_text | jsonify }},{% endif %}
+  {% if b.authors and b.authors.size > 0 %}"author": [{% for a in b.authors %}{"@type": "Person", "name": {{ a | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}],{% endif %}
+  {% if page_count > 0 %}"numberOfPages": {{ page_count }},{% endif %}
+  "publisher": {"@type": "Organization", "name": "Damla Yayınevi"},
+  "genre": {{ genre_label | jsonify }},
+  {% if about_list.size > 0 %}"about": {{ about_list | jsonify }},{% endif %}
+  {% if b.grades and b.grades.size > 0 %}"educationalLevel": [{% for g in b.grades %}{% if g == 0 %}"Okul öncesi"{% else %}"{{ g }}. sınıf"{% endif %}{% unless forloop.last %},{% endunless %}{% endfor %}],
+  "audience": {"@type": "EducationalAudience", "educationalRole": "student"},{% endif %}
   "inLanguage": "tr"
-  {% if b.languages and b.languages.size > 0 %},"workExample": {
-    "@type": "Book",
-    "inLanguage": {{ b.languages | first | jsonify }}
-  }{% endif %}
 }
 </script>
 <script type="application/ld+json">
@@ -76,8 +68,8 @@
     {
       "@type": "ListItem",
       "position": 3,
-      "name": {{ genre_label | jsonify }}{% if grade_list %},
-      "item": {{ products_url | append: '#' | append: grade_list | append: '-sinif/' | append: genre_path | jsonify }}{% endif %}
+      "name": {{ genre_label | jsonify }},
+      "item": {{ products_url | append: '#' | append: genre_path | jsonify }}
     },
     {
       "@type": "ListItem",

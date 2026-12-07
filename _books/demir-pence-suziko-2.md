@@ -42,7 +42,7 @@ bir hayatta kalma mücadelesinin tam ortasında bulurlar. Beyaz kıtanın zorlu
 buzullarında devasa katil balinalar, foklar ve penguenlerle dolu vahşi bir doğayla
 yüzleşirken, acımasız korsanların kurduğu ölümcül tuzaklardan da kurtulmak
 zorundadırlar.
-Heyecandan soluğunuzu kesecek bu soğuk cehennemde, dostluğun ve fedakâr-
-lığın en sıcak hâline tanık olacaksınız.
+Heyecandan soluğunuzu kesecek bu soğuk cehennemde, dostluğun ve fedakârlığın
+en sıcak hâline tanık olacaksınız.
 
 <!--more-->

@@ -35,9 +35,9 @@ youtube:
 
 # For adding excerpt add <!--more--> and break the line
 ---
-Birinci Dünya Savaşı’nın en çetin cephesi olan Çanakkale’de, “Çanakkale Geçil-
-mez!” destanını kanlarıyla yazan isimsiz kahramanların çarpıcı hikâyesi... Dünya-
-nın en güçlü donanmalarına karşı etten ve kemikten bir duvar ören Mehmetçik’in,
+Birinci Dünya Savaşı’nın en çetin cephesi olan Çanakkale’de, “Çanakkale Geçilmez!”
+destanını kanlarıyla yazan isimsiz kahramanların çarpıcı hikâyesi... Dünyanın
+en güçlü donanmalarına karşı etten ve kemikten bir duvar ören Mehmetçik’in,
 anaların kınalayarak cepheye gönderdiği kınalı kuzuların ve vatan uğruna can
 veren yiğitlerin destansı mücadelesi.
 Sara Gürbüz Özeren, bu eserinde Çanakkale ruhunu, cephedeki sarsılmaz

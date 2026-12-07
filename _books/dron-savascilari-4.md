@@ -35,8 +35,8 @@ youtube:
 
 # For adding excerpt add <!--more--> and break the line
 ---
-Karanlık Orman’ın derinliklerinden gelen ürpertici haberler tüm kasabayı sar-
-mış durumda: İnsanlar teker teker, iz bırakmadan ortadan kayboluyor! Emniyet
+Karanlık Orman’ın derinliklerinden gelen ürpertici haberler tüm kasabayı sarmış
+durumda: İnsanlar teker teker, iz bırakmadan ortadan kayboluyor! Emniyet
 güçlerinin bile çaresiz kaldığı bu büyük gizemi çözmek için devletin özel izniyle
 göreve çağrılan Yaren, Ümit ve Okan, kendilerini yepyeni ve çok daha tehlikeli
 bir operasyonun içinde bulurlar. Özel TİM ekipleriyle birlikte ormanın kalbindeki

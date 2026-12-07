@@ -1,6 +1,6 @@
 ---
 title: "Öykümatikle Tanışın"
-description: "Damla Yayın Kurulu tarafından geliştirilen 4 Katmanlı Beceri Temelli Hikâye Müfredatı, Öykümatik ölçme-değerlendirme sistemi ve interaktif demo."
+description: "Damla Yayın Kurulu tarafından geliştirilen 4 Katmanlı Beceri Temelli Hikâye Müfredatı ve Öykümatik ölçme-değerlendirme sistemi."
 layout: page
 permalink: "/oykumatikle-tanisin"
 redirect_from:
@@ -39,5 +39,3 @@ detaylı olarak sunulmaktadır.
 ---
 
 [Hikâye Müfredatı]({{ site.baseurl }}/hikaye-mufredati) sayfasında kazanım kodlama yapısını inceleyebilirsiniz.
-
-{% include oykumatik-demo-section.html %}

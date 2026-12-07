@@ -40,8 +40,8 @@ ve Caner, Suziko ile birlikte bu kez yönünü Asya’nın kadim topraklarına �
 Japonya’nın karlı Fuji Dağı’ndan Çin Seddi’ne, Orhun Abideleri’nden Hindistan’ın
 mistik sokaklarına uzanan bu devasa serüvende; nesli tükenmekte olan vahşi
 hayvanlar ve çözülmeyi bekleyen tarihî sırlar kahramanlarımızı bekliyor. Ancak
-peşlerindeki karanlık casuslar her zamankinden çok daha kararlıdır. Üstelik arı-
-zalanan Suziko’nun aslında hangi devlet adına çalıştığına dair büyük sırlar yavaş
+peşlerindeki karanlık casuslar her zamankinden çok daha kararlıdır. Üstelik arızalanan
+Suziko’nun aslında hangi devlet adına çalıştığına dair büyük sırlar yavaş
 yavaş gün yüzüne çıkarken, bu zorlu kaçış serüveni tüm sınırları zorlayacaktır.
 
 <!--more-->

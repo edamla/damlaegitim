@@ -1,6 +1,7 @@
 ---
 layout: previewbook
 title:  "Cankurtaran Denemeler Tüm Dersler 8. Sınıf"
+description: "8. sınıf öğrencileri için tüm dersleri kapsayan deneme kitabı. Örnek sayfaları sitede inceleyebilirsiniz."
 categories: [Eğitim, Ortaokul]
 
 # Standart Book Attributes

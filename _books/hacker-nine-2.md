@@ -37,11 +37,11 @@ youtube:
 ---
 Zamanın içinden gelen karanlık bir gölge ve yazılan hatalı bir kod... Hacker
 Nine’nin yazdığı gizemli şifreler sadece bilgisayar ekranlarını değil, zamanın ta
-kendisini de büküyor! Geçmiş ile geleceğin birbirine karıştığı, insanların alınla-
-rına çiplerin yerleştirildiği bu distopik dünyada her şeyin merkezinde acımasız
+kendisini de büküyor! Geçmiş ile geleceğin birbirine karıştığı, insanların alınlarına
+çiplerin yerleştirildiği bu distopik dünyada her şeyin merkezinde acımasız
 DijiAna vardır.
-Zekâ ile kalp arasında amansız bir seçimin yapılacağı bu zorlu savaşta, kah-
-ramanlarımız zamanı geri alabilecek mi? Unutmayın, en büyük savaş insanın
+Zekâ ile kalp arasında amansız bir seçimin yapılacağı bu zorlu savaşta, kahramanlarımız
+zamanı geri alabilecek mi? Unutmayın, en büyük savaş insanın
 kendi zihniyle olanıdır.
 
 <!--more-->

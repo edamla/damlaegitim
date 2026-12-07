@@ -6,15 +6,20 @@
 {% endif %}
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#ffffff">
+    <script>document.documentElement.classList.add('js')</script>
+    {% if page.noindex %}<meta name="robots" content="noindex, follow">{% endif %}
     {% unless page.url contains '/urunler/' %}
     {% comment %} title, description, canonical: {% seo %} {% endcomment %}
     {% endunless %}
 
     {% if page.url contains '/urunler/' %}
       {% assign content_stripped = page.content | strip_html | normalize_whitespace | strip %}
-      {% if page.description and page.description != "" %}
+      {% assign desc_head = page.description | slice: 0, 21 %}{% comment %} 48 kitaptaki kalıp açıklama yerine tanıtım metni {% endcomment %}
+      {% if desc_head == 'Maarif Modeli Türkçe ' and content_stripped.size > 80 %}
+        {% assign book_seo_description = content_stripped | truncate: 155, "…" %}
+      {% elsif page.description and page.description != "" %}
         {% assign book_seo_description = page.description | normalize_whitespace | truncate: 155, "…" %}
       {% elsif page.excerpt and page.excerpt != "" %}
         {% assign excerpt_stripped = page.excerpt | strip_html | normalize_whitespace | strip %}
@@ -100,10 +105,6 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon/favicon-16x16.png">
     <link rel="manifest" href="/assets/images/favicon/manifest.json">
 
-    {% if page.url == "/" or page.layout == 'book' or page.layout == 'previewbook' %}
-    <link rel="preload" href="{{ site.baseurl }}/assets/css/tiny-slider.css" as="style">
-    <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/tiny-slider.css">
-    {% endif %}
 
     {% if page.url == "/" %}
     {% assign first_slide = site.slides | first %}
@@ -135,62 +136,25 @@
     <!-- Font Awesome Icons (local) -->
     <link rel="stylesheet" href="{{site.baseurl}}/assets/css/fontawesome-all.min.css">
 
-    <!-- Bootstrap 5 -->
-    <link rel="stylesheet" href="{{site.baseurl}}/assets/css/bootstrap.min.css">
-
-    <!-- Theme & overrides -->
-    <link rel="stylesheet" href="{{site.baseurl}}/assets/css/theme.css">
-    <link rel="stylesheet" href="{{site.baseurl}}/assets/css/app.css">
+    <!-- Arayüz: token + bileşenler (shadcn/ui dili, saf CSS) -->
+    <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/ui.css?v={{ site.time | date: '%s' }}">
 
     {% include tracking-header.html %}
 
 </head>
 
-<body class="{% if page.url == "/" %} homefirstpage {% endif %}{% if page.layout == 'previewbook' %} layout-previewbook{% endif %}">
-
-    <!-- Navbar -->
-    <nav id="MagicMenu" class="site-nav topnav navbar navbar-expand-lg navbar-light bg-white fixed-top">
-    <div class="container">
-        <div class="site-nav__bar">
-        <a class="navbar-brand" href="{{ site.baseurl }}/">
-            <img class="site-nav__logo" src="{{site.baseurl}}/assets/images/logo.png" alt="{{site.name}}">
-        </a>
-
-        <div class="site-nav__search-bar d-lg-none">
-            {% include search-lunr.html mode='mobile' %}
-        </div>
-
-        <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#navbarColor02" aria-controls="navbarColor02" aria-expanded="false" aria-label="Menüyü aç/kapat">
-        <span class="navbar-toggler-icon"></span>
-        </button>
-        </div>
-        <div class="navbar-collapse collapse" id="navbarColor02">
-            <ul class="navbar-nav me-auto d-flex align-items-center">
-               {% include menu-header.html %}
-            </ul>
-            <ul class="navbar-nav d-lg-flex d-none flex-row align-items-center site-nav__search">
-                {% include search-lunr.html mode='desktop' %}
-            </ul>
-        </div>
-    </div>
-    </nav>
-
-    <!-- Search Results -->
-    <div id="lunrsearchresults">
-        <ul class="mb-0"></ul>
-    </div>
+{% assign wizard_page = false %}
+{% if page.layout == 'ogretmen-wizard' or page.permalink == '/kitapla-buyuyen-siniflar' %}{% assign wizard_page = true %}{% endif %}
+<body{% if wizard_page %} class="no-tabbar"{% endif %}>
+    <a class="skip-link" href="#main">İçeriğe geç</a>
+    {% include site-header.html %}
 
     <!-- Content -->
-    <main id="main" role="main" class="site-content">
+    <main id="main" class="site-content" tabindex="-1">
         {{ content }}
     </main>
 
-    {% unless page.ghost %}
-    {% include ai-seo-crawler.html %}
-    {% endunless %}
-
-    <script defer src="{{site.baseurl}}/assets/js/bootstrap.bundle.min.js"></script>
-    <script defer src="{{site.baseurl}}/assets/js/nav.js"></script>
+    <script defer src="{{ site.baseurl }}/assets/js/ui.js?v={{ site.time | date: '%s' }}"></script>
 
     {% if page.layout == 'post' %}
     <script id="dsq-count-scr" src="//{{site.disqus}}.disqus.com/count.js"></script>
@@ -199,16 +163,8 @@
 
     {% include tracking-footer.html %}
 
-    {% if page.url == "/" or page.url contains '/urunler' or page.layout == 'kademe-catalog' %}
+    {% if page.url == "/" or page.url contains '/urunler' or page.layout == 'kademe-catalog' or page.layout == 'tema' %}
     <script defer src="{{ site.baseurl }}/assets/js/book-filter.js?v={{ site.time | date: '%s' }}"></script>
-    {% endif %}
-
-    {% if page.url == "/" or page.layout == 'book' or page.layout == 'previewbook' %}
-    <script defer src="{{ site.baseurl }}/assets/js/tiny-slider.js"></script>
-    {% endif %}
-
-    {% if page.url == "/" %}
-    <script defer src="{{ site.baseurl }}/assets/js/slider-init.js?v={{ site.time | date: '%s' }}"></script>
     {% endif %}
 
     {% include search-lunr.html %}
@@ -216,7 +172,6 @@
     {% include scroll-fab.html %}
     {% include footer-menu.html %}
 
-    <script defer src="{{ site.baseurl }}/assets/js/scroll-fab.js?v={{ site.time | date: '%s' }}"></script>
 
 </body>
 

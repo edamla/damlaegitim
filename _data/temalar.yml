@@ -1,0 +1,136 @@
+# Tema sayfaları (/temalar/*) buradan beslenir.
+# alan: kitap front matter alanı (anatema | degerler); ad o alandaki yazımla birebir aynı olmalı.
+# Yeni tema: buraya kayıt + _pages/temalar/<slug>.md
+# Sıra: alan, sonra Türkçe alfabe (Liquid sort Ç/İ/Ö harflerini sona atar)
+- ad: "Arkadaşlık"
+  alan: anatema
+  slug: arkadaslik
+  giris: "Arkadaş edinmek, kırılmak ve barışmak çocukların her gün yaşadığı konulardır. Bu kitaplar arkadaşlığı konuşmak için güvenli bir zemin sunar."
+- ad: "Bilim ve Teknoloji"
+  alan: anatema
+  slug: bilim-ve-teknoloji
+  giris: "Bilimsel düşünme soru sormak, denemek ve yanılmakla başlar. Bu kitaplar icatları, buluşları ve teknolojiyi hikâyeye katar."
+- ad: "Cesaret ve Korkular"
+  alan: anatema
+  slug: cesaret-ve-korkular
+  giris: "Cesaret korkmamak değil, korkuya rağmen adım atmaktır. Bu kitaplar çocukların kendi korkularını adlandırmasına yardımcı olur."
+- ad: "Çevre Bilinci"
+  alan: anatema
+  slug: cevre-bilinci
+  giris: "Çevreyi korumak küçük ve sürekli alışkanlıklarla olur. Bu kitaplar çevre sorunlarını çocuğun anlayacağı ölçekte ele alır."
+- ad: "Dayanışma"
+  alan: anatema
+  slug: dayanisma
+  giris: "Zor bir işin birlikte kolaylaştığını görmek, çocuklara grup içinde rol almayı öğretir. Bu kitaplarda kahramanlar güçlerini birleştirir."
+- ad: "Doğa"
+  alan: anatema
+  slug: doga
+  giris: "Doğayı bir hikâyenin parçası olarak görmek, çocuğun çevresine bakışını değiştirir. Bu kitaplarda doğa yalnızca fon değil, hikâyenin bir kahramanıdır."
+- ad: "Empati"
+  alan: anatema
+  slug: empati
+  giris: "Bir başkasının gözünden bakmak, hikâye okurken doğal olarak çalışılan bir beceridir. Bu kitaplar duyguları fark etmeye ve anlamaya alan açar."
+- ad: "Gizem"
+  alan: anatema
+  slug: gizem
+  giris: "Gizemli bir hikâye okuru ipucu toplamaya ve tahmin yürütmeye iter. Dikkatli okuma ve çıkarım yapma çalışmaları için elverişli bir türdür."
+- ad: "İletişim"
+  alan: anatema
+  slug: iletisim
+  giris: "Dinlemek, kendini anlatmak ve yanlış anlaşılmayı düzeltmek öğrenilen becerilerdir. Bu kitaplar iletişimin hikâyeyi nasıl değiştirdiğini gösterir."
+- ad: "Kültür ve Tarih"
+  alan: anatema
+  slug: kultur-ve-tarih
+  giris: "Geçmişi bir kahramanın gözünden okumak, tarihi ezberden çıkarır. Bu kitaplar farklı dönemleri, gelenekleri ve yaşam biçimlerini hikâye içinde tanıtır."
+- ad: "Kültürel Miras"
+  alan: anatema
+  slug: kulturel-miras
+  giris: "Masallar, yapılar, el sanatları ve gelenekler kuşaktan kuşağa aktarılır. Bu kitaplar çocukları bu mirasla tanıştırır."
+- ad: "Macera"
+  alan: anatema
+  slug: macera
+  giris: "Macera kitapları hızlı akışıyla okumaya isteksiz öğrencileri de içine çeker. Bu kitaplarda kahramanlar engelleri aşarken karar vermeyi öğrenir."
+- ad: "Merak ve Keşif"
+  alan: anatema
+  slug: merak-ve-kesif
+  giris: "Merak, iyi bir okurun ilk adımıdır. Bu kitaplarda kahramanlar soru sorar, iz sürer ve bilmedikleri bir dünyaya adım atar."
+- ad: "Okul ve Eğitim"
+  alan: anatema
+  slug: okul-ve-egitim
+  giris: "Okul, çocuğun günlük dünyasının merkezidir. Bu kitaplar sınıfı, öğretmeni ve okul arkadaşlarını tanıdık bir hikâyeye dönüştürür."
+- ad: "Okuma ve Öğrenme"
+  alan: anatema
+  slug: okuma-ve-ogrenme
+  giris: "Okuma alışkanlığı, çocuğun kendi hızında ilerlediği ve okuduğunu konuştuğu yerde güçlenir. Bu kitaplar okumayı ve öğrenmeyi hikâyenin içine taşır."
+- ad: "Özgüven"
+  alan: anatema
+  slug: ozguven
+  giris: "Kendine güvenmek, güçlü yanlarını tanımak ve denemekten vazgeçmemekle gelişir. Bu kitaplarda kahramanlar yapabileceklerini adım adım keşfeder."
+- ad: "Paylaşma ve Yardımlaşma"
+  alan: anatema
+  slug: paylasma-ve-yardimlasma
+  giris: "Paylaşmak, karşılık beklemeden bir başkasını düşünmektir. Bu kitaplar yardımlaşmanın iki tarafı da nasıl etkilediğini gösterir."
+- ad: "Polisiye"
+  alan: anatema
+  slug: polisiye
+  giris: "Polisiye hikâyeler kanıt toplamayı, sıralamayı ve sonuca varmayı öğretir. Okuduğunu anlama ve muhakeme çalışmaları için uygundur."
+- ad: "Yolculuk ve Gezi"
+  alan: anatema
+  slug: yolculuk-ve-gezi
+  giris: "Yolculuk hikâyeleri yeni yerleri tanıtırken kahramanın değişimini de izletir. Coğrafya ve harita çalışmalarıyla birlikte okunabilir."
+- ad: "Adalet"
+  alan: degerler
+  slug: adalet
+  giris: "Adil olmak, herkese aynı şeyi vermekten fazlasını gerektirebilir. Bu kitaplar hak, eşitlik ve ön yargı üzerine düşünmeye alan açar."
+- ad: "Aile Bütünlüğü"
+  alan: degerler
+  slug: aile-butunlugu
+  giris: "Aile, çocuğun güven duyduğu ilk yerdir ve her aile birbirinden farklıdır. Bu kitaplar aile içinde dayanışmayı ve sevgiyi ele alır."
+- ad: "Çalışkanlık"
+  alan: degerler
+  slug: caliskanlik
+  giris: "Emek vermek ve vazgeçmemek, sonuç kadar değerlidir. Bu kitaplarda kahramanlar hedeflerine düzenli çabayla yaklaşır."
+- ad: "Duyarlılık"
+  alan: degerler
+  slug: duyarlilik
+  giris: "Çevresinde olup biteni fark etmek, harekete geçmenin ilk adımıdır. Bu kitaplar insana, hayvana ve çevreye dikkatle bakmayı destekler."
+- ad: "Dürüstlük"
+  alan: degerler
+  slug: durustluk
+  giris: "Doğruyu söylemek her zaman kolay değildir. Bu kitaplar dürüstlüğü, sonuçlarıyla birlikte konuşmaya imkân verir."
+- ad: "Estetik"
+  alan: degerler
+  slug: estetik
+  giris: "Güzeli fark etmek de öğrenilir. Bu kitaplar sanata, düzene ve çevredeki güzelliklere dikkat çeker."
+- ad: "Mahremiyet"
+  alan: degerler
+  slug: mahremiyet
+  giris: "Kişisel alanı tanımak ve başkasınınkine saygı göstermek çocuğun güvenliği için önemlidir. Bu kitaplar konuyu yaşa uygun biçimde açmaya yardımcı olur."
+- ad: "Merhamet"
+  alan: degerler
+  slug: merhamet
+  giris: "Merhamet, güçsüz olanı incitmemek ve ona el uzatmaktır. Bu kitaplar insanlara ve hayvanlara şefkatle yaklaşmayı konuşmaya açar."
+- ad: "Sabır"
+  alan: degerler
+  slug: sabir
+  giris: "Beklemek ve yeniden denemek çocuklar için zordur. Bu kitaplar emek ve zaman isteyen işlerin değerini hikâyeyle anlatır."
+- ad: "Sağlıklı Yaşam"
+  alan: degerler
+  slug: saglikli-yasam
+  giris: "Uyku, hareket, beslenme ve duygusal denge birlikte düşünülür. Bu kitaplar sağlıklı alışkanlıkları günlük yaşamın içinden anlatır."
+- ad: "Saygı"
+  alan: degerler
+  slug: saygi
+  giris: "Saygı, karşımızdakinin düşüncesine, emeğine ve sınırlarına değer vermektir. Bu kitaplar farklı insanlarla birlikte yaşamayı konuşmak için örnekler sunar."
+- ad: "Sorumluluk"
+  alan: degerler
+  slug: sorumluluk
+  giris: "Sorumluluk, üstlendiği işi sahiplenmek ve davranışının sonucunu görmektir. Bu kitaplar görev, söz ve seçimler üzerine konuşmaya imkân verir."
+- ad: "Temizlik"
+  alan: degerler
+  slug: temizlik
+  giris: "Temizlik, kişinin kendisine ve birlikte yaşadığı insanlara gösterdiği özendir. Bu kitaplar konuyu öğütten çıkarıp hikâyeye taşır."
+- ad: "Yardımseverlik"
+  alan: degerler
+  slug: yardimseverlik
+  giris: "Yardım etmek büyük imkânlar gerektirmez, bakmayı ve sormayı gerektirir. Bu kitaplar küçük iyiliklerin etkisini gösterir."

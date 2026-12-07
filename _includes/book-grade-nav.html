@@ -1,64 +1,19 @@
-<nav class="grade-nav" aria-label="Sınıf filtresi">
-    <ul class="grade-nav-list">
-        {% if include.grades %}
-        {% assign grade_keys = include.grades | split: "," %}
-        {% else %}
-        {% assign grade_keys = "0,1,2,3,4,5,6,7,8" | split: "," %}
-        {% endif %}
-        {% for grade in grade_keys %}
-            {% assign grade = grade | strip %}
-            {% case grade %}
-                {% when "0" %}
-                    {% assign grade_label = "Okul Öncesi" %}
-                    {% assign icon_one = "fa-child" %}
-                    {% assign icon_two = "fa-puzzle-piece" %}
-                {% when "1" %}
-                    {% assign grade_label = "1. Sınıf" %}
-                    {% assign icon_one = "fa-font" %}
-                    {% assign icon_two = "fa-book-reader" %}
-                {% when "2" %}
-                    {% assign grade_label = "2. Sınıf" %}
-                    {% assign icon_one = "fa-book-open" %}
-                    {% assign icon_two = "fa-plus" %}
-                {% when "3" %}
-                    {% assign grade_label = "3. Sınıf" %}
-                    {% assign icon_one = "fa-lightbulb" %}
-                    {% assign icon_two = "fa-flask" %}
-                {% when "4" %}
-                    {% assign grade_label = "4. Sınıf" %}
-                    {% assign icon_one = "fa-globe-americas" %}
-                    {% assign icon_two = "fa-ruler-combined" %}
-                {% when "5" %}
-                    {% assign grade_label = "5. Sınıf" %}
-                    {% assign icon_one = "fa-flask" %}
-                    {% assign icon_two = "fa-music" %}
-                {% when "6" %}
-                    {% assign grade_label = "6. Sınıf" %}
-                    {% assign icon_one = "fa-brain" %}
-                    {% assign icon_two = "fa-calculator" %}
-                {% when "7" %}
-                    {% assign grade_label = "7. Sınıf" %}
-                    {% assign icon_one = "fa-atom" %}
-                    {% assign icon_two = "fa-book" %}
-                {% when "8" %}
-                    {% assign grade_label = "8. Sınıf" %}
-                    {% assign icon_one = "fa-percent" %}
-                    {% assign icon_two = "fa-graduation-cap" %}
-            {% endcase %}
-        <li class="grade-nav-item" data-grade="{{ grade }}">
-            <button type="button" class="grade-nav-label" onclick="selectGrade(this, '{{ grade }}')">
-                <span class="grade-nav-icons" aria-hidden="true">
-                    <i class="fas {{ icon_one }}"></i>
-                    <i class="fas {{ icon_two }}"></i>
-                </span>
-                <span class="grade-nav-text">{{ grade_label }}</span>
-            </button>
-            <button type="button" class="grade-nav-caret" aria-label="Tür filtresi" aria-expanded="false" onclick="toggleGradeMenu(this, event)"><i class="fas fa-chevron-down" aria-hidden="true"></i></button>
-            <ul class="grade-submenu" role="menu">
-                <li><button type="button" role="menuitem" onclick="selectGenre(this, 'education')">Eğitim</button></li>
-                <li><button type="button" role="menuitem" onclick="selectGenre(this, 'story')">Hikaye</button></li>
-            </ul>
-        </li>
-        {% endfor %}
-    </ul>
-</nav>
+{% comment %} Sınıf + tür + tema filtresi. include.genres="none": yalnız sınıf (tema sayfaları). include.grades: "5,6,7,8" (kademe sayfaları). Davranış: book-filter.js {% endcomment %}
+{% assign grade_csv_in = include.grades | default: "0,1,2,3,4,5,6,7,8" %}
+{% assign grade_keys = grade_csv_in | split: "," %}
+<div class="filter-bar" role="group" aria-label="Kitap filtresi">
+  {% if grade_keys.size > 1 %}{% include grade-picker.html grades=grade_csv_in all=true %}{% endif %}
+  <div class="filter-bar__row">
+    {% unless include.genres == "none" %}<div class="tabs-list" role="group" aria-label="Tür">
+      <button type="button" class="tabs-trigger" data-genre-filter="" aria-pressed="true">Tümü</button>
+      <button type="button" class="tabs-trigger" data-genre-filter="education" aria-pressed="false">Eğitim</button>
+      <button type="button" class="tabs-trigger" data-genre-filter="story" aria-pressed="false">Hikaye</button>
+    </div>
+    <select class="filter-bar__theme" id="filter-theme" aria-label="Hikâye teması">
+      <option value="">Tema seç</option>
+      <optgroup label="Temalar">{% for t in site.data.temalar %}{% if t.alan == "anatema" %}<option value="{{ t.slug }}">{{ t.ad }}</option>{% endif %}{% endfor %}</optgroup>
+      <optgroup label="Değerler">{% for t in site.data.temalar %}{% if t.alan == "degerler" %}<option value="{{ t.slug }}">{{ t.ad }}</option>{% endif %}{% endfor %}</optgroup>
+    </select>{% endunless %}
+    <p class="filter-bar__count" id="filter-count" role="status"></p>
+  </div>
+</div>

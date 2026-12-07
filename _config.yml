@@ -160,7 +160,8 @@ collections:
 exclude:
   - README.markdown
   - README.md
-  - project.md
+  - AGENTS.md
+  - CLAUDE.md
   - design.md
   - package.json
   - grunt.js

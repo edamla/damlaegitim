@@ -1,5 +1,5 @@
 ---
-title: "Gizlilik Politikası"
+title: "Gizlilik ve KVKK"
 description: "Damla Okul gizlilik politikası, KVKK aydınlatma metni, çerez politikası ve kişisel verilerin korunması hakkında bilgilendirme."
 permalink: "/gizlilik-ve-kvkk"
 footer_show: true

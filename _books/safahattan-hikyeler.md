@@ -39,8 +39,8 @@ değil, toplumun her kesiminden insan manzaralarını anlatan muazzam manzum
 hikâyelerden oluşur. Yoksulluğu, çaresizliği, vatan özlemini ve her şeye rağmen
 yitirilmeyen o güçlü umudu anlatan bu unutulmaz eserler; genç nesillerin çok
 daha kolay anlayabilmesi ve bu eşsiz mirastan faydalanabilmesi için özenle
-nesre (düz yazıya) çevrildi. “Küfe”, “Seyfi Baba”, “Mahalle Kahvesi” gibi hafı-
-zalara kazınan Akif hikâyeleri, aslına sadık kalınarak hazırlanan bu derlemede
+nesre (düz yazıya) çevrildi. “Küfe”, “Seyfi Baba”, “Mahalle Kahvesi” gibi hafızalara
+kazınan Akif hikâyeleri, aslına sadık kalınarak hazırlanan bu derlemede
 yeniden hayat buluyor.
 Edebiyatımızın kökleriyle bağ kurmak ve millî bilinci hissetmek isteyen her yaştan
 okur için başucu niteliğinde bir eser.

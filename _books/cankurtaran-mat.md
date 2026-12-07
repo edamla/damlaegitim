@@ -1,6 +1,7 @@
 ---
 layout: previewbook
 title:  "Cankurtaran Denemeler Matematik 8. Sınıf"
+description: "8. sınıf öğrencileri için matematik deneme kitabı. Örnek sayfaları sitede inceleyebilirsiniz."
 categories: [Eğitim, Ortaokul]
 
 # Standart Book Attributes

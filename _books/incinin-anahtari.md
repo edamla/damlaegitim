@@ -35,8 +35,8 @@ youtube:
 
 # For adding excerpt add <!--more--> and break the line
 ---
-İnci ve Oğulcan’ın hayatları, tesadüfen buldukları kadim ve esrarengiz bir anah-
-tarla tamamen değişir. Karşılarına çıkan efsanevi Hüdhüd kuşu, onlara bu sihirli
+İnci ve Oğulcan’ın hayatları, tesadüfen buldukları kadim ve esrarengiz bir anahtarla
+tamamen değişir. Karşılarına çıkan efsanevi Hüdhüd kuşu, onlara bu sihirli
 anahtarın sadece gizli kapıları değil, hayvanların dilini anlamanın da yolunu
 açtığını söyler! Artık bütün hayvanlarla iletişim kurabilme yeteneği kazanan iki
 kardeş, doğanın sessiz dünyasına adım atarken kendilerini geri dönüşü olmayan,

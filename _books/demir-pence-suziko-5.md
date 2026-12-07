@@ -37,8 +37,8 @@ youtube:
 ---
 Kıtalararası casusluk oyununun yeni ve en vahşi durağı: Okyanusya! Afrika,
 Antarktika, Asya ve Avrupa’dan sonra Alper, Oğuz, Caner ve Suziko; kendilerini
-egzotik doğasıyla büyüleyen Avustralya ve Polinezya adalarında buluyor. Kan-
-gurular, Aborjinler, aktif yanardağlar ve tehlikeli köpek balıklarıyla dolu bu eşsiz
+egzotik doğasıyla büyüleyen Avustralya ve Polinezya adalarında buluyor. Kangurular,
+Aborjinler, aktif yanardağlar ve tehlikeli köpek balıklarıyla dolu bu eşsiz
 coğrafyada, kahramanlarımızın peşindeki karanlık güçler de boş durmuyor. Koca
 okyanusta mahsur kalma tehlikesiyle yüzleşen ekip, zekâlarını ve dostluklarını
 kullanarak bu amansız takipten kurtulmak zorundadır.

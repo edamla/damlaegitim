@@ -40,7 +40,7 @@ süsleyen uzay istasyonuna gitmeye hak kazanırlar. Ancak meraklarına yenik
 düşerek gizlice bir uzay mekiğine binmeleri, bu sıradan okul gezisini evrenin
 derinliklerine uzanan büyük bir serüvene dönüştürür.
 Uçsuz bucaksız uzayın karanlığında “Robotlar Gezegeni” ile tanışan üç cesur
-arkadaş, eve dönmenin yollarını ararken esaretle, teknolojik tehlikelerle ve dost-
-luğun gerçek gücüyle yüzleşeceklerdir.
+arkadaş, eve dönmenin yollarını ararken esaretle, teknolojik tehlikelerle ve dostluğun
+gerçek gücüyle yüzleşeceklerdir.
 
 <!--more-->

@@ -36,8 +36,8 @@ youtube:
 # For adding excerpt add <!--more--> and break the line
 ---
 Zeynep, Elif, Soykan ve Miraç’ın sıradan geçeceğini sandıkları yaz tatili, Hayalet
-Adası açıklarında yaptıkları bir dalışla kâbusa dönüşür. Köpek balıklarından ka-
-çarken yanlışlıkla sığındıkları denizaltı mağarası, aslında hiç de güvenli bir yer
+Adası açıklarında yaptıkları bir dalışla kâbusa dönüşür. Köpek balıklarından kaçarken
+yanlışlıkla sığındıkları denizaltı mağarası, aslında hiç de güvenli bir yer
 değildir! Aniden kapanan kapıların ardında kendilerini karanlık, tuzaklarla dolu
 devasa bir labirentin içinde bulan dört arkadaş; görünmez bir gücün oynadığı
 tehlikeli oyunlarla sınanacaktır.

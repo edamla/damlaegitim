@@ -1,6 +1,7 @@
 ---
 layout: previewbook
 title:  "Hafta İçi Ödevlerim 2. Sınıf"
+description: "2. sınıf öğrencileri için hafta içi ödev kitabı. Örnek sayfaları sitede inceleyebilirsiniz."
 categories: [Eğitim, İlkokul]
 
 # Standart Book Attributes

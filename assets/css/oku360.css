@@ -28,7 +28,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -561,7 +561,7 @@
 
 .oku360-pillar__cover figcaption {
   margin-top: 0.35rem;
-  font-size: 0.68rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -576,7 +576,7 @@
 .oku360-pillar p {
   margin: 0;
   color: var(--oku-ink-muted);
-  font-size: 0.92rem;
+  font-size: 1rem;
   line-height: 1.65;
 }
 
@@ -591,14 +591,14 @@
   gap: 0.4rem;
   width: fit-content;
   margin-top: 0.1rem;
-  font-size: 0.92rem;
+  font-size: 1rem;
   font-weight: 600;
   color: var(--oku-accent-dark);
   text-decoration: none;
 }
 
 .oku360-pillar__link i {
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   transition: transform 0.15s ease;
 }
 
@@ -722,7 +722,7 @@
   display: -webkit-box;
   width: 100%;
   margin-top: 0.45rem;
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
   line-height: 1.35;
   text-align: center;
   color: var(--oku-ink-muted);
@@ -877,4 +877,13 @@
     top: auto;
     min-height: 0;
   }
+}
+
+/* Dar ekranda kapak üstte, metin altta (yan yana iken metin sütunu çok daralıyor) */
+@media (max-width: 575.98px) {
+  .oku360-hero { min-height: 0; }
+  .oku360-hero__layout { padding-block: 2rem; }
+  .oku360-hero__shell { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
+  .oku360-hero__media { width: 11rem; }
+  .oku360-hero .oku360-actions { justify-content: center; }
 }

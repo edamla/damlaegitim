@@ -1,0 +1,11 @@
+---
+layout: null
+permalink: /llms/temalar.txt
+---
+# Temalar
+> Tema ve değerlere göre Damla Okul hikâye kitapları. Ana indeks: {{ site.url }}{{ site.baseurl }}/llms.txt
+{% for t in site.data.temalar %}
+## [{{ t.ad }}]({{ site.url }}{{ site.baseurl }}/temalar/{{ t.slug }})
+{{ t.giris }}
+{% for b in site.books %}{% if b[t.alan] contains t.ad %}- [{{ b.title | strip }}]({{ site.url }}{{ site.baseurl }}{{ b.url }}) — sınıf: {{ b.grades | join: ", " }}
+{% endif %}{% endfor %}{% endfor %}

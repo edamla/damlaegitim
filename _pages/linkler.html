@@ -12,7 +12,7 @@ show_title: false
 <style>
 .review-links {
   width: 100%;
-  max-width: 44rem;
+  max-width: none;
   margin: 0 auto;
   font-family: var(--font-sans);
 }
@@ -48,7 +48,7 @@ show_title: false
   border-radius: var(--radius);
   border: 1px solid var(--color-border);
   background: #fff;
-  font-size: 0.95rem;
+  font-size: 1rem;
   font-family: var(--font-sans);
   outline: none;
   box-shadow: var(--shadow-sm);
@@ -61,9 +61,9 @@ show_title: false
 }
 
 .review-links__list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.625rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+  gap: 0.75rem;
 }
 
 .review-links__card {
@@ -131,7 +131,7 @@ show_title: false
   align-self: flex-start;
   background: rgba(3, 168, 124, 0.12);
   color: var(--color-primary-dark);
-  font-size: 0.7rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   letter-spacing: 0.02em;
   padding: 0.2rem 0.5rem;
@@ -169,10 +169,10 @@ show_title: false
   justify-content: center;
   gap: 0.35rem;
   font-weight: 600;
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   padding: 0.45rem 0.5rem;
   border-radius: 8px;
-  white-space: nowrap;
+  min-width: 0;
 }
 
 .review-links__actions .btn i {
@@ -286,9 +286,10 @@ show_title: false
                 target="_blank"
                 rel="noopener noreferrer"
                 class="btn btn-primary btn-sm review-links__open"
+                aria-label="İncele: {{ book.title | strip | escape }}"
               >
                 <i class="fas fa-external-link-alt" aria-hidden="true"></i>
-                <span>Kitabı incele</span>
+                <span>İncele</span>
               </a>
               <a
                 href="{{ site.baseurl }}{{ book.url }}"
@@ -302,17 +303,19 @@ show_title: false
                 target="_blank"
                 rel="noopener noreferrer"
                 class="btn btn-sm review-links__whatsapp"
+                aria-label="WhatsApp’ta paylaş: {{ book.title | strip | escape }}" title="WhatsApp’ta paylaş"
               >
                 <i class="fab fa-whatsapp" aria-hidden="true"></i>
-                <span>Whatsappda paylaş</span>
+                <span>WhatsApp</span>
               </a>
               <button
                 type="button"
                 class="btn btn-outline-secondary btn-sm review-links__copy"
+                title="İnceleme bağlantısını kopyala"
                 data-link="{{ book.preview_link }}"
               >
                 <i class="far fa-copy" aria-hidden="true"></i>
-                <span>Linki kopyala</span>
+                <span>Kopyala</span>
               </button>
             </div>
           </div>
@@ -361,7 +364,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
       navigator.clipboard.writeText(url).then(function () {
         var span = button.querySelector('span');
-        var original = span ? span.textContent : 'Linki kopyala';
+        var original = span ? span.textContent : 'Kopyala';
         if (span) span.textContent = 'Kopyalandı!';
         button.classList.add('copied');
 

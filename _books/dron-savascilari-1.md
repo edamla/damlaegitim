@@ -35,14 +35,14 @@ youtube:
 
 # For adding excerpt add <!--more--> and break the line
 ---
-Yaren, Ümit ve Okan, öğretmenleri tarafından özel bir proje için seçilmiş, bir-
-birinden yetenekli üç yakın arkadaştır. Sadece okul laboratuvarıyla yetinmeyip
+Yaren, Ümit ve Okan, öğretmenleri tarafından özel bir proje için seçilmiş, birbirinden
+yetenekli üç yakın arkadaştır. Sadece okul laboratuvarıyla yetinmeyip
 bilim insanlarından da destek alarak eşsiz bir dron tasarlamak için gece gündüz
 çalışırlar. Ancak her büyük buluşun önünde zorlu engeller vardır; onların engeli
 ise bu başarıyı kıskanan Necdet ve Kenan’dır!
 Rakiplerinin tüm sabotaj girişimlerine rağmen azimle projelerini geliştiren ekibimiz,
 mükemmelliğe ulaşmak için deneme uçuşlarına başlar. Ne var ki, gökyüzündeki
-bu sessiz denemeler gizemli “Dron Avcısı”nın radarına takıldığında, olaylar kim-
-senin beklemediği, tehlikeli bir teknoloji savaşına dönüşecektir.
+bu sessiz denemeler gizemli “Dron Avcısı”nın radarına takıldığında, olaylar kimsenin
+beklemediği, tehlikeli bir teknoloji savaşına dönüşecektir.
 
 <!--more-->

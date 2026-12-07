@@ -36,8 +36,8 @@ youtube:
 # For adding excerpt add <!--more--> and break the line
 ---
 Ceyda ve Beyza, görünüşte sıradan iki kız kardeş gibi dursalar da tıpkı dedeleri
-gibi sınır tanımayan bir hayal gücüne ve bilime karşı tükenmez bir meraka sa-
-hiptirler. Tatlı mı tatlı ama bir o kadar da çılgın “Mucit Dede”lerinin atölyesinde
+gibi sınır tanımayan bir hayal gücüne ve bilime karşı tükenmez bir meraka sahiptirler.
+Tatlı mı tatlı ama bir o kadar da çılgın “Mucit Dede”lerinin atölyesinde
 vakit geçiren bu zeki ikizler; zaman zaman yaptıkları ufak yaramazlıklarla icatları
 birbirine katarak dedelerini çileden çıkarsalar da bilimin eğlenceli dünyasından
 asla kopamazlar.

@@ -9,25 +9,19 @@ permalink: /llms.txt
 - [Hakkımızda]({{ site.url }}{{ site.baseurl }}/hakkimizda): Damla Yayınevi geçmişi, okul yayınları ve Yeni Maarif Modeli uyumlu içerik yaklaşımı
 - [Ölçme ve Değerlendirme]({{ site.url }}{{ site.baseurl }}/olcme-degerlendirme): 4 Boyutlu Ölçme-Değerlendirme Sistemi, PISA destekli sorular ve Akıllı Optik
 - [Oku360 Okuma Atölyesi]({{ site.url }}{{ site.baseurl }}/oku360): TYMM okuma programı; [İlkokul Çocuk Edebiyatı Kataloğu]({{ site.url }}{{ site.baseurl }}/kataloglar/ilkokul-katalogu) ve [Ortaokul Kataloğu]({{ site.url }}{{ site.baseurl }}/kataloglar/ortaokul-katalogu); Hikâye Müfredatı ve Öykümatik.
-- [Öykümatikle Tanışın]({{ site.url }}{{ site.baseurl }}/oykumatikle-tanisin): Hikâye kitapları için 4 boyutlu ölçme-değerlendirme, kazanım analizi ve interaktif demo
+- [Öykümatikle Tanışın]({{ site.url }}{{ site.baseurl }}/oykumatikle-tanisin): Hikâye kitapları için 4 boyutlu ölçme-değerlendirme ve kazanım analizi
 - [Öğretmen Köşesi]({{ site.url }}{{ site.baseurl }}/ogretmen): Sınıfa uygun ürün listesi oluşturma ve talep gönderme
 - [Okuma Listeleri]({{ site.url }}{{ site.baseurl }}/okuma-listeleri): Sınıf ve tema bazlı hikaye önerileri
 - [Maarif Modeli]({{ site.url }}{{ site.baseurl }}/maarif-modeli): Eğitim setlerinde kazanım tablosu açıklaması
-- [Okul programı teklifi]({{ site.url }}{{ site.baseurl }}/teklif): Müdür / idareci lead formu
 - [Sıkça Sorulan Sorular]({{ site.url }}{{ site.baseurl }}/sss): Maarif Modeli uyumu, sipariş ve ürün seçimi hakkında yanıtlar
 - [Ürünler]({{ site.url }}{{ site.baseurl }}/urunler): Sınıf ve tür bazlı eğitim setleri ile hikaye kitapları kataloğu
 - [Kataloglar]({{ site.url }}{{ site.baseurl }}/kataloglar): PDF ve HTML yayın katalogları
-{% assign featured_slugs = "akilli-damla-egitim-seti-1,montessori-egitim-seti-,arda-ile-damla-ilkokuma-egitim-seti,dikkat-zeka-seti,kral-egitim-seti-2,cilgin-problemler,yeni-nesil-kral-deneme,dedektif-kuruntusu-1" | split: "," %}
-{% for slug in featured_slugs %}
-{% assign book = site.books | where_exp: "b", "b.url contains slug" | first %}
-{% if book %}- [{{ book.title }}]({{ site.url }}{{ site.baseurl }}{{ book.url }}): {% if book.description %}{{ book.description | strip }}{% else %}{{ book.title }} — Damla Okul.{% endif %}
-{% endif %}
-{% endfor %}
 
 ## Bölümler
 - [Ana Sayfalar]({{ site.url }}{{ site.baseurl }}/llms/ana-sayfalar.txt): Site sayfaları ve kurumsal bilgi
 - [Eğitim Kitapları]({{ site.url }}{{ site.baseurl }}/llms/egitim-kitaplari.txt): Tüm eğitim setleri ({{ site.books | where_exp: "b", "b.genre == 'education'" | size }} ürün)
 - [Hikaye Kitapları]({{ site.url }}{{ site.baseurl }}/llms/hikaye-kitaplari.txt): Tüm hikaye kitapları ({{ site.books | where_exp: "b", "b.genre == 'story'" | size }} ürün)
+- [Temalar]({{ site.url }}{{ site.baseurl }}/llms/temalar.txt): Tema ve değerlere göre hikâye kitapları
 - [Kataloglar]({{ site.url }}{{ site.baseurl }}/llms/kataloglar.txt): PDF/HTML kataloglar
 
 ## Optional

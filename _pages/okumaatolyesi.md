@@ -73,7 +73,7 @@ Türkiye’de ilk ve tek **Damla Yayın Kurulu Hikâye Müfredatı**, okuduğunu
 
 **Okuma Atölyesi Süreç Değerlendirme Sistemi (Öykümatik)**, öğrencinin okuduğunu anlama düzeyini kazanım bazında ölçer ve öğretmene somut veri sunar. Hangi kazanımda destek gerektiği netleşir; sınıf içi planlama kolaylaşır.
 
-- [Öykümatikle Tanışın ve demo](/oykumatikle-tanisin#oykumatik-demo)
+- [Öykümatikle Tanışın](/oykumatikle-tanisin)
 - [Ölçme ve Değerlendirme](/olcme-degerlendirme)
 
 ## Öğretmenler için

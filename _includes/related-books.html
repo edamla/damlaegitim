@@ -1,94 +1,91 @@
 {% comment %}
-  İlgili ürünler: aynı genre + grades kesişimi (en fazla 20).
+  Ürün sayfası önerileri. Her satırın gerekçesi veriden gelir; satış/popülerlik iddiası yoktur.
+  1) Seri: aynı dosya adı, sonda numara (hikâye)  2) Paket: bu barkodu içeren _bundles kayıtları
+  3) Benzer: aynı tür + sınıf, ortak anatema sayısına göre  4) Tamamlayıcı: aynı sınıfın diğer türü
 {% endcomment %}
 {% assign book = include.book | default: page %}
-{% assign related_count = 0 %}
-{% assign related_limit = 20 %}
-{% assign slider_slug = book.url | remove: '/urunler/' | remove: '/' | default: 'kitap' %}
-
 {% if book.genre and book.url %}
-{% assign related_pool = site.books | where: "genre", book.genre | where_exp: "b", "b.url != book.url" %}
-{% capture related_items %}
-{% for b in related_pool %}
-  {% if related_count >= related_limit %}{% break %}{% endif %}
-  {% assign grade_match = false %}
-  {% if book.grades.size == 0 %}
-    {% assign grade_match = true %}
-  {% else %}
-    {% for g in book.grades %}
-      {% if b.grades contains g %}
-        {% assign grade_match = true %}
-      {% endif %}
-    {% endfor %}
+{% comment %} eanimage.html ve book-card.html "book" değişkenini değiştirir: gerekenler rb_* içinde saklanır, sonda book geri yüklenir {% endcomment %}
+{% assign rb_book = book %}{% assign rb_genre = book.genre %}
+{% assign rb_none = "" | split: "" %}
+{% assign rb_themes = book.anatema | default: rb_none %}
+{% assign rb_slug = book.url | split: "/" | last | remove: ".html" %}
+{% assign rb_no = rb_slug | split: "-" | last %}
+{% assign rb_no_int = rb_no | plus: 0 | append: "" %}
+{% assign rb_series = "" %}
+{% if book.genre == "story" and rb_no == rb_no_int %}{% assign rb_tail = "-" | append: rb_no | append: "|" %}{% assign rb_series = rb_slug | append: "|" | replace: rb_tail, "-" %}{% endif %}
+{% assign rb_len = rb_series.size %}
+
+{% assign series_keys = "" %}{% assign same_keys = "" %}{% assign cross_keys = "" %}
+{% for b in site.books %}
+  {% if b.url == book.url %}{% continue %}{% endif %}
+  {% if rb_len > 0 %}
+    {% assign b_slug = b.url | split: "/" | last | remove: ".html" %}
+    {% assign b_head = b_slug | slice: 0, rb_len %}
+    {% if b_head == rb_series %}
+      {% assign b_no = b_slug | remove_first: rb_series %}{% assign b_no_int = b_no | plus: 0 | append: "" %}
+      {% if b_no == b_no_int %}{% assign b_sort = b_no | plus: 1000 %}{% capture series_keys %}{{ series_keys }}{{ b_sort }}:{{ forloop.index0 }},{% endcapture %}{% continue %}{% endif %}
+    {% endif %}
   {% endif %}
-  {% if grade_match %}
-    <div class="item">
-      {% include book-card.html book=b %}
-    </div>
-    {% assign related_count = related_count | plus: 1 %}
-  {% endif %}
+  {% assign fit = false %}{% for g in book.grades %}{% if b.grades contains g %}{% assign fit = true %}{% break %}{% endif %}{% endfor %}
+  {% unless fit %}{% continue %}{% endunless %}
+  {% assign score = 100 %}
+  {% if b.genre == book.genre %}
+    {% for t in rb_themes %}{% if b.anatema contains t %}{% assign score = score | plus: 2 %}{% endif %}{% endfor %}
+    {% if book.authors.size > 0 and b.authors == book.authors %}{% assign score = score | plus: 1 %}{% endif %}
+  {% elsif b.grades.size == 1 %}{% assign score = score | plus: 1 %}{% endif %}
+  {% comment %} Eşit puanlılar her kitapta farklı sırayla gelsin {% endcomment %}
+  {% assign mix = book.title.size | times: 37 | plus: rb_slug.size | times: 11 | plus: forloop.index0 | times: 89 | modulo: 997 | plus: 1000 %}
+  {% if b.genre == book.genre %}{% capture same_keys %}{{ same_keys }}{{ score }}-{{ mix }}:{{ forloop.index0 }},{% endcapture %}
+  {% else %}{% capture cross_keys %}{{ cross_keys }}{{ score }}-{{ mix }}:{{ forloop.index0 }},{% endcapture %}{% endif %}
 {% endfor %}
-{% endcapture %}
+{% assign series_list = series_keys | strip_newlines | remove: " " | split: "," | sort %}
+{% assign same_list = same_keys | strip_newlines | remove: " " | split: "," | sort | reverse %}
+{% assign cross_list = cross_keys | strip_newlines | remove: " " | split: "," | sort | reverse %}
+{% assign book_ean_s = book.ean | append: "" %}
+{% capture rb_bundles %}{% for bundle in site.bundles %}{% assign eans_s = bundle.eans | join: "," %}{% if book_ean_s != "" and eans_s contains book_ean_s %}
+      <a class="offer-bundle" href="{{ site.baseurl }}{{ bundle.url }}">
+        {% if bundle.ean %}{% include eanimage.html book=bundle img_only="yes" img_class="offer-bundle__cover" alt="" width="80" height="112" loading="lazy" %}{% endif %}
+        <span><small>Bu kitap pakette</small><strong>{{ bundle.title }}</strong><span>{{ bundle.eans.size }} ürün bir arada</span></span>
+        <i class="fas fa-chevron-right" aria-hidden="true"></i>
+      </a>{% endif %}{% endfor %}{% endcapture %}
+{% assign rb_bundles = rb_bundles | strip %}
 
-{% if related_count > 0 %}
-<section class="related-books container" aria-label="İlgili ürünler">
-  <h2 class="related-books__heading h5 fw-bold">İlgili Ürünler</h2>
-  <div class="related-books-slider">
-    <div class="related-books-slider__track" id="related-slider-{{ slider_slug }}">
-      {{ related_items }}
-    </div>
-  </div>
-</section>
-<script>
-(function () {
-  var selector = '#related-slider-{{ slider_slug }}';
-
-  function initRelatedSlider() {
-    if (typeof tns !== 'function') return false;
-    var container = document.querySelector(selector);
-    if (!container) return false;
-    if (container.classList.contains('tns-slider')) return true;
-
-    tns({
-      container: selector,
-      items: 2,
-      slideBy: 1,
-      mouseDrag: true,
-      swipeAngle: false,
-      loop: false,
-      autoplay: false,
-      controls: true,
-      controlsText: ['<', '>'],
-      controlsPosition: 'bottom',
-      nav: false,
-      gutter: 16,
-      edgePadding: 8,
-      responsive: {
-        576: { items: 2, gutter: 16 },
-        768: { items: 3, gutter: 20 },
-        992: { items: 4, gutter: 24, edgePadding: 0 }
-      }
-    });
-    return true;
-  }
-
-  function waitForSlider() {
-    if (initRelatedSlider()) return;
-    var attempts = 0;
-    var timer = setInterval(function () {
-      attempts += 1;
-      if (initRelatedSlider() || attempts > 50) {
-        clearInterval(timer);
-      }
-    }, 100);
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', waitForSlider);
-  } else {
-    waitForSlider();
-  }
-})();
-</script>
+<div class="offers container">
+{% if series_list.size > 0 or rb_bundles != "" %}
+<div class="offers__top">
+  {% if series_list.size > 0 %}
+  <section class="offer-series" aria-labelledby="series-heading" data-list-group>
+    <h2 class="h4" id="series-heading">Seriyi tamamlayın</h2>
+    <p class="text-muted">Bu kitabın dışında seride {{ series_list.size }} kitap daha var.</p>
+    <ul>
+      {% for k in series_list %}{% assign i = k | split: ":" | last | plus: 0 %}{% assign b = site.books[i] %}
+      <li>
+        <a href="{{ site.baseurl }}{{ b.url }}">{% include eanimage.html book=b img_only="yes" img_class="offer-series__cover" alt="" width="48" height="68" loading="lazy" %}<span>{{ b.title }}</span></a>
+        {% include list-toggle.html book=b variant="icon" %}
+      </li>
+      {% endfor %}
+    </ul>
+    <button type="button" class="btn btn-primary" data-list-all><i class="fas fa-layer-group" aria-hidden="true"></i><span>Serinin kalanını listeme ekle</span></button>
+  </section>
+  {% endif %}
+  {% if rb_bundles != "" %}
+  <section class="offer-bundles" aria-labelledby="bundle-heading">
+    <h2 class="h4" id="bundle-heading">Paket olarak alın</h2>
+    {{ rb_bundles }}
+  </section>
+  {% endif %}
+</div>
 {% endif %}
+
+{% if same_list.size > 0 %}
+{% if rb_genre == "story" and rb_themes.size > 0 %}{% assign row_title = "Benzer temalı hikâyeler" %}{% assign row_text = "Aynı sınıf düzeyinde, bu kitapla en çok ortak teması olanlar" %}{% elsif rb_genre == "story" %}{% assign row_title = "Aynı sınıf için hikâyeler" %}{% assign row_text = "Bu kitapla aynı sınıf düzeyine uygun hikâye kitapları" %}{% else %}{% assign row_title = "Aynı sınıfın diğer eğitim ürünleri" %}{% assign row_text = "Bu ürünle aynı sınıf düzeyi için hazırlananlar" %}{% endif %}
+{% include offer-row.html id="similar" title=row_title text=row_text keys=same_list themes=rb_themes %}
+{% endif %}
+{% if cross_list.size > 0 %}
+{% if rb_genre == "story" %}{% assign row_title = "Dersleri de tamamlayın" %}{% assign row_text = "Okuma listenizin yanına aynı sınıfın eğitim ürünleri" %}{% else %}{% assign row_title = "Yanına okuma kitabı ekleyin" %}{% assign row_text = "Aynı sınıf düzeyi için hikâye kitapları" %}{% endif %}
+{% include offer-row.html id="cross" title=row_title text=row_text keys=cross_list themes=rb_none %}
+{% endif %}
+</div>
+{% assign book = rb_book %}
 {% endif %}

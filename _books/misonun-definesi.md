@@ -35,8 +35,8 @@ youtube:
 
 # For adding excerpt add <!--more--> and break the line
 ---
-Ölüm döşeğindeki Mişon’un dudaklarından dökülen sır, İstanbul’un en usta hır-
-sızı Cingöz Recai’yi harekete geçiriyor! Mişon’un gizli definesinin ve kimsenin
+Ölüm döşeğindeki Mişon’un dudaklarından dökülen sır, İstanbul’un en usta hırsızı
+Cingöz Recai’yi harekete geçiriyor! Mişon’un gizli definesinin ve kimsenin
 açamadığı o esrarlı kasaların peşine düşen Cingöz, yine zekâsını ve kurnazlığını
 konuşturuyor. Ancak bu kez içeriden sızdırılan bilgiler ve beklenmedik ihanetler,
 işleri içinden çıkılmaz bir hâle sokacaktır.

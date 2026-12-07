@@ -40,8 +40,8 @@ kazasıyla tamamen değişir. Enkazdan kurtarmayı başardıkları tek şey, dı
 zarif bir insana benzeyen ancak aslında üstün yetenekli bir yapay zekâ robotu
 olan Suziko’dur! Gizli bir görev için kıtalararası araştırmalar yapan Suziko’nun
 peşindeki karanlık ajanlar, kahramanlarımızı da bu tehlikeli oyunun içine çeker.
-Afrika’nın kızgın çöllerinden Nil havzasına, vahşi savanalardan piramitlere uza-
-nan bu soluksuz casusluk serüveni; gizem, macera ve tehlike dolu sayfalarıyla
+Afrika’nın kızgın çöllerinden Nil havzasına, vahşi savanalardan piramitlere uzanan
+bu soluksuz casusluk serüveni; gizem, macera ve tehlike dolu sayfalarıyla
 sizleri bekliyor.
 
 <!--more-->

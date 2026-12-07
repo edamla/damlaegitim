@@ -1,6 +1,7 @@
 ---
 layout: previewbook
 title:  "Pisa Türkçe 8. Sınıf"
+description: "8. sınıf öğrencileri için PISA odaklı Türkçe kitabı. Örnek sayfaları sitede inceleyebilirsiniz."
 categories: [Eğitim, Ortaokul]
 
 # Standart Book Attributes

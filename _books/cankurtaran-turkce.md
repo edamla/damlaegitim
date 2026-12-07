@@ -1,6 +1,7 @@
 ---
 layout: previewbook
 title:  "Cankurtaran Denemeler Türkçe 8. Sınıf"
+description: "8. sınıf öğrencileri için Türkçe deneme kitabı. Örnek sayfaları sitede inceleyebilirsiniz."
 categories: [Eğitim, Ortaokul]
 
 # Standart Book Attributes

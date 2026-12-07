@@ -3,7 +3,10 @@
   Bu include yalnızca description metnini çıktı olarak üretir.
 {% endcomment %}
 {% assign content_stripped = page.content | strip_html | normalize_whitespace | strip %}
-{% if page.description and page.description != "" %}
+{% assign desc_head = page.description | slice: 0, 21 %}{% comment %} 48 kitaptaki kalıp açıklama yerine tanıtım metni {% endcomment %}
+{% if desc_head == 'Maarif Modeli Türkçe ' and content_stripped.size > 80 %}
+{{ content_stripped | truncate: 155, "…" }}
+{% elsif page.description and page.description != "" %}
 {{ page.description | normalize_whitespace | truncate: 155, "…" }}
 {% elsif page.excerpt and page.excerpt != "" %}
   {% assign excerpt_stripped = page.excerpt | strip_html | normalize_whitespace | strip %}

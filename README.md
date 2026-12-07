@@ -3,7 +3,7 @@
 > **Dokümantasyon:** Bu projenin belgeleri üç dosyada toplanmıştır; ilgili değişiklikte o dosyayı güncelleyin:
 >
 > - [README.md](README.md) — Genel bakış, kurulum ve hızlı başlangıç *(bu dosya)*
-> - [project.md](project.md) — Teknik mimari ve geliştirme kuralları
+> - [AGENTS.md](AGENTS.md) — Teknik mimari ve geliştirme kuralları (`CLAUDE.md` buraya yönlendirir)
 > - [design.md](design.md) — Stil, tasarım sistemi ve UI bileşenleri
 >
 > Wizard / TYMM runtime verisi: [edamla/data](https://github.com/edamla/data) → `damla_site.zip` → `sh scripts/import_site_data.sh`
@@ -20,14 +20,15 @@ Yeni Maarif Modeline uygun eğitim setleri, hikaye kitapları ve kataloglar tek 
 - **Kataloglar** — Html / PDF katalog görüntüleme
 - **Anasayfa slider** — Kampanya ve duyuru görselleri
 - **Instagram carousel** — `@okul.damla` hesabının güncel gönderileri (Behold JSON feed)
-- **Spotlight arama** — Lunr.js ile kitap araması (`Ctrl+K`); site genelinde `?q=` deep link ve paylaşılabilir arama URL'si
-- **Sticky navbar** — Scroll’da kaybolmayan sabit üst menü (mobil + masaüstü)
-- **3 sütunlu footer** — Ürünler, önemli bilgiler, iletişim ve sosyal medya
-- **Mobil uyumlu** — Bootstrap 5 responsive grid; hamburger menü alt satırda açılır
+- **Arama** — Lunr.js ile Türkçe harfe duyarsız kitap araması (`Ctrl+K`); site genelinde `?q=` deep link ve paylaşılabilir arama URL'si
+- **shadcn/ui tasarım dili** — Token tabanlı, saf CSS + vanilla JS bileşenler; Node veya derleme adımı yok
+- **Mobil öncelikli gezinme** — Altta sabit çubuk (Anasayfa, Ürünler, Ara, Öğretmen, Menü), yapışkan filtre, akordeon footer
 - **Statik & hızlı** — Jekyll ile önceden derlenmiş HTML, GitHub Pages üzerinde yayın
-- **Performans odaklı** — Lazy arama, yerel fontlar, `<picture>` + WebP, slider lazyload, koşullu script yükleme
-- **Öğretmen talep formu** — [`/ogretmen`](/ogretmen) 6 adımlı wizard; kitap listesi + Google Sheets + e-posta ([project.md](project.md#öğretmen-talep-formu-wizard))
-- **SEO & AI keşfi** — `robots.txt`, modüler `llms.txt` hub, site geneli `?q=` arama URL'leri, otomatik kitap meta, Product/FAQ JSON-LD, `ai-seo-crawler`, `/sss` sayfası
+- **Performans odaklı** — Lazy arama, yerel fontlar, lazy WebP kapaklar, koşullu script yükleme
+- **Temaya göre kitaplar** — `/temalar`: 33 tema ve değer için kitap listesi; içerik `_data/temalar.yml`
+- **Listeme ekle** — Kitap kartlarından öğretmen talep listesine ekleme; `/ogretmen` formu dolu açılır
+- **Öğretmen talep formu** — [`/ogretmen`](/ogretmen) 6 adımlı wizard; kitap listesi + Google Sheets + e-posta ([AGENTS.md](AGENTS.md#öğretmen-talep-formu-wizard))
+- **SEO & AI keşfi** — `robots.txt`, modüler `llms.txt` hub, site geneli `?q=` arama URL'leri, otomatik kitap meta, Book/FAQ JSON-LD, `/sss` sayfası
 
 
 
@@ -37,10 +38,9 @@ Yeni Maarif Modeline uygun eğitim setleri, hikaye kitapları ve kataloglar tek 
 | Katman        | Teknoloji                                                              |
 | ------------- | ---------------------------------------------------------------------- |
 | Site motoru   | Jekyll 3.10 (`github-pages` gem, Ruby)                                 |
-| CSS framework | Bootstrap 5.3 (tasarım sistemi: [design.md](design.md))                |
-| Özel stiller  | `theme.css` + `app.css` + `fontawesome-all.min.css`                    |
-| JavaScript    | Vanilla JS (filtre, navbar, arama) + Bootstrap bundle + Lunr.js (lazy) |
-| Fontlar       | Yerel: KoHo, Punta (WOFF2), Font Awesome 5.15.4   |
+| Arayüz        | shadcn/ui tasarım dili, saf CSS: `assets/css/ui.css` ([design.md](design.md)) |
+| JavaScript    | Vanilla JS (`ui.js`, `book-filter.js`) + Lunr.js (lazy)                |
+| Fontlar       | Yerel: KoHo (WOFF2), Font Awesome 5.15.4                               |
 | Yayın         | GitHub Pages                                                           |
 | İçerik        | Markdown + YAML front matter                                           |
 
@@ -221,7 +221,7 @@ GitHub push sonrası Pages Jekyll build tetiklenir. Sadece içerik değiştiyse 
 | `[scripts/check_fonts.sh](scripts/check_fonts.sh)`                               | `install.sh` içinden          | Font boyut uyarı raporu                                                                                                                            |
 | `[scripts/normalize_book_frontmatter.rb](scripts/normalize_book_frontmatter.rb)` | Manuel                        | Kitap front matter sıralama; `preview_link`, `examlink`, `damlaurl` korunur; eski `review_link`/`previewpage`/`damlayayinevi` taşınır veya silinir |
 | `[scripts/map_story_metadata.rb](scripts/map_story_metadata.rb)`                 | Manuel                        | `genre: story` kitaplarda TYMM metadata eşlemesi (`_data/tymm.json` import gerekir) |
-| `[scripts/ogretmen-submit.gs](scripts/ogretmen-submit.gs)`                     | Workspace     | Öğretmen wizard backend; e-tablo Apps Script’ine yapıştırılır — [project.md](project.md#öğretmen-talep-formu-wizard) |
+| `[scripts/ogretmen-submit.gs](scripts/ogretmen-submit.gs)`                     | Workspace     | Öğretmen wizard backend; e-tablo Apps Script’ine yapıştırılır — [AGENTS.md](AGENTS.md#öğretmen-talep-formu-wizard) |
 
 
 Windows Git Bash'te sıfırdan kurulum: `sh install.sh` → geliştirme: `sh start.sh`.
@@ -235,9 +235,9 @@ _data/           Jekyll data (webp_manifest, dersler, anatemalar; tymm/adres imp
 assets/data/     Wizard okul listesi (il bazında JSON) (damla_site.zip import; Pages için repoda commit)
 _pages/          Statik sayfalar + search-index.json
 _layouts/        HTML şablonları
-_includes/       Ortak bileşenler (menü, kart, filtre, arama, ai-seo-crawler)
-assets/css/      Stiller (bootstrap, fontawesome, theme, app, spotlight)
-assets/fonts/    Yerel fontlar (Koho, punta, fontawesome)
+_includes/       Ortak bileşenler (menü, kart, filtre, arama, öğretmen araçları)
+assets/css/      Stiller (ui.css + fontawesome + sayfaya özel dosyalar)
+assets/fonts/    Yerel fontlar (Koho, fontawesome)
 assets/js/       Script'ler
 assets/images/   Görseller, slider ve kapaklar (jpg/png; .webp otomatik üretilebilir)
 scripts/         Kurulum ve geliştirme araç script'leri (yukarıdaki tablo)
@@ -246,7 +246,7 @@ start.sh         Geliştirme sunucusu + hook'lar
 index.html       Anasayfa
 ```
 
-Detaylı mimari için [project.md](project.md), stil için [design.md](design.md). Veri pipeline: [edamla/data](https://github.com/edamla/data).
+Detaylı mimari için [AGENTS.md](AGENTS.md), stil için [design.md](design.md). Veri pipeline: [edamla/data](https://github.com/edamla/data).
 
 ## SEO ve AI Crawler
 
@@ -258,18 +258,17 @@ Detaylı mimari için [project.md](project.md), stil için [design.md](design.md
 | `/llms/*.txt`                      | Modüler bölümler: ana sayfalar, eğitim/hikaye kitapları (tümü), kataloglar    |
 | `/?q=`                             | Site geneli arama deep link; SearchAction kanonik giriş                       |
 | `/sss`                             | Sıkça sorulan sorular (görünür içerik + FAQPage JSON-LD)                      |
-| `_includes/search-lunr.html`       | Spotlight arama; `initFromUrlQuery` + `syncUrlQuery` (`history.replaceState`) |
+| `assets/js/search.js`              | Spotlight arama; `?q=` okuma + `syncUrlQuery` (`history.replaceState`)        |
 | `_includes/book-seo-tags.html`     | Kitap sayfaları meta / Open Graph / Twitter                                   |
 | `_includes/structured-data-*.html` | schema.org JSON-LD (Organization, WebSite, Product, Book, FAQ)                |
 | `_includes/related-books.html`     | Kitap detayda ilgili ürünler (grades + genre)                    |
-| `_includes/ai-seo-crawler*.html`   | Sayfa türüne göre gizli LLM talimat + bağlam metni                            |
 
 
-`book-minimal-content.html` **görünür** ince kitap metni; `ai-seo-crawler` **gizli** LLM rehberi (`aria-hidden`, `data-nosnippet`). `llms.txt` site haritası; `ai-seo-crawler` sayfa bağlamı — ikisi birbirini tamamlar.
+`book-minimal-content.html` ince kitap sayfalarının görünür metnidir. Sitede gizli metin kullanılmaz. `llms.txt` yapay zekâ araçları için site haritasıdır.
 
 Kitap `description:` opsiyoneldir; boşsa başlık, sınıf ve türden otomatik üretilir. `previewbook` layout: `book-minimal-content` + tam ekran iframe (gizli `d-none` ölü kod kaldırılmış).
 
-**Doğrulama:** `bundle exec jekyll build` sonrası `_site/robots.txt`, `_site/llms.txt`, `_site/llms/egitim-kitaplari.txt`, `/?q=damla` arama modalı, örnek kitap meta + JSON-LD. Ayrıntılar: [project.md — SEO](project.md#seo-ve-ai-crawler-altyapısı).
+**Doğrulama:** `bundle exec jekyll build` sonrası `_site/robots.txt`, `_site/llms.txt`, `_site/llms/egitim-kitaplari.txt`, `/?q=damla` arama modalı, örnek kitap meta + JSON-LD. Ayrıntılar: [AGENTS.md — SEO](AGENTS.md#seo-ve-ai-crawler-altyapısı).
 
 ## Yeni Ürün Ekleme
 
@@ -368,7 +367,7 @@ flowchart TD
 
 Renk token’ları, tipografi, bileşen kataloğu ve tasarım kuralları için [design.md](design.md) dosyasına bakın.
 
-Özet: yeni bileşen → `theme.css`; Bootstrap override → `app.css`; `bootstrap.min.css` düzenlenmez.
+Özet: renk ve ölçüler `assets/css/ui.css` başındaki `:root` token’larındadır; marka rengini değiştirmek için `--primary` ve `--primary-hover` yeter. Yeni bileşen de aynı dosyaya eklenir.
 
 ## Performans ve Görsel Optimizasyonu
 
@@ -377,11 +376,11 @@ Site hızı için uygulanan önlemler:
 
 | Alan            | Uygulama                                                                                   |
 | --------------- | ------------------------------------------------------------------------------------------ |
-| Hero slider     | Mobil-öncelik `<picture>` + koşullu WebP, mobil LCP preload (webp), `slider-init.js` defer |
-| Kitap kapakları | `<picture>` + koşullu WebP, `loading="lazy"`, `fetchpriority="low"`                        |
+| Hero slider     | CSS scroll-snap; mobil/masaüstü ayrı WebP, ilk görsel preload                              |
+| Kitap kapakları | WebP `<img>`, `loading="lazy"`; liste 20’şer kitapla açılır                                |
 | Arama           | Lunr lazy-load; indeks `/assets/search-index.json`                                         |
-| Scriptler       | Bootstrap `defer`; `book-filter.js` idle init (`requestIdleCallback`); tiny-slider defer   |
-| CSS             | `content-visibility` kitap grupları; `tiny-slider.css` anasayfa head'de                    |
+| Scriptler       | Bootstrap ve slider kütüphanesi yok; `ui.js` ~5 KB, hepsi `defer`                          |
+| CSS             | Ortak stil tek dosya (`ui.css`, ~43 KB)                                                    |
 | Fontlar         | Font Awesome yerel; KoHo WOFF2 subset (~14 KB / ağırlık)                                 |
 | Instagram       | Feed `IntersectionObserver` ile gecikmeli yüklenir                                         |
 
@@ -474,42 +473,27 @@ Başka bir sayfaya eklemek için:
 
 
 
-## Spotlight Arama
+## Arama
 
-Navbar’daki arama kutusu veya `Ctrl+K` / `⌘K` ile kitap araması açılır. Sonuçlar kapak görseli, başlık, yazar ve sınıf/tür bilgisiyle listelenir.
+Header’daki arama kutusu, mobil alt çubuktaki **Ara** veya `Ctrl+K` / `⌘K` ile açılır. `↑ ↓` ile gezilir, `Enter` seçili kitabı açar, `Esc` kapatır.
 
-- **Masaüstü** — Navbar’da tam arama kutusu + `Ctrl+K`
-- **Mobil** — Logo ile hamburger menü arasında minimal `Kitap ara...` çubuğu (collapse dışında, her zaman görünür)
-- İndeks: `site.books` → build-time `/assets/search-index.json` (kapak: `assets/images/ean/{ean}.webp|jpg`)
-- Lunr alanları: `title`, `ean`, `authors`, `categories`, `grades`, `genre`, `unite`, `anatema`, `kazanim`, `beceriler`, `tags`, `body`
-- 4+ haneli sayısal sorgularda barkod (`ean`) doğrudan eşleştirme; diğer aramalarda Lunr wildcard
-- Lunr.js yalnızca arama açılınca yüklenir (sayfa yükü azaltılır)
-- Dosyalar: `[_includes/search-lunr.html](_includes/search-lunr.html)`, `[_pages/search-index.json](_pages/search-index.json)`, `[assets/js/lunr.js](assets/js/lunr.js)`
+- Türkçe harfler önemsizdir: "zamanın kapıları", "ZAMANIN KAPILARI" ve "zamanin kapilari" aynı sonucu verir
+- 4+ haneli sayılar barkod (`ean`) olarak aranır
+- `?q=terim` ile her sayfada arama açık gelir (paylaşılabilir bağlantı)
+- İndeks build sırasında `/assets/search-index.json` olarak üretilir; Lunr yalnız arama açılınca yüklenir
+- Dosyalar: [`assets/js/search.js`](assets/js/search.js), [`_includes/search-lunr.html`](_includes/search-lunr.html), [`_data/arama.yml`](_data/arama.yml), [`_pages/search-index.json`](_pages/search-index.json)
 
+## Menü ve Gezinme
 
-
-## Navbar
-
-Üst menü (`#MagicMenu`) scroll sırasında sabit kalır; aşağı kaydırınca gizlenmez.
-
-- Yapı: mobilde logo + arama + hamburger üst satır; menü linkleri alt satırda tam genişlik
-- Script: `[assets/js/nav.js](assets/js/nav.js)` (`--nav-height` senkronizasyonu, scroll gölgesi)
-
-
+Menüye bağlantı eklemek için yalnız [`_includes/menu-header.html`](_includes/menu-header.html) başındaki listeyi düzenleyin (`adres|etiket|ikon`); masaüstü menü ve mobil panel birlikte güncellenir. Header, mobil panel ve alt çubuk [`_includes/site-header.html`](_includes/site-header.html) içindedir.
 
 ## Kitap Detay Popup’ları
 
-Tanıtım (YouTube), Satın Al / Bilgi, İncele, HDS ve Akıllı Tahta İndir butonları `[_includes/popup.html](_includes/popup.html)` ile açılır (`[_includes/book-detail-actions.html](_includes/book-detail-actions.html)`). `damlaurl` doluysa **Satın Al** ürün sayfasını iframe’de açar; boşsa **Bilgi** tedarik popup’unu gösterir. HDS yalnızca `_config.yml` içinde `examlink: true` ve kitap `examlink` doluysa görünür. İncele yalnızca `preview_link` dolu kitaplarda görünür. **Akıllı Tahta İndir** yalnızca `genre: education` ve `akillitahta` altında en az bir dolu URL (`exe`, `deb`, `appimage`, `dmg`) varsa görünür. Tedarik popup’u iPhone koyu temada okunabilir metin renklerine sahiptir.
+Tanıtım (YouTube), Satın Al / Bilgi, İncele, HDS ve Akıllı Tahta İndir butonları `[_includes/popup.html](_includes/popup.html)` ile açılır (`[_includes/book-detail-actions.html](_includes/book-detail-actions.html)`). `damlaurl` doluysa **Satın Al** ürün sayfasını iframe’de açar; boşsa **Bilgi** tedarik popup’unu gösterir. HDS yalnızca `_config.yml` içinde `examlink: true` ve kitap `examlink` doluysa görünür. İncele yalnızca `preview_link` dolu kitaplarda görünür. **Akıllı Tahta İndir** yalnızca `genre: education` ve `akillitahta` altında en az bir dolu URL (`exe`, `deb`, `appimage`, `dmg`) varsa görünür.
 
 ## Footer
 
-Site alt bilgisi `[_includes/footer-menu.html](_includes/footer-menu.html)` ile 3 sütunlu olarak gösterilir:
-
-1. **Ürünler** — Eğitim / Hikaye kitapları (`/urunler`) ve kataloglar sayfası
-2. **Önemli Bilgiler** — `footer_show: true` olan `_pages` kayıtları (`footer_order` ile sıralama)
-3. **Adres & İletişim** — `_config.yml` içindeki `contact_`* alanları + sosyal medya ikonları
-
-
+Bağlantı grupları (Okulöncesi, İlkokul, Ortaokul, Öğretmen, Kurumsal) ve iletişim alanı [`_includes/footer-menu.html`](_includes/footer-menu.html) içindedir. Mobilde gruplar kapalı akordeon, geniş ekranda sütundur. Yeni bağlantı bu dosyaya elle eklenir.
 
 ### İletişim bilgileri
 
@@ -529,19 +513,18 @@ Paylaşılan partial: `[_includes/contact-info.html](_includes/contact-info.html
 {% include contact-info.html mode='page' %}   {# iletişim sayfası #}
 ```
 
-Yeni bir sayfayı footer’da listelemek için front matter’a `footer_show: true` ve `footer_order` ekleyin.
-
 ## Sayfalar
 
 
 | URL                       | Açıklama                                                                 |
 | ------------------------- | ------------------------------------------------------------------------ |
-| `/`                       | Anasayfa — slider + Instagram carousel + sınıf/tür filtreli ürün listesi |
+| `/`                       | Anasayfa — slider + sınıf/tür filtreli ürün listesi + Instagram carousel |
 | `/urunler`                | Tüm ürünler, sınıf/tür nav filtresi, hash URL desteği                    |
 | `/urunler/:title`         | Ürün detay                                                               |
 | `/kataloglar`             | Katalog listesi                                                          |
 | `/kataloglar/:title`      | Katalog detay                                                            |
 | `/urun-inceleme-linkleri` | Ürün inceleme linkleri — `preview_link` dolu kitaplar, arama + paylaşım  |
+| `/temalar`                | Tema ve değere göre hikâye kitapları                                     |
 | `/ogretmen`               | Öğretmen talep formu — sınıf, okuma/eğitim listesi, iletişim, Sheets gönderimi |
 | `/hakkimizda`             | Hakkımızda                                                               |
 | `/iletisim`               | İletişim                                                                 |

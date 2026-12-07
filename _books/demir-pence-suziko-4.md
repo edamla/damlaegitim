@@ -40,9 +40,9 @@ bu kez Avrupa’nın kalbinde atıyor! Göbeklitepe’nin gizemlerinden Paris’
 sokaklarına, Norveç’in karlı dağlarını aydınlatan Kuzey Işıkları’ndan İtalya’nın
 tehlikeli yanardağlarına uzanan bu soluksuz turda kahramanlarımızı eşsiz keşifler
 bekliyor. Denizin altından geçen devasa tünellerde seyahat edecek, Einstein’ın
-ve Van Gogh’un izini sürecek ve Avrupa’nın tarihi dokusunu Suziko’nun rehber-
-liğinde keşfedecekler.
-Kültür, tarih ve heyecan dolu bu macera, okurlara Avrupa kıtasının tüm güzel-
-liklerini yaşatmaya geliyor.
+ve Van Gogh’un izini sürecek ve Avrupa’nın tarihi dokusunu Suziko’nun rehberliğinde
+keşfedecekler.
+Kültür, tarih ve heyecan dolu bu macera, okurlara Avrupa kıtasının tüm güzelliklerini
+yaşatmaya geliyor.
 
 <!--more-->

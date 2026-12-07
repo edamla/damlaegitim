@@ -36,12 +36,12 @@ youtube:
 # For adding excerpt add <!--more--> and break the line
 ---
 İyiliksever ve kibar hırsızımız Cingöz Recai, bu kez köşeye sıkışıyor! Zekâsı ve
-kılık değiştirme yeteneğiyle her defasında polisin elinden kıl payı kurtulan Cin-
-göz, Başkomiser Mehmed Rıza’nın kurduğu ustaca bir tuzağın içine, yani adeta
+kılık değiştirme yeteneğiyle her defasında polisin elinden kıl payı kurtulan Cingöz,
+Başkomiser Mehmed Rıza’nın kurduğu ustaca bir tuzağın içine, yani adeta
 bir “kafese” doğru çekilmektedir. Adaleti kendi yöntemleriyle sağlayan, haram
 yiyicilerin korkulu rüyası Cingöz Recai, etrafındaki çember giderek daralırken
 özgürlüğüne kavuşabilecek mi?
-Peyami Safa’nın sürükleyici kalemiyle hayat bulan bu soluksuz kedi-fare oyu-
-nunda, zekâ çatışmalarının ve ince planların tadına varacaksınız.
+Peyami Safa’nın sürükleyici kalemiyle hayat bulan bu soluksuz kedi-fare oyununda,
+zekâ çatışmalarının ve ince planların tadına varacaksınız.
 
 <!--more-->

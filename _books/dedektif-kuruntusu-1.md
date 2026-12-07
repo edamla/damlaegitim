@@ -40,8 +40,8 @@ gizemli bir şekilde mahvedilmesiyle bir anda baş şüpheli konumuna düşer! A
 bu kez durum farklıdır; çünkü okulun en zeki çocuğu Ali Bozkurt, gerçeği ortaya
 çıkarmak için onunla beklenmedik bir iş birliği yapacaktır. Birbiriyle tamamen zıt
 kutuplardaki bu iki zeki çocuğun “Dedektif Kuruntusu” adını verdikleri eğlenceli
-ikili, tablodaki esrarengiz parmak izinin peşine düşerek okurları şaşırtıcı bir se-
-rüvene davet ediyor.
+ikili, tablodaki esrarengiz parmak izinin peşine düşerek okurları şaşırtıcı bir serüvene
+davet ediyor.
 Ön yargıları yıkan ve bilimsel düşünceyi eğlenceyle harmanlayan bu macerayı
 bir solukta okuyacaksınız.
 

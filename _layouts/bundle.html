@@ -9,42 +9,42 @@ layout: default
   {% assign hero_cover_book = bundle_cover_book %}
 {% endif %}
 <div class="container">
-<div class="book-detail book-page mb-3 position-relative">
-        <div class="h-100 tofront">
-            <div class="row {% if hero_cover_book %} justify-content-between {% else %} justify-content-center {% endif %}">
-                {% if hero_cover_book %}
-                <div class="col-md-3 pe-2 align-self-center book">
-                    {% assign eanimage_class = "rounded" %}
-                    {% include eanimage.html book=hero_cover_book alt=page.title %}
-                </div>
-                {% endif %}
-
-                <div class="{% if hero_cover_book %} col-md-9 {% else %} col-md-8 {% endif %} pe-0 pe-md-4 pt-3 pb-3">
-                    <div class="align-items-center">
-                        <h1 class="display-4 article-headline">{{ page.title }}</h1>
-                        {% if page.grades and page.grades.size > 0 %}
-                        <p class="text-muted mb-3">{{ page.grades | join: ", " }}. sınıf paketi</p>
-                        {% endif %}
-                        {% include book-detail-actions.html book=page %}
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+<div class="book-page mb-5">
+  {% if hero_cover_book %}
+  <div class="book-page__cover">
+    {% assign eanimage_class = "" %}
+    {% include eanimage.html book=hero_cover_book alt=page.title fetchpriority="high" %}
+  </div>
+  {% endif %}
+  <div class="book-page__head">
+    <nav aria-label="Sayfa yolu">
+      <ol class="breadcrumb"><li class="breadcrumb-item"><a href="{{ site.baseurl }}/paketler">Paketler</a></li></ol>
+    </nav>
+    <h1 class="book-page__title">{{ page.title }}</h1>
+    {% if page.grades and page.grades.size > 0 %}
+    <p class="book-page__author">{{ page.grades | join: ", " }}. sınıf paketi</p>
+    {% endif %}
+    {% include book-detail-actions.html book=page %}
+  </div>
 </div>
 
-<div class="container-lg pt-4 pb-4">
-    {% assign body_stripped = content | strip_html | strip %}
-    {% if body_stripped.size > 0 %}
-    <article class="article-post prose prose--display text-justify maarif-content mb-5">
-        {{ content }}
-    </article>
-    {% endif %}
+{% assign body_stripped = content | strip_html | strip %}
+{% if body_stripped.size > 0 %}
+<article class="article-post prose maarif-content mb-5">
+  {{ content }}
+</article>
+{% endif %}
 
-    <h2 class="fw-bold spanborder"><span>Paket içeriği</span></h2>
-    <div class="row gap-y listbooks-home bundle-items">
-        {% include bundle-books.html bundle=page %}
-    </div>
+<section data-list-group aria-labelledby="bundle-items-heading">
+<div class="section-header flex-wrap">
+  <h2 id="bundle-items-heading">Paket içeriği</h2>
+  <button type="button" class="btn btn-primary" data-list-all><i class="fas fa-layer-group" aria-hidden="true"></i><span>Paketin tümünü listeme ekle</span></button>
+</div>
+<div class="row gap-y listbooks-home bundle-items">
+  {% include bundle-books.html bundle=page %}
+</div>
+</section>
+{% include teacher-guide.html bundle=page %}
 </div>
 
 {% include popup.html %}

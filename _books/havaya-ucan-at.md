@@ -35,8 +35,8 @@ youtube:
 
 # For adding excerpt add <!--more--> and break the line
 ---
-Türk edebiyatının büyük ustası Peyami Safa’nın, namıdiğer Server Bedî’nin ka-
-leminden masallar diyarına unutulmaz bir yolculuk... Sihirli bir tahta atın sırtında
+Türk edebiyatının büyük ustası Peyami Safa’nın, namıdiğer Server Bedî’nin kaleminden
+masallar diyarına unutulmaz bir yolculuk... Sihirli bir tahta atın sırtında
 gökyüzünü arşınlayan Şehzade Sacir, hırçın dalgalara kafa tutan efsanevi gemici
 Sindbad ve zalim bir padişahın oyunlarını kıvrak zekâsıyla bozan köylü çocuğu
 Mahmut... Doğunun gizemli motifleriyle örülmüş bu masallar, iyiliğin kötülüğe,

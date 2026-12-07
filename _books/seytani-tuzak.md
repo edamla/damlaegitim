@@ -36,8 +36,8 @@ youtube:
 # For adding excerpt add <!--more--> and break the line
 ---
 Kibar hırsızımız Cingöz Recai, bu kez ava giderken avlanma tehlikesiyle karşı
-karşıya! Kendisine kurulan şeytanî bir tuzağın içine çekilen Cingöz, sahte dedek-
-tiflerin, kurnaz dolandırıcıların ve sinsi planların kol gezdiği karanlık bir labirentte
+karşıya! Kendisine kurulan şeytanî bir tuzağın içine çekilen Cingöz, sahte dedektiflerin,
+kurnaz dolandırıcıların ve sinsi planların kol gezdiği karanlık bir labirentte
 hayatta kalmaya çalışıyor. Çalınan paha biçilmez mücevherlerin peşinden giderken
 zekâsını en keskin silahı olarak kullanan kahramanımız, Başkomiser Mehmed
 Rıza’nın da dâhil olduğu bu ölümcül oyunu tersine çevirebilecek mi?

@@ -1,6 +1,7 @@
 ---
 layout: previewbook
 title:  "Tüm Dersler Soru Bankası 8. Sınıf"
+description: "8. sınıf öğrencileri için tüm dersleri kapsayan soru bankası. Örnek sayfaları sitede inceleyebilirsiniz."
 categories: [Eğitim, Ortaokul]
 
 # Standart Book Attributes

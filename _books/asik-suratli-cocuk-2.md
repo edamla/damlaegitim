@@ -37,8 +37,8 @@ youtube:
 ---
 Gıcırtılı Kasaba’ya baharın gelmesiyle herkes neşe içinde gülücükler saçarken,
 bu durumdan hiç memnun olmayan tek bir kişi vardır: Mert!
-Bahar polenlerinin burnuna kaçıp onu uyutmayacağı endişesiyle boğuşan kahra-
-manımız, çok geçmeden kasabayı sarsan çok daha büyük bir tehlikeyle yüzleşir.
+Bahar polenlerinin burnuna kaçıp onu uyutmayacağı endişesiyle boğuşan kahramanımız,
+çok geçmeden kasabayı sarsan çok daha büyük bir tehlikeyle yüzleşir.
 Kasabadaki tahıllar kimliği belirsiz hırsızlar tarafından çalınmaya başlamış ve ahali
 istemsiz derin bir uykuya dalmıştır. Ailesini ve arkadaşlarını korumak için karanlık
 madene girmesi gereken Mert ve ekibi; devasa böceklerin, sinsi tuzakların ve

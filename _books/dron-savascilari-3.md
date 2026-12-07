@@ -43,7 +43,7 @@ yaparak yeniden sahneye çıkıyor. Retina taramalı kasalar, kılık değiştir
 ve gizemli bir sarı binadan ıssız bir mağaraya uzanan bu tehlikeli kovalamacada;
 emniyet güçleriyle omuz omuza veren Dron Savaşçıları’mızı muazzam bir hava
 savaşı bekliyor.
-Lazer silahlı dronların mağara karanlığında çarpıştığı bu yüksek teknolojili ope-
-rasyona katılmaya hazır olun!
+Lazer silahlı dronların mağara karanlığında çarpıştığı bu yüksek teknolojili operasyona
+katılmaya hazır olun!
 
 <!--more-->

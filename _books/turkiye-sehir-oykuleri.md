@@ -37,12 +37,12 @@ youtube:
 ---
 Anadolu insanı, tarih boyunca yurt edindiği topraklara sadece yerleşmekle
 kalmamış; her bir köye, kasabaya ve şehre ruhunu katarak onlara unutulmaz
-isimler vermiştir. Türkiye’nin dört bir yanındaki şehirlerin ardında yatan kahra-
-manlık destanlarını, yürek burkan sevdaları ve fedakârlıkla örülü tarihi olayları
+isimler vermiştir. Türkiye’nin dört bir yanındaki şehirlerin ardında yatan kahramanlık
+destanlarını, yürek burkan sevdaları ve fedakârlıkla örülü tarihi olayları
 hiç merak ettiniz mi?
 Sara Gürbüz Özeren, adım adım gezdiği Anadolu’nun köklü hafızasını, kulaktan
 kulağa aktarılan masalsı efsanelerini ve acı tatlı hatıralarını bu kitapta bir araya
-getiriyor. Ata yurdumuzun eşsiz kültürel zenginliğini ve şehirlerimizin doğuş öy-
-külerini keşfetmek isteyenler için benzersiz bir kültürel yolculuk zamanı!
+getiriyor. Ata yurdumuzun eşsiz kültürel zenginliğini ve şehirlerimizin doğuş öykülerini
+keşfetmek isteyenler için benzersiz bir kültürel yolculuk zamanı!
 
 <!--more-->

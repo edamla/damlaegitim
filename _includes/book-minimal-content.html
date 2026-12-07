@@ -30,6 +30,7 @@
 {% endif %}
 
 <div class="book-minimal-content prose prose--display">
+  {% if b.description and b.description != "" %}<p>{{ b.description }}</p>{% endif %}
   <p>
     <strong>{{ b.title }}</strong>, Damla Okul ürünleri arasında
     {% if grade_phrase != '' %}{{ grade_phrase }}{% endif %}

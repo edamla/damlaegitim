@@ -1,0 +1,19 @@
+# Aramada "Sayfalar" grubunda çıkan sayfalar. Kataloglar, temalar ve yazarlar kendiliğinden eklenir.
+# kelimeler: öğretmenin yazabileceği diğer sözcükler. sik: true → arama boşken "Sık yapılan işler"
+- { ad: "Öğretmen Bilgi Talep Formu", aciklama: "Okuma listesi hazırla, talep gönder", url: "/ogretmen", simge: "fa-clipboard-list", kelimeler: "öğretmen formu form talep liste listem sipariş hds sınav rapor", sik: true }
+- { ad: "Temaya göre kitap bul", aciklama: "Temalar ve değerler", url: "/temalar", simge: "fa-lightbulb", kelimeler: "tema temalar konu değerler", sik: true }
+- { ad: "Örnek sayfaları incele", aciklama: "Kitapların ön izlemeleri", url: "/urun-inceleme-linkleri", simge: "fa-book-open", kelimeler: "inceleme linkleri ön izleme önizleme örnek sayfa pdf", sik: true }
+- { ad: "Akıllı tahta indir", aciklama: "Windows, Pardus, macOS", url: "/akillitahta", simge: "fa-chalkboard", kelimeler: "akıllı tahta indirme uygulama program pardus windows", sik: true }
+- { ad: "Kataloglar", aciklama: "İlkokul ve ortaokul katalogları", url: "/kataloglar", simge: "fa-newspaper", kelimeler: "katalog broşür pdf", sik: true }
+- { ad: "Paketler", aciklama: "Hazır sınıf paketleri", url: "/paketler", simge: "fa-box-open", kelimeler: "paket set" }
+- { ad: "Okuma listeleri", aciklama: "Sınıflara göre okuma listeleri", url: "/okuma-listeleri", simge: "fa-list", kelimeler: "okuma listesi" }
+- { ad: "Yazarlar", aciklama: "Yazarlar ve eserleri", url: "/yazarlar", simge: "fa-user-edit", kelimeler: "yazar" }
+- { ad: "Kitapla Büyüyen Sınıflar", aciklama: "Proje ve başvuru", url: "/kitapla-buyuyen-siniflar", simge: "fa-seedling", kelimeler: "proje başvuru kbs" }
+- { ad: "Öykümatikle Tanışın", aciklama: "Ölçme ve analizli rapor", url: "/oykumatikle-tanisin", simge: "fa-chart-bar", kelimeler: "öykümatik hds hikaye deneme sınavı analiz rapor" }
+- { ad: "Ölçme ve Değerlendirme", aciklama: "Ölçme ve değerlendirme sistemi", url: "/olcme-degerlendirme", simge: "fa-tasks", kelimeler: "ölçme değerlendirme sınav deneme" }
+- { ad: "Oku360 Okuma Atölyesi", aciklama: "Ortaokul okuma atölyesi", url: "/oku360", simge: "fa-book-reader", kelimeler: "oku360 atölye" }
+- { ad: "Maarif Modeli ve Damla Okul", aciklama: "Yayınların modele uyumu", url: "/maarif-modeli", simge: "fa-landmark", kelimeler: "tymm müfredat" }
+- { ad: "Hikâye Müfredatı", aciklama: "Hikâyeler ve müfredat", url: "/hikaye-mufredati", simge: "fa-sitemap", kelimeler: "müfredat kazanım" }
+- { ad: "Sıkça Sorulan Sorular", aciklama: "Kısa yanıtlar", url: "/sss", simge: "fa-question-circle", kelimeler: "sss soru yardım" }
+- { ad: "İletişim", aciklama: "Telefon, e-posta, adres", url: "/iletisim", simge: "fa-phone", kelimeler: "telefon adres mail eposta" }
+- { ad: "Hakkımızda", aciklama: "Damla Okul ve Damla Yayınevi", url: "/hakkimizda", simge: "fa-info-circle", kelimeler: "kurumsal yayınevi" }

@@ -1,0 +1,29 @@
+{% comment %} "Sınıfta kullanın" tanıtımı: satın alana sunulan öğretmen hizmeti. Hizmet = HDS (Hikâye Deneme Sınavı) + analizli rapor; sınavın kendisi siteye konmaz. include.book (ürün sayfası) include.bundle (paket) ya da include.tema (tema adı) {% endcomment %}
+{% assign tg = include.book %}
+<section class="teacher-guide" aria-labelledby="teacher-guide-title">
+  <div class="teacher-guide__text">
+    <p class="teacher-guide__eyebrow"><i class="fas fa-rocket" aria-hidden="true"></i>{% if include.bundle %}Paketi{% elsif tg.genre == "education" %}Ürünü{% else %}Kitabı{% endif %} alan öğretmenlere özel</p>
+    <h2 id="teacher-guide-title">Sınıfta kullanın</h2>
+    <p>{% if tg.genre == "education" %}Öğrencileriniz <strong>{{ tg.title | strip }}</strong> ile çalıştı. Peki ne kadarını öğrendi?{% elsif tg %}Öğrencileriniz <strong>{{ tg.title | strip }}</strong> kitabını okudu. Peki ne kadarını anladı?{% elsif include.bundle %}Öğrencileriniz paketteki kitapları bitirdi. Peki ne kadarını anladı?{% else %}Öğrencileriniz kitabı okudu. Peki ne kadarını anladı?{% endif %} HDS ve analizli raporla bunu tahmin etmez, görürsünüz.</p>
+    <ul class="teacher-guide__benefits">
+      {% if tg.genre == "education" %}<li><i class="fas fa-pen" aria-hidden="true"></i><span><strong>HDS</strong>Öğrencilerinizin kazanımlara ne kadar ulaştığını gösteren değerlendirme testleri</span></li>
+      {% elsif include.bundle %}<li><i class="fas fa-pen" aria-hidden="true"></i><span><strong>HDS</strong>Öğrencilerinizin anlama ve öğrenme düzeyini gösteren değerlendirme testleri</span></li>
+      {% else %}<li><i class="fas fa-pen" aria-hidden="true"></i><span><strong>HDS — Hikâye Deneme Sınavı</strong>Okuduğunu anlamayı ölçen, Hikâye Müfredatı kazanımlarıyla eşleşen beceri temelli sorular</span></li>{% endif %}
+      <li><i class="fas fa-chart-bar" aria-hidden="true"></i><span><strong>Analizli rapor</strong>Test sonuçları, net, başarı yüzdesi ve kazanım analizi bir arada</span></li>
+      <li><i class="fas fa-bullseye" aria-hidden="true"></i><span><strong>Nereye odaklanacağınızı bilin</strong>Hangi kazanımın oturduğunu, hangisinin tekrar istediğini görüp dersinizi ona göre planlayın</span></li>
+    </ul>
+    {% if tg.kazanim.size > 0 %}<p class="teacher-guide__fact">Bu kitap {{ tg.kazanim.size }} Öykümatik kazanımıyla{% if tg.degerler.size > 0 %} ve {{ tg.degerler.size }} Maarif Modeli değeriyle{% endif %} eşleştirildi.</p>{% endif %}
+    <p class="teacher-guide__fact"><strong>HDS ayrıca satılmaz;</strong> {% if include.bundle %}paketi{% elsif tg.genre == "education" %}ürünü{% else %}kitabı{% endif %} alan öğretmenlere sağlanır.</p>
+    <h3 class="teacher-guide__how">Nasıl alırım?</h3>
+    <ol class="teacher-guide__steps">
+      <li>{% if tg.genre == "education" %}Ürünü listenize ekleyin.{% elsif tg %}Kitabı listenize ekleyin.{% elsif include.bundle %}Paketteki ürünleri listenize ekleyin.{% else %}Beğendiğiniz kitapları listenize ekleyin.{% endif %}</li>
+      <li>Öğretmen formunu doldurun.</li>
+      <li>Profesyonel ekibimiz sizinle iletişime geçsin; HDS ve analizli raporu sınıfınız için birlikte planlayın.</li>
+    </ol>
+    <div class="teacher-guide__actions">
+      {% if tg %}{% include list-toggle.html book=tg variant="button" %}{% endif %}
+      <a class="btn btn-primary" href="{{ site.baseurl }}/ogretmen">Formu doldur</a>
+    </div>
+  </div>
+  <div class="teacher-guide__preview" aria-hidden="true"><div class="teacher-guide__sheet"><b></b><div class="teacher-guide__bars"><i></i><i></i><i></i><i></i></div><i></i><i></i></div><span><i class="fas fa-chart-line"></i></span></div>
+</section>

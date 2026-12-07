@@ -35,11 +35,11 @@ youtube:
 
 # For adding excerpt add <!--more--> and break the line
 ---
-“Perikızı” yelkenlisinin beyaz kanatları, bu kez Avrupa kıyılarından Amerika kı-
-tasına ve okyanusların en uç noktası Okyanusya’ya doğru açılıyor! Fırtınalarla
+“Perikızı” yelkenlisinin beyaz kanatları, bu kez Avrupa kıyılarından Amerika kıtasına
+ve okyanusların en uç noktası Okyanusya’ya doğru açılıyor! Fırtınalarla
 sınanan, dalgalarla büyüyen ve artık denizlerin dilini çok daha iyi anlayan Çağrı,
-dünyanın keşfedilmemiş güzelliklerine doğru yelken açıyor. Kıtalar arası bu gör-
-kemli yolculukta bir yandan haritaların gizemli dünyasına dalarken, diğer yandan
+dünyanın keşfedilmemiş güzelliklerine doğru yelken açıyor. Kıtalar arası bu görkemli
+yolculukta bir yandan haritaların gizemli dünyasına dalarken, diğer yandan
 içindeki vatan özlemiyle yüzleşecek.
 Küçük Cesur Miço, sadece dünyayı değil, kendi sınırlarını da keşfeden genç bir
 kalbin epik macerasını sunuyor.

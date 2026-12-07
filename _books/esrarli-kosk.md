@@ -35,14 +35,14 @@ youtube:
 
 # For adding excerpt add <!--more--> and break the line
 ---
-Zekâsı ve kurnazlığıyla nam salan kibar hırsızımız Cingöz Recai, bu kez okurla-
-rını sırlarla dolu karanlık bir köşke davet ediyor. Beş farklı bağımsız hikâyeden
-oluşan bu sürükleyici eserde Cingöz, sadece Başkomiser Mehmed Rıza’yı at-
-latmakla kalmıyor; Amerika polisinin bile içinden çıkamadığı karmaşık olaylara
+Zekâsı ve kurnazlığıyla nam salan kibar hırsızımız Cingöz Recai, bu kez okurlarını
+sırlarla dolu karanlık bir köşke davet ediyor. Beş farklı bağımsız hikâyeden
+oluşan bu sürükleyici eserde Cingöz, sadece Başkomiser Mehmed Rıza’yı atlatmakla
+kalmıyor; Amerika polisinin bile içinden çıkamadığı karmaşık olaylara
 kendi yöntemleriyle müdahale ediyor. Karanlıkta yanan gizemli bir ışık, çalınan
 bir vasiyetname ve köşkte dönen tehlikeli entrikalar...
-Adaleti kendi bildiği yoldan sağlayan iyiliksever hırsızımız, bu esrarengiz bulma-
-caları çözmek için zekâsını bir “satranç” ustası gibi kullanmak zorunda.
+Adaleti kendi bildiği yoldan sağlayan iyiliksever hırsızımız, bu esrarengiz bulmacaları
+çözmek için zekâsını bir “satranç” ustası gibi kullanmak zorunda.
 Gizem ve polisiye gerilimin zirve yaptığı bu hikâyeleri bir solukta okuyacaksınız.
 
 <!--more-->

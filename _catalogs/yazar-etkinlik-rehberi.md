@@ -1,6 +1,7 @@
 ---
 layout: catalog
 title:  "Yazar Etkinlik Rehberi"
+description: "Damla Okul Yazar Etkinlik Rehberi: rehberi çevrim içi sayfalayarak inceleyin."
 
 
 publisher: damlapublishing

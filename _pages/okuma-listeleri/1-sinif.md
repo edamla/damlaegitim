@@ -1,6 +1,6 @@
 ---
-title: "1. Sınıf Okuma Listesi"
-description: "1. sınıf için önerilen Damla Okul hikaye kitapları."
+title: "1. Sınıf Okuma Listesi" # noktadan sonra bölünmez boşluk: SEO eklentisi "1. " ifadesini liste sanıp siler
+description: "İlkokul 1. sınıf öğrencileri için önerilen Damla Okul hikâye kitapları: kapak, yazar ve tema bilgisiyle okuma listesi."
 layout: page
 permalink: "/okuma-listeleri/1-sinif"
 sitemap:

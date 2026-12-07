@@ -4,7 +4,7 @@
 {% for genre_key in genre_order %}
     {% assign genre_index = forloop.index0 %}
     <section class="book-genre-group" data-genre="{{ genre_key }}">
-        <h3 class="book-genre-heading">{{ genre_labels[genre_index] }}</h3>
+        <h2 class="book-genre-heading">{{ genre_labels[genre_index] }}</h2>
         <div class="row gap-y listbooks-home">
             {% assign books = site.books | where: "genre", genre_key %}
             {% assign book_sort_keys = "" %}
@@ -46,12 +46,18 @@
                         <div class="col-12 col-sm-6 col-lg-3 listbooks-home-item {{ extra_classes }}"
                              data-oncelik="{{ book.oncelik }}"
                              data-grades="{{ book.grades | join: ',' }}"
-                             data-genre="{{ book.genre }}">
+                             data-genre="{{ book.genre }}"{% if book.genre == "story" %}
+                             data-themes="{% for t in site.data.temalar %}{% assign t_alan = t.alan %}{% if book[t_alan] contains t.ad %}{{ t.slug }},{% endif %}{% endfor %}"{% endif %}>
                             {% include book-card.html %}
                         </div>
                     {% endif %}
                 {% endif %}
             {% endfor %}
         </div>
+        <button type="button" class="btn btn-outline btn-lg load-more" hidden>Daha fazla göster</button>
     </section>
 {% endfor %}
+<div class="filter-empty" id="filter-empty" hidden>
+    <p>Bu seçime uygun kitap bulunamadı.</p>
+    <button type="button" class="btn btn-outline" data-filter-reset>Filtreyi temizle</button>
+</div>

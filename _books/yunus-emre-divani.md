@@ -35,10 +35,10 @@ youtube:
 
 # For adding excerpt add <!--more--> and break the line
 ---
-Anadolu’nun Moğol istilaları ve iç karışıklıklarla sarsıldığı o karanlık çağda, in-
-sanlığın kalbine sevgi, barış ve umut tohumları eken bir hak aşığı: Yunus Emre...
-“Yetmiş iki millete bir göz ile bakma” felsefesiyle dil, din ve ırk ayrımı gözetmek-
-sizin tüm insanlığı kucaklayan bu eşsiz divan, yüzyıllar öncesinden günümüze
+Anadolu’nun Moğol istilaları ve iç karışıklıklarla sarsıldığı o karanlık çağda, insanlığın
+kalbine sevgi, barış ve umut tohumları eken bir hak aşığı: Yunus Emre...
+“Yetmiş iki millete bir göz ile bakma” felsefesiyle dil, din ve ırk ayrımı gözetmeksizin
+tüm insanlığı kucaklayan bu eşsiz divan, yüzyıllar öncesinden günümüze
 uzanan manevi bir rehber niteliğindedir. Türkçenin en duru, en samimi hâliyle
 kaleme alınan bu şiirler; tasavvufun derinliklerini, ilahi aşkı ve insanın kendi içine
 yaptığı o büyük yolculuğu anlatıyor.

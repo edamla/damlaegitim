@@ -39,8 +39,8 @@ Doğadan ve topraktan uzaklaşan modern insanın, yeniden özüne dönme çabas�
 Taha’nın çevreye duyduğu derin sevgi ve sönmek bilmeyen bilimsel merakı, onu
 doğada yüzlerce yıl yok olmayan plastikleri karıncalara yok ettirme gibi sıra dışı
 bir maceraya sürükler.
-Ateş böceklerinin rehberliğinde; komşuluğun, empatinin ve toprağa emek ver-
-menin iyileştirici gücünü keşfedeceğiniz bu roman, doğanın sessiz ve minik
+Ateş böceklerinin rehberliğinde; komşuluğun, empatinin ve toprağa emek vermenin
+iyileştirici gücünü keşfedeceğiniz bu roman, doğanın sessiz ve minik
 kahramanlarına yazılmış dokunaklı bir mektup.
 
 <!--more-->

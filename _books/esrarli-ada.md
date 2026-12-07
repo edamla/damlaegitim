@@ -35,8 +35,8 @@ youtube:
 
 # For adding excerpt add <!--more--> and break the line
 ---
-Amerikan İç Savaşı’nın karanlık günlerinden kaçmak için bir balona binip fırtı-
-nanın merhametine sığınan beş cesur adam ve bir köpek, kendilerini Pasifik’in
+Amerikan İç Savaşı’nın karanlık günlerinden kaçmak için bir balona binip fırtınanın
+merhametine sığınan beş cesur adam ve bir köpek, kendilerini Pasifik’in
 ortasında, haritalarda dahi bulunmayan ıssız bir adada bulurlar! Ellerinde hiçbir
 araç gereç olmayan bu kazazedeler, zekâlarını, bilimsel bilgilerini ve sarsılmaz
 dayanışmalarını kullanarak adayı adeta yeniden inşa ederler. Ancak adada yalnız

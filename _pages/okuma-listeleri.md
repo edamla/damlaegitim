@@ -20,6 +20,7 @@ sitemap:
 
 ## Müfredata göre keşfet
 
+- [Temaya göre kitaplar](/temalar)
 - [Anatemalar](/anatemalar)
 - [Değerler](/degerler)
 - [Eğilimler](/egilimler)

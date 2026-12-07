@@ -42,7 +42,7 @@ Gezegen-9’un benzersiz dünyasında bulur. Mavi tenli, kızıl saçlı sakinle
 içinde yaşayan bu gezegen, yaklaşan seçimlerin gölgesinde büyük bir kaosun
 eşiğindedir. Öğretmen Acura’nın esrarengiz rahatsızlığıyla tetiklenen tehlikeli
 olaylar zinciri, sadece Gezegen-9’un değil, Dünya’nın da kaderini belirleyecektir.
-İki dünya arasında kurulan köprüde, zekice kurgulanmış diyaloglarla örülü fan-
-tastik bir maceraya hazır olun!
+İki dünya arasında kurulan köprüde, zekice kurgulanmış diyaloglarla örülü fantastik
+bir maceraya hazır olun!
 
 <!--more-->

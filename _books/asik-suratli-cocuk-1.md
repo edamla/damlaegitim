@@ -35,13 +35,13 @@ youtube:
 
 # For adding excerpt add <!--more--> and break the line
 ---
-Mert, aslında her çocuk gibi sıradan bir hayat sürmek isterdi. Ancak onun doğuş-
-tan gelen iki büyük farkı vardı: Hiç gülmeyen asık bir surat ve kimsenin cesaret
+Mert, aslında her çocuk gibi sıradan bir hayat sürmek isterdi. Ancak onun doğuştan
+gelen iki büyük farkı vardı: Hiç gülmeyen asık bir surat ve kimsenin cesaret
 edemediği şeylerden asla korkmamak!
 Herkesin adını anmaktan bile çekindiği, sınırından geçmeye korktuğu Uğultulu
 Orman; gizemli sesleri ve efsaneleriyle Mert için sıradan bir oyun alanından
-farksızdır. Bir gece yarısı, uyurgezer abisi Zek’in bu karanlık ormana doğru yürü-
-düğünü gören Mert, kendini hem tehlikeli hem de bir o kadar komik bir serüvenin
+farksızdır. Bir gece yarısı, uyurgezer abisi Zek’in bu karanlık ormana doğru yürüdüğünü
+gören Mert, kendini hem tehlikeli hem de bir o kadar komik bir serüvenin
 tam ortasında bulur. Birlik olmanın ve kardeşliğin gücünü anlatan eğlenceli bir
 maceraya davetlisiniz.
 

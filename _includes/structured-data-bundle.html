@@ -37,11 +37,6 @@
     "educationalRole": "student",
     "audienceType": {{ grade_list | append: '. sınıf' | jsonify }}
   },{% endif %}
-  "offers": {
-    "@type": "Offer",
-    "availability": "https://schema.org/InStock",
-    "url": {{ bundle_url | jsonify }}
-  },
   "inLanguage": "tr"
 }
 </script>

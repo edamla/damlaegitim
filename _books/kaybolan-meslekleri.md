@@ -35,13 +35,13 @@ youtube:
 # For adding excerpt add <!--more--> and break the line
 ---
 Çağlar hızla değişiyor, hayat su gibi akıp giderken pek çok güzelliği de peşi sıra
-sürüklüyor... Bir zamanlar sokaklarımızı şenlendiren yoğurtçular, sesini duydu-
-ğumuzda cumbalara koştuğumuz bozacılar ve alın teriyle parlayan kalaycılar,
+sürüklüyor... Bir zamanlar sokaklarımızı şenlendiren yoğurtçular, sesini duyduğumuzda
+cumbalara koştuğumuz bozacılar ve alın teriyle parlayan kalaycılar,
 geçmişin tozlu dehlizlerinde yavaş yavaş kayboluyor.
 Oysa unutulmaya yüz tutan bu meslekler, sadece birer geçim kaynağı değil;
 zengin kültürümüzün ve toplumsal dayanışmamızın en değerli parçalarıdır.
-Kaybolan Meslekleri Keşfedelim, teknolojinin unutturduğu sanat erbabını, usta-
-larımızı ve o sıcacık mahalle kültürünü yeniden hatırlatmak için okurlara nostaljik
+Kaybolan Meslekleri Keşfedelim, teknolojinin unutturduğu sanat erbabını, ustalarımızı
+ve o sıcacık mahalle kültürünü yeniden hatırlatmak için okurlara nostaljik
 bir köprü kuruyor.
 
 <!--more-->

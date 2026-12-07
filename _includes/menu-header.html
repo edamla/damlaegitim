@@ -1,26 +1,8 @@
-<!-- Replace menu links here -->
-
-<li class="nav-item">
-  <a class="nav-link" href="{{site.baseurl}}/">Anasayfa</a>
-</li>
-<li class="nav-item">
-  <a class="nav-link" href="{{site.baseurl}}/hakkimizda">Hakkımızda</a>
-</li>
-<li class="nav-item">
-  <a class="nav-link" href="{{site.baseurl}}/urunler">Ürünler</a>
-</li>
-<li class="nav-item">
-  <a class="nav-link" href="{{site.baseurl}}/paketler">Paketler</a>
-</li>
-<li class="nav-item">
-  <a class="nav-link" href="{{site.baseurl}}/kataloglar">Kataloglar</a>
-</li>
-<li class="nav-item">
-  <a class="nav-link" href="{{site.baseurl}}/kitapla-buyuyen-siniflar">Kitapla Büyüyen Sınıflar</a>
-</li>
-<li class="nav-item">
-  <a class="nav-link" href="{{site.baseurl}}/ogretmen">Öğretmen Bilgi Talep Formu</a>
-</li>
-<li class="nav-item">
-  <a class="nav-link" href="{{site.baseurl}}/iletisim">İletişim</a>
-</li> 
+{% comment %} Ana menü. include.variant: "nav" (masaüstü) | "sheet" (mobil panel). Yeni bağlantıyı buraya ekleyin: url|etiket|ikon {% endcomment %}
+{% assign menu_items = "/|Anasayfa|fa-home;/urunler|Ürünler|fa-book;/paketler|Paketler|fa-box-open;/kataloglar|Kataloglar|fa-book-open;/kitapla-buyuyen-siniflar|Kitapla Büyüyen Sınıflar|fa-seedling;/hakkimizda|Hakkımızda|fa-info-circle;/iletisim|İletişim|fa-phone-alt" | split: ";" %}
+{% for item in menu_items %}{% assign parts = item | split: "|" %}{% assign item_prefix = parts[0] | append: "/" %}{% assign item_active = false %}{% if page.url == parts[0] %}{% assign item_active = true %}{% elsif parts[0] != "/" and page.url contains item_prefix %}{% assign item_active = true %}{% endif %}
+{% if include.variant == "sheet" %}
+<a class="sheet__link" href="{{ site.baseurl }}{{ parts[0] }}"{% if item_active %} aria-current="page"{% endif %}><i class="fas {{ parts[2] }}" aria-hidden="true"></i>{{ parts[1] }}</a>
+{% else %}
+<li><a href="{{ site.baseurl }}{{ parts[0] }}"{% if item_active %} aria-current="page"{% endif %}>{{ parts[1] }}</a></li>
+{% endif %}{% endfor %}

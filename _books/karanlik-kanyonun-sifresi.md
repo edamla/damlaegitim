@@ -35,13 +35,13 @@ youtube:
 
 # For adding excerpt add <!--more--> and break the line
 ---
-Sibirya’nın uçsuz bucaksız steplerinde at çobanlığı yapan genç bir adam, kay-
-bettiği sürüsünü ararken kendini gizemli bir sisin içinde bulur. Sis dağıldığında ise
+Sibirya’nın uçsuz bucaksız steplerinde at çobanlığı yapan genç bir adam, kaybettiği
+sürüsünü ararken kendini gizemli bir sisin içinde bulur. Sis dağıldığında ise
 karşısında sırlarla dolu ıssız bir ada belirir! Çok sevdiği atıyla bu adada mahsur
 kalan genç, bir yandan kendi geçmişiyle yüzleşirken diğer yandan adadaki iki
 farklı topluluğun amansız varoluş mücadelesinin tam ortasına düşer.
 Anadolu’dan Sibirya’ya uzanan sürgün hayatların, Çanakkale Savaşı’nda sislerin
-yuttuğu efsanevi Norfolk Alayı ile kesiştiği bu eşsiz roman; tarihi gerçekleri fan-
-tastik bir kurguyla harmanlayarak okuru gizemli bir şifrenin peşinden sürüklüyor.
+yuttuğu efsanevi Norfolk Alayı ile kesiştiği bu eşsiz roman; tarihi gerçekleri fantastik
+bir kurguyla harmanlayarak okuru gizemli bir şifrenin peşinden sürüklüyor.
 
 <!--more-->

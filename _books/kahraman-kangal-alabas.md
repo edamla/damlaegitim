@@ -40,7 +40,7 @@ uğruna çıktığı zorlu ve destansı yolculuk... Sahiplerinin peşinden kilom
 yol katederek İstanbul’un karmaşık ve tehlikeli sokaklarına varan Alabaş, burada
 sadece insanların vefasızlığıyla değil, büyük bir deprem felaketiyle de yüzleşmek
 zorunda kalır.
-Karşılıksız sevginin ve fedakârlığın sınır tanımadığını, bir köpeğin saf ve merha-
-metli dünyasından okurlara sunan unutulmaz bir sadakat öyküsü.
+Karşılıksız sevginin ve fedakârlığın sınır tanımadığını, bir köpeğin saf ve merhametli
+dünyasından okurlara sunan unutulmaz bir sadakat öyküsü.
 
 <!--more-->

@@ -7,39 +7,18 @@ description: "Aradığınız sayfa bulunamadı."
 ---
 
 <section class="error-404" aria-labelledby="error-404-title">
-  <div class="error-404__stage" aria-hidden="true">
-    <div class="error-404__book error-404__book--1"></div>
-    <div class="error-404__book error-404__book--2"></div>
-    <div class="error-404__book error-404__book--3"></div>
-    <div class="error-404__book error-404__book--4"></div>
-    <div class="error-404__book error-404__book--5"></div>
-    <div class="error-404__book error-404__book--6"></div>
-    <div class="error-404__book error-404__book--7"></div>
-  </div>
-
-  <div class="error-404__content">
-    <p class="error-404__code" aria-hidden="true">404</p>
-    <h1 class="error-404__title" id="error-404-title">Sayfa bulunamadı</h1>
-    <p class="error-404__text">Aradığınız sayfa taşınmış, silinmiş veya hiç var olmamış olabilir. Kataloğumuzda arama yaparak devam edebilirsiniz.</p>
-
-    <form class="error-404__search" role="search"
-          onsubmit="return typeof lunr_search === 'function' && lunr_search(document.getElementById('error404-search').value);">
-      <label class="visually-hidden" for="error404-search">Kitap ara</label>
-      <input class="error-404__search-input" id="error404-search" type="search" name="q" placeholder="Kitap veya yazar ara…" autocomplete="off">
-      <button type="submit" class="error-404__search-btn" aria-label="Ara">
-        <i class="fas fa-search" aria-hidden="true"></i>
-      </button>
-    </form>
-    <p class="error-404__hint"><kbd>Ctrl</kbd> + <kbd>K</kbd> kısayolu da kullanılabilir</p>
-
-    <nav class="error-404__nav" aria-label="Hızlı bağlantılar">
-      <a class="error-404__link" href="{{ site.baseurl }}/">Anasayfa</a>
-      <span class="error-404__sep" aria-hidden="true">·</span>
-      <a class="error-404__link" href="{{ site.baseurl }}/urunler">Ürünler</a>
-      <span class="error-404__sep" aria-hidden="true">·</span>
-      <a class="error-404__link" href="{{ site.baseurl }}/paketler">Paketler</a>
-      <span class="error-404__sep" aria-hidden="true">·</span>
-      <a class="error-404__link" href="{{ site.baseurl }}/kataloglar">Kataloglar</a>
-    </nav>
-  </div>
+  <p class="error-404__code" aria-hidden="true">404</p>
+  <h1 id="error-404-title">Sayfa bulunamadı</h1>
+  <p class="text-muted">Aradığınız sayfa taşınmış, silinmiş veya hiç var olmamış olabilir. Kataloğumuzda arama yaparak devam edebilirsiniz.</p>
+  <form class="error-404__search" role="search" onsubmit="return lunr_search(document.getElementById('error404-search').value);">
+    <label class="visually-hidden" for="error404-search">Kitap ara</label>
+    <input class="input" id="error404-search" type="search" name="q" placeholder="Kitap veya yazar ara…" autocomplete="off">
+    <button type="submit" class="btn btn-primary"><i class="fas fa-search" aria-hidden="true"></i>Ara</button>
+  </form>
+  <nav class="error-404__nav" aria-label="Hızlı bağlantılar">
+    <a class="btn btn-outline" href="{{ site.baseurl }}/">Anasayfa</a>
+    <a class="btn btn-outline" href="{{ site.baseurl }}/urunler">Ürünler</a>
+    <a class="btn btn-outline" href="{{ site.baseurl }}/paketler">Paketler</a>
+    <a class="btn btn-outline" href="{{ site.baseurl }}/kataloglar">Kataloglar</a>
+  </nav>
 </section>

@@ -15,9 +15,12 @@
               {% endfor %}
             </p>
             {% endif %}
-            {% if card.anatema and card.anatema.size > 0 %}
+            {% if include.reason and include.reason != "" %}
+            <span class="book-card__theme" title="{{ include.reason }}">{{ include.reason }}</span>
+            {% elsif card.anatema and card.anatema.size > 0 %}
             <span class="book-card__theme">{{ card.anatema | slice: 0, 3 | join: ", " }}</span>
             {% endif %}
         </div>
     </a>
+    {% include list-toggle.html book=card variant="icon" %}
 </article>

@@ -14,16 +14,16 @@ permalink: /llms/ana-sayfalar.txt
 - [Oku360 Okuma Atölyesi]({{ site.url }}{{ site.baseurl }}/oku360): TYMM okuma programı; İlkokul Çocuk Edebiyatı Kataloğu (1–4. sınıf) ve Ortaokul Kataloğu; Hikâye Müfredatı, Öykümatik ve sınıf vitrinleri.
 - [Ölçme ve Değerlendirme]({{ site.url }}{{ site.baseurl }}/olcme-degerlendirme): 4 Boyutlu Ölçme-Değerlendirme Sistemi ve Akıllı Optik Sistemi.
 - [Akıllı Tahta İndirme]({{ site.url }}{{ site.baseurl }}/akillitahta): Eğitim setleri akıllı tahta uygulama indirme; sınıf filtresi, Windows / Pardus / macOS.
-- [Öykümatikle Tanışın]({{ site.url }}{{ site.baseurl }}/oykumatikle-tanisin): Hikâye Ölçme ve Değerlendirme Sistemi (Öykümatik) tanıtımı; 4 katmanlı beceri temelli hikâye müfredatı ve interaktif demo.
+- [Öykümatikle Tanışın]({{ site.url }}{{ site.baseurl }}/oykumatikle-tanisin): Hikâye Ölçme ve Değerlendirme Sistemi (Öykümatik) tanıtımı; 4 katmanlı beceri temelli hikâye müfredatı.
 - [Maarif Modeli]({{ site.url }}{{ site.baseurl }}/maarif-modeli): Eğitim setlerinde kazanım tablosu açıklaması.
 - [TYMM Okuma Atölyesi]({{ site.url }}{{ site.baseurl }}/okumaatolyesi): Maarif Modeli Okuma Atölyesi tanımı, uygulama adımları; Damla okuma listeleri, Hikâye Müfredatı ve Öykümatik bağlantıları.
 - [Okuma Listeleri]({{ site.url }}{{ site.baseurl }}/okuma-listeleri): Sınıf ve tema bazlı hikaye önerileri.
+- [Temalar]({{ site.url }}{{ site.baseurl }}/temalar): Tema ve değere göre hikâye kitapları. Ürünü alan öğretmenlere ayrıca HDS (Hikâye Deneme Sınavı) ve analizli rapor sunulur; bilgi için öğretmen formu doldurulur, ekip iletişime geçer.
 - [Yazarlar]({{ site.url }}{{ site.baseurl }}/yazarlar): Katalog yazarları ve eserleri.
 - [Okul öncesi]({{ site.url }}{{ site.baseurl }}/okul-oncesi): Okul öncesi eğitim setleri ve hikaye kitapları — filtreli katalog.
 - [İlkokul]({{ site.url }}{{ site.baseurl }}/ilkokul): 1–4. sınıf eğitim setleri ve hikaye kitapları — filtreli katalog.
 - [Ortaokul]({{ site.url }}{{ site.baseurl }}/ortaokul): 5–8. sınıf eğitim setleri ve hikaye kitapları — filtreli katalog; sınıf vitrinleri: [5. sınıf]({{ site.url }}{{ site.baseurl }}/siniflar/5-sinif) … [8. sınıf]({{ site.url }}{{ site.baseurl }}/siniflar/8-sinif).
-- [Okul programı teklifi]({{ site.url }}{{ site.baseurl }}/teklif): Müdür / idareci lead formu.
-- [Öğretmen Köşesi]({{ site.url }}{{ site.baseurl }}/ogretmen): Ürün listesi oluşturma ve talep (beta).
+- [Öğretmen Köşesi]({{ site.url }}{{ site.baseurl }}/ogretmen): Ürün listesi oluşturma ve talep.
 - [Hikâye Müfredatı]({{ site.url }}{{ site.baseurl }}/hikaye-mufredati): Kavramsal ve bilişsel süreçlere göre kazanım kodlama yapısı (H, 1K–4K, 1D–4D).
 - [Sıkça Sorulan Sorular]({{ site.url }}{{ site.baseurl }}/sss): Yayınlar, Maarif Modeli uyumu ve sipariş hakkında SSS.
 - [İletişim]({{ site.url }}{{ site.baseurl }}/iletisim): İletişim bilgileri, adres ve harita.

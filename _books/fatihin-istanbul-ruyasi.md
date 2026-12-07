@@ -35,10 +35,10 @@ youtube:
 
 # For adding excerpt add <!--more--> and break the line
 ---
-O, sadece ordulara hükmeden yenilmez bir komutan değil; aynı zamanda çağı-
-nın ötesinde bir vizyona sahip, bilime âşık entelektüel bir dehaydı! Sultan İkinci
-Mehmet, asırlardır aşılamayan o efsanevi surları yıkmak ve Peygamber’in müj-
-desine nail olmak için “imkânsız” denileni başararak gemileri karadan yürüttü. Bir
+O, sadece ordulara hükmeden yenilmez bir komutan değil; aynı zamanda çağının
+ötesinde bir vizyona sahip, bilime âşık entelektüel bir dehaydı! Sultan İkinci
+Mehmet, asırlardır aşılamayan o efsanevi surları yıkmak ve Peygamber’in müjdesine
+nail olmak için “imkânsız” denileni başararak gemileri karadan yürüttü. Bir
 çağı kapatıp yeni bir çağı açan, adaleti ve hoşgörüsüyle tüm cihana örnek olan
 Fatih Sultan Mehmet’in, çocukluğundan İstanbul’un fethine uzanan o muazzam
 rüyasının peşine düşüyoruz.

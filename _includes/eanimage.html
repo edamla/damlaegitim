@@ -4,7 +4,7 @@
   Not: Jekyll include'da class parametresi kullanılamaz (rezerve).
 {% endcomment %}
 {% assign book = include.book | default: book %}
-{% assign ean_value = ean %}
+{% assign ean_value = include.ean | default: ean %}
 {% if ean_value == nil or ean_value == '' %}
   {% if book and book.ean %}
     {% assign ean_value = book.ean %}
@@ -32,9 +32,11 @@
 
 {% unless url_only == true or url_only == 'true' %}
   {% if book_cover_available %}
-    {% assign eanimage_img_class = img_class | default: eanimage_class %}
-    {% assign eanimage_img_only = img_only | default: eanimage_simple %}
-    {% assign eanimage_alt = alt %}
+    {% assign eanimage_img_class = include.img_class | default: eanimage_class %}
+    {% assign eanimage_img_only = include.img_only | default: eanimage_simple %}
+    {% comment %} <source> kullanılmaz: WebKit ön yükleyicisi <picture> içindeki lazy kapakların hepsini indirir {% endcomment %}
+    {% if book_cover_manifest_webp %}{% assign book_cover_src = book_cover_webp %}{% endif %}
+    {% assign eanimage_alt = include.alt %}
     {% if eanimage_alt == nil or eanimage_alt == '' %}
       {% if book and book.title %}
         {% assign eanimage_alt = book.title | append: ' — Damla Okul' %}
@@ -46,24 +48,21 @@
     <img{% if eanimage_img_class %} class="{{ eanimage_img_class }}"{% endif %}
          src="{{ site.baseurl }}/{{ book_cover_src }}"
          alt="{{ eanimage_alt }}"
-         {% if width %}width="{{ width }}" {% endif %}
-         {% if height %}height="{{ height }}" {% endif %}
-         {% if loading %}loading="{{ loading }}" {% endif %}
-         {% if fetchpriority %}fetchpriority="{{ fetchpriority }}" {% endif %}
-         {% if decoding %}decoding="{{ decoding }}" {% endif %}>
+         {% if include.width %}width="{{ include.width }}" {% endif %}
+         {% if include.height %}height="{{ include.height }}" {% endif %}
+         {% if include.loading %}loading="{{ include.loading }}" {% endif %}
+         {% if include.fetchpriority %}fetchpriority="{{ include.fetchpriority }}" {% endif %}
+         {% if include.decoding %}decoding="{{ include.decoding }}" {% endif %}>
     {% else %}
     <picture class="d-block w-100">
-      {% if book_cover_manifest_webp %}
-      <source srcset="{{ site.baseurl }}/{{ book_cover_webp }}" type="image/webp">
-      {% endif %}
       <img class="{% if eanimage_img_class %}{{ eanimage_img_class }} {% endif %}w-100"
            src="{{ site.baseurl }}/{{ book_cover_src }}"
            alt="{{ eanimage_alt }}"
-           {% if width %}width="{{ width }}" {% endif %}
-           {% if height %}height="{{ height }}" {% endif %}
-           {% if loading %}loading="{{ loading }}" {% endif %}
-           {% if fetchpriority %}fetchpriority="{{ fetchpriority }}" {% endif %}
-           {% if decoding %}decoding="{{ decoding }}" {% endif %}>
+           {% if include.width %}width="{{ include.width }}" {% endif %}
+           {% if include.height %}height="{{ include.height }}" {% endif %}
+           {% if include.loading %}loading="{{ include.loading }}" {% endif %}
+           {% if include.fetchpriority %}fetchpriority="{{ include.fetchpriority }}" {% endif %}
+           {% if include.decoding %}decoding="{{ include.decoding }}" {% endif %}>
     </picture>
     {% endif %}
   {% endif %}

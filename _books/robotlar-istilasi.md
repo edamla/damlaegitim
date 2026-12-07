@@ -35,10 +35,10 @@ youtube:
 
 # For adding excerpt add <!--more--> and break the line
 ---
-Hüseyin, Gül ve Göktuğ’un uzay boşluğundaki amansız mücadelesi hız kesme-
-den devam ediyor!
-Zalim İmparator Zirkon komutasındaki yenilmez Robotlar Ordusu, gözünü Dün-
-ya’ya dikerek büyük bir istila başlatır. Dev örümceklerin, insan yiyen bitkilerin ve
+Hüseyin, Gül ve Göktuğ’un uzay boşluğundaki amansız mücadelesi hız kesmeden
+devam ediyor!
+Zalim İmparator Zirkon komutasındaki yenilmez Robotlar Ordusu, gözünü Dünya’ya
+dikerek büyük bir istila başlatır. Dev örümceklerin, insan yiyen bitkilerin ve
 tehlikeli yaratıkların cirit attığı bu ölümcül evrende, kahramanlarımızın tek bir
 umudu vardır: Robotların gizli üssüne sızıp ana bilgisayarı yok etmek.
 Evrenin kaderi, uzayın derinliklerinde kaybolan bu cesur dostların sarsılmaz
