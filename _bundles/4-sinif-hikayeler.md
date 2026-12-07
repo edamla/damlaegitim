@@ -16,4 +16,4 @@ oncelik: 0
 damlaurl: ""
 ---
 
-     4. Sınıflar için hikaye setlerimiz
+4\. Sınıflar için hikaye setlerimiz

@@ -18,4 +18,4 @@ oncelik: 0
 damlaurl: ""
 ---
 
-     2. Sınıflar için hikaye setlerimiz
+2\. Sınıflar için hikaye setlerimiz

@@ -887,3 +887,5 @@
   .oku360-hero__media { width: 11rem; }
   .oku360-hero .oku360-actions { justify-content: center; }
 }
+
+@media (pointer: coarse) { .oku360-pillar__link, .oku360-kademe__catalog-link { display: inline-flex; align-items: center; min-height: 2.5rem; } }

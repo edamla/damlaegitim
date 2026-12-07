@@ -14,4 +14,4 @@ damlaurl: ""
 ---
 
 
-    3. sınıflar için Dil Bilgisi-Paragraf, Çılgın Problem ve Tüm Dersler Soru Bankası eğitim ürünlerini tek bir çatı altında toplayan destek paketi.
+3\. sınıflar için Dil Bilgisi-Paragraf, Çılgın Problem ve Tüm Dersler Soru Bankası eğitim ürünlerini tek bir çatı altında toplayan destek paketi.

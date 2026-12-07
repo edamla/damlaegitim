@@ -135,7 +135,34 @@ export function mountPlanet(el) {
   };
 }
 
-export function mountBooks(el, books) {
+const PER_GENRE = 4;
+
+// Sayfadaki kitap listesinden karışık sırada havuz; yeni eklenen kitap kendiliğinden katılır
+function bookPool(genre) {
+  const pool = Array.from(document.querySelectorAll('.listbooks-home-item[data-genre="' + genre + '"]'), function (item) {
+    const link = item.querySelector('.book-card__link');
+    const img = item.querySelector('img');
+    const title = item.querySelector('.book-card__title');
+    return link && img && title && { title: title.textContent.trim(), url: link.href, cover: img.src };
+  }).filter(Boolean);
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  return pool;
+}
+
+// Kapağın kitabın ön yüzüne gelen bölümü [x, y, en, boy] (0–1, y alttan). Kutu, yelpaze ve küçük görsel: null
+function coverCrop(img) {
+  const ratio = img.width / img.height;
+  if (img.width < 300) return null;
+  if (ratio > 0.6 && ratio < 0.78) return [0, 0, 1, 1];
+  // 400×452 şablonu: kitap hep aynı yerde (75,47 – 327,425), çevresi beyaz
+  if (ratio > 0.875 && ratio < 0.89) return [76 / 400, 1 - 424 / 452, 250 / 400, 376 / 452];
+  return null;
+}
+
+export function mountBooks(el) {
   const stage = makeStage(el, 9);
   const { scene, camera, canvas } = stage;
   camera.position.y = 0.35;
@@ -152,29 +179,52 @@ export function mountBooks(el, books) {
   const paper = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.9 });
   const spine = new THREE.MeshStandardMaterial({ color: GREEN, roughness: 0.6 });
   const shape = new THREE.BoxGeometry(0.98, 1.5, 0.13);
-  const items = books.map(function (book, i) {
+  // Yörüngede bir hikâye, bir eğitim kitabı sırayla durur
+  const pools = { story: bookPool('story'), education: bookPool('education') };
+  const items = [];
+  for (let i = 0; i < PER_GENRE * 2; i++) {
     const face = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.55 });
+    // BoxGeometry yüzleri: sağ (sayfa), sol (sırt), üst, alt, ön (kapak), arka
+    const mesh = new THREE.Mesh(shape, [paper, spine, paper, paper, face, spine]);
+    mesh.visible = false;
+    mesh.userData = { book: null, angle: (i / (PER_GENRE * 2)) * Math.PI * 2, grow: 1 };
+    orbit.add(mesh);
+    items.push(mesh);
+    fill(mesh, face, pools[i % 2 ? 'education' : 'story']);
+  }
+  // Havuzdan sıradaki kitabı dene; kapağı uygun değilse sonrakine geç
+  function fill(mesh, face, pool) {
+    const book = pool.pop();
+    if (!book) return;
     loader.load(book.cover, function (tex) {
+      const crop = coverCrop(tex.image);
+      if (!crop) { tex.dispose(); fill(mesh, face, pool); return; }
+      tex.offset.set(crop[0], crop[1]);
+      tex.repeat.set(crop[2], crop[3]);
       tex.colorSpace = THREE.SRGBColorSpace;
       tex.anisotropy = 4;
       face.map = tex;
       face.needsUpdate = true;
+      mesh.userData.book = book;
+      mesh.visible = true;
       stage.redraw();
-    });
-    // BoxGeometry yüzleri: sağ (sayfa), sol (sırt), üst, alt, ön (kapak), arka
-    const mesh = new THREE.Mesh(shape, [paper, spine, paper, paper, face, spine]);
-    mesh.userData = { book, angle: (i / books.length) * Math.PI * 2, grow: 1 };
-    orbit.add(mesh);
-    return mesh;
-  });
+    }, undefined, function () { fill(mesh, face, pool); });
+  }
 
-  let rx = 2.4, spin = 0, speed = 0.16, velocity = 0, hover = null;
+  let rx = 2.4, size = 1, spin = 0, speed = 0.16, velocity = 0, hover = null;
   let px = 0, py = 0;
   stage.resize = function (w, h) {
     // Dar ekranda yörünge daralır, kamera uzaklaşır: kitaplar kenarda kesilmez
     const wide = w / h;
-    rx = Math.max(1.8, Math.min(2.6, wide * 1.36));
-    camera.position.z = Math.max(6.1, (rx + 0.55) / (Math.tan((camera.fov * Math.PI) / 360) * wide) + 0.9);
+    const tan = Math.tan((camera.fov * Math.PI) / 360) * wide;
+    // Telefon: kamera yaklaşır, gezegen kitapların üstünden görünecek kadar yükselir
+    const phone = wide < 1.7;
+    rx = phone ? 1.6 : Math.min(2.6, wide * 1.36);
+    camera.position.z = phone ? Math.max(4.7, (rx + 0.4) / tan + 0.3) : Math.max(6.1, (rx + 0.55) / tan + 0.9);
+    planet.scale.setScalar(phone ? 0.95 : 1);
+    planet.position.y = phone ? 0.42 : 0;
+    orbit.position.y = phone ? -0.3 : 0;
+    size = phone ? 0.74 : 1;
     ring.scale.set(rx, rx * 0.72, 1);
   };
   stage.update = function (t, dt) {
@@ -189,7 +239,7 @@ export function mountBooks(el, books) {
       m.position.set(Math.sin(a) * rx, Math.sin(t * 0.9 + i * 1.7) * 0.1, Math.cos(a) * rx * 0.72);
       m.rotation.set(-orbit.rotation.x, Math.sin(a) * 0.5 + Math.sin(t * 0.6 + i) * 0.08, Math.sin(t * 0.5 + i * 2) * 0.04);
       m.userData.grow += ((m === hover ? 1.14 : 1) - m.userData.grow) * Math.min(1, dt * 10);
-      m.scale.setScalar(m.userData.grow);
+      m.scale.setScalar(m.userData.grow * size);
     });
     camera.position.x += (px * 0.5 - camera.position.x) * Math.min(1, dt * 3);
     camera.position.y += (0.35 - py * 0.35 - camera.position.y) * Math.min(1, dt * 3);

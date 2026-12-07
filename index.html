@@ -14,10 +14,8 @@ sitemap:
 {% include slider.html %}
 <section class="mission" aria-labelledby="mission-title">
 <h2 class="mission__title" id="mission-title">Öğretmenim, bugün nereye gidiyoruz?</h2>
-{% comment %} 3B kitap sahnesi (space3d.js). Süs niteliğinde: kitaplar aşağıdaki listede de var. Tam yüz (çevresi boş olmayan) kapaklar seçin {% endcomment %}
-{% assign stage_slugs = "cesaret-adasi-1,haftasonu-odevlerim,zamanin-kapilari-1,tum-dersler-sorubankasi3,denizler-kasifi-kraken,pisa-turkce,cesaret-adasi-2,cilgin-problemler3" | split: "," %}
+{% comment %} 3B kitap sahnesi (space3d.js). Süs niteliğinde: her açılışta aşağıdaki listeden rastgele 4 hikâye + 4 eğitim kitabı seçer {% endcomment %}
 <div class="stage3d" data-scene="books" aria-hidden="true">
-<script type="application/json">[{% assign stage_sep = "" %}{% for s in stage_slugs %}{% assign stage_url = "/urunler/" | append: s %}{% for b in site.books %}{% assign b_url = b.url | remove: ".html" %}{% if b_url == stage_url %}{% include ean-cover-resolve.html ean=b.ean %}{% assign stage_cover = ean_cover_src %}{% if ean_cover_manifest_webp %}{% assign stage_cover = ean_cover_webp %}{% endif %}{{ stage_sep }}{"title":{{ b.title | strip | jsonify }},"url":{{ site.baseurl | append: b.url | jsonify }},"cover":{{ site.baseurl | append: "/" | append: stage_cover | jsonify }}}{% assign stage_sep = "," %}{% break %}{% endif %}{% endfor %}{% endfor %}]</script>
 </div>
 <nav class="shortcuts" aria-label="Öğretmenler için kısa yollar">
   <a class="shortcut" href="{{ site.baseurl }}/ogretmen"><i class="fas fa-clipboard-list" aria-hidden="true"></i><span><strong>Okuma listesi hazırla</strong><small>Sınıfına göre seç, talep gönder</small></span></a>

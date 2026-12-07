@@ -17,4 +17,4 @@ oncelik: 0
 damlaurl: ""
 ---
 
-    Nehir Aydın Gökduman'la maceralarla dolu bir dünyaya kapı açmak kim istemez?
+Nehir Aydın Gökduman'la maceralarla dolu bir dünyaya kapı açmak kim istemez?

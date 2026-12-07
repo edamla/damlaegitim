@@ -13,4 +13,4 @@ oncelik: 0
 damlaurl: ""
 ---
      
-     4. sınıflar için Dil Bilgisi-Paragraf, Çılgın Problem ve Tüm Dersler Soru Bankası eğitim ürünlerini tek bir çatı altında toplayan destek paketi.
+4\. sınıflar için Dil Bilgisi-Paragraf, Çılgın Problem ve Tüm Dersler Soru Bankası eğitim ürünlerini tek bir çatı altında toplayan destek paketi.

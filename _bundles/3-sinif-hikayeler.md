@@ -20,4 +20,4 @@ oncelik: 0
 damlaurl: ""
 ---
 
-     3. Sınıflar için hikaye setlerimiz
+3\. Sınıflar için hikaye setlerimiz

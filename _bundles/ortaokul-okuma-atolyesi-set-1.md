@@ -14,4 +14,4 @@ oncelik: 0
 damlaurl: ""
 ---
 
-     Ortaokul Okuma Atölyemiz.
+Ortaokul Okuma Atölyemiz.

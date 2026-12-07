@@ -310,7 +310,7 @@
         sceneObserver.unobserve(entry.target);
         var el = entry.target;
         import(uiSrc.replace(/ui\.js/, 'space3d.js')).then(function (m) {
-          if (el.dataset.scene === 'books') m.mountBooks(el, JSON.parse(el.querySelector('script').textContent));
+          if (el.dataset.scene === 'books') m.mountBooks(el);
           else m.mountPlanet(el);
           (el.closest('.page-header') || el).classList.add('has-3d');
         }).catch(function () { /* WebGL yok ya da dosya inmedi: CSS gezegeni kalır */ });

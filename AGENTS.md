@@ -365,7 +365,7 @@ jQuery, Bootstrap JS ve slider kütüphanesi yoktur. `instagram-carousel.html` k
 | `assets/js/space3d.js` | `mountBooks` (anasayfa, dönen kitaplar), `mountPlanet` (sayfa başlığı) |
 | `ui.js` | Sayfa yüklendikten sonra, sahne görünmeye yaklaşınca `import()` eder |
 
-Anasayfadaki kitaplar `index.html` içindeki `stage_slugs` listesindedir; çevresi boş olmayan, tam yüz kapak seçin. Sayfa başlığı sahnesi ≥768 px’tedir. WebGL yoksa veya veri tasarrufu açıksa CSS gezegeni kalır; "hareketi azalt" açıksa kitap sahnesi sabit durur. Sahne ekranda değilken çizim durur. Sahneye tek başına bilgi ya da bağlantı koymayın: ekran okuyucuya kapalıdır.
+Anasayfa sahnesi her açılışta sayfadaki kitap listesinden rastgele 4 hikâye + 4 eğitim kitabı seçer (`PER_GENRE`); elle liste yoktur. Tam yüz kapaklar ve 400×452 şablonu (beyaz payı kırpılır) kullanılır; kutu, yelpaze ve 300 px'ten dar görseller atlanır (`coverCrop`). Sayfa başlığı sahnesi ≥768 px’tedir. WebGL yoksa veya veri tasarrufu açıksa CSS gezegeni kalır; "hareketi azalt" açıksa kitap sahnesi sabit durur. Sahne ekranda değilken çizim durur. Sahneye tek başına bilgi ya da bağlantı koymayın: ekran okuyucuya kapalıdır.
 
 ---
 
