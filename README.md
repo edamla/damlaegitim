@@ -61,7 +61,7 @@ Yerel geliştirme için aşağıdaki ortam önerilir. Canlı site GitHub Pages �
 | Gereksinim             | Zorunlu | Açıklama                                                                 |
 | ---------------------- | ------- | ------------------------------------------------------------------------ |
 | **Git**                | Evet    | Repoyu klonlamak ve sürüm kontrolü                                       |
-| **Ruby 3.x**           | Evet    | Jekyll ve gem bağımlılıkları (`github-pages` gem — canlı ile aynı sürüm) |
+| **Ruby 3.2+**           | Evet    | Jekyll ve gem bağımlılıkları (`github-pages` gem — canlı ile aynı sürüm) |
 | **Bundler**            | Evet    | `Gemfile` üzerinden gem kurulumu (`install.sh` eksikse kurar)            |
 | **Python 3** + **pip** | Evet    | Font WOFF2 subset (`fonttools`, `brotli` — `install.sh` kurar)           |
 | **Bash**               | Evet    | `install.sh` / `start.sh` ve `scripts/*.sh` için                         |
@@ -76,7 +76,7 @@ Node.js veya npm **gerekmez**.
 | ----------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------- |
 | **Windows 10+**               | Evet      | Geliştirme ortamı hedefi                                                                                                        |
 | **Git for Windows**           | Evet      | [git-scm.com](https://git-scm.com/) — **Git Bash** ile `sh install.sh` / `sh start.sh`                                          |
-| **RubyInstaller**             | Evet      | [rubyinstaller.org](https://rubyinstaller.org/) — Ruby 3.x + **Devkit** (MSYS2) seçin; kurulumdan sonra Git Bash'i yeniden açın |
+| **RubyInstaller**             | Evet      | [rubyinstaller.org](https://rubyinstaller.org/) — Ruby 3.2 veya üstü + **Devkit** (MSYS2) seçin; kurulumdan sonra Git Bash'i yeniden açın |
 | **winget**                    | Önerilen  | Windows App Installer ile gelir; `install.sh` ImageMagick ve libwebp kurulumunda kullanır                                       |
 | **ImageMagick** / **libwebp** | Opsiyonel | Yoksa `install.sh` winget ile kurmayı dener; başarısızsa site jpg/png ile çalışır                                               |
 
@@ -100,7 +100,7 @@ winget install Google.Libwebp
 | Gereksinim   | Zorunlu  | Açıklama                                                       |
 | ------------ | -------- | -------------------------------------------------------------- |
 | **Homebrew** | Önerilen | `install_image_tools.sh` → `brew install imagemagick` / `webp` |
-| **Ruby 3.x** | Evet     | `brew install ruby` veya RubyInstaller benzeri                 |
+| **Ruby 3.2+** | Evet     | `brew install ruby` veya RubyInstaller benzeri                 |
 
 
 

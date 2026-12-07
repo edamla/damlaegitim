@@ -19,7 +19,7 @@ fail() {
 
 # --- Ön koşullar ---
 if ! command -v ruby >/dev/null 2>&1; then
-  fail "Ruby bulunamadı. Windows: https://rubyinstaller.org — Ruby 3.x + Devkit kurun, Git Bash'i yeniden açın."
+  fail "Ruby bulunamadı. Windows: https://rubyinstaller.org — Ruby 3.2 veya üstü + Devkit kurun, Git Bash'i yeniden açın."
 fi
 
 echo "Ruby: $(ruby -version 2>&1 | head -1)"

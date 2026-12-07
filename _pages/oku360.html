@@ -38,7 +38,7 @@ footer_order: 13
 {% endif %}
 {% assign oku_ilkokul_image = 'assets/images/ean/ilkokulkatalogu-2027.jpg' %}
 {% if oku_catalog_ilkokul and oku_catalog_ilkokul.image %}
-  {% assign oku_ilkokul_image = oku_catalog_ilkokul.image %}
+  {% assign oku_ilkokul_image = oku_catalog_ilkokul.image | remove_first: '/' %}
 {% endif %}
 {% assign oku_ilkokul_webp = oku_ilkokul_image | replace: '.jpg', '.webp' | replace: '.jpeg', '.webp' | replace: '.png', '.webp' %}
 
@@ -52,7 +52,7 @@ footer_order: 13
 {% endif %}
 {% assign oku_ortaokul_image = 'assets/images/ean/ortaokul-katalogu.jpg' %}
 {% if oku_catalog_ortaokul and oku_catalog_ortaokul.image %}
-  {% assign oku_ortaokul_image = oku_catalog_ortaokul.image %}
+  {% assign oku_ortaokul_image = oku_catalog_ortaokul.image | remove_first: '/' %}
 {% endif %}
 {% assign oku_ortaokul_webp = oku_ortaokul_image | replace: '.jpg', '.webp' | replace: '.jpeg', '.webp' | replace: '.png', '.webp' %}
 

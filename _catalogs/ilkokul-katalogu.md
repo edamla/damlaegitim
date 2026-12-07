@@ -7,7 +7,7 @@ description: "Damla Okul İlkokul Çocuk Edebiyatı Kataloğu: 1–4. sınıf hi
 publisher: damlapublishing
 
 
-image: assets/images/ean/ilkokulkatalogu-2027.jpg
+image: /assets/images/ean/ilkokulkatalogu-2027.jpg
 
 
 

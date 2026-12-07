@@ -7,7 +7,7 @@ description: "Damla Okul Yazar Etkinlik Rehberi: rehberi çevrim içi sayfalayar
 publisher: damlapublishing
 
 
-image: assets/images/ean/yazar-etkinlik-rehberi.jpg
+image: /assets/images/ean/yazar-etkinlik-rehberi.jpg
 
 
 

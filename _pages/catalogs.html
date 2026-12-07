@@ -12,7 +12,7 @@ permalink: "/kataloglar"
         <div>
             <article class="book-card catalog-card">
                 <a class="book-card__link" href="{{ site.baseurl }}{{ catalog.url }}">
-                    <div class="book-card__media"><img alt="" src="{{ site.baseurl }}/{{ catalog.image }}" loading="lazy" width="300" height="400"></div>
+                    <div class="book-card__media"><img alt="" src="{{ catalog.image | relative_url }}" loading="lazy" width="300" height="400"></div>
                     <div class="book-card__info"><h2 class="book-card__title">{{ catalog.title }}</h2></div>
                 </a>
             </article>
