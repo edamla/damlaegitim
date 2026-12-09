@@ -589,6 +589,7 @@
       return;
     }
     setSubmitting(true);
+    var basvuruId = '';
     var browserMeta = collectBrowserMeta() || 'UA: (tarayici bilgisi alinamadi)';
     fetchPublicIp(2500).then(function(publicIp) {
       var ua = buildUserAgentField(publicIp);
@@ -596,6 +597,7 @@
         ua = (publicIp ? 'IP: ' + publicIp + ' | ' : '') + browserMeta;
       }
       var payload = buildPayload(ua);
+      basvuruId = payload.basvuru_id;
       if (config.recaptchaSiteKey) payload.recaptcha_token = getRecaptchaToken();
       if (!payload.user_agent) payload.user_agent = ua;
       return fetch(config.submitUrl, {
@@ -621,6 +623,12 @@
         return;
       }
       showSuccessView();
+      // Meta Pixel Lead: yalnızca Apps Script'ten ok:true geldikten sonra, her basvuru_id için bir kez
+      var leadKey = 'dmLeadSent:' + basvuruId;
+      if (window.fbq && basvuruId && !sessionStorage.getItem(leadKey)) {
+        sessionStorage.setItem(leadKey, '1');
+        fbq('track', 'Lead', {content_name: 'Ogretmen Cekilis'}, {eventID: basvuruId});
+      }
       localStorage.removeItem(STORAGE_KEY);
     }).catch(function(err) {
       console.log('Gönderim hatası:', err);

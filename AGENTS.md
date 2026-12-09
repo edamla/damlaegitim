@@ -292,6 +292,8 @@ ogretmen_recaptcha_site_key: "…"   # KBS wizard aynı site key’i kullanır
 
 Workspace kurulumu öğretmen formu ile aynıdır; e-tablo + `scripts/kbs-submit.gs` deploy. Sheet: `Basvurular`.
 
+Apps Script `{ ok: true }` dönünce Meta Pixel `Lead` gider (`content_name: 'Ogretmen Cekilis'`, `eventID` = `basvuru_id`; `sessionStorage` → `dmLeadSent:{basvuru_id}` ile her başvuru için bir kez). Hata, geçersiz yanıt veya reCAPTCHA reddinde gitmez.
+
 reCAPTCHA: KBS wizard zaten `ogretmen_recaptcha_site_key` kullanır; KBS Apps Script’teki `RECAPTCHA_SECRET` değeri öğretmen script’indekiyle **aynı gizli anahtar** olmalıdır (site key ile eşleşen çift). Script Properties proje bazlıdır — KBS deploy’unda özelliği yine tanımlayıp öğretmenle aynı secret’ı kopyalayın.
 
 ### Eski Google Form verisini taşıma (`eskidata.xlsx`)
@@ -973,7 +975,7 @@ GitHub Pages **`main`** dalında **GitHub Jekyll build** kullanır (`github-page
 | `script.google.com` | Öğretmen talep formu Apps Script web app (`ogretmen_submit_url`) |
 | `google.com/recaptcha` | Form gönderiminde bot koruması (v2) |
 | Google Analytics | `G-PR1C1WGQB6` (`site.google_analytics`; yalnızca production) |
-| Meta Pixel | `1962659510991811` (`tracking-header.html`; yalnızca production). `/ogretmen` başarılı gönderimde `Lead` |
+| Meta Pixel | `1962659510991811` (`tracking-header.html`; yalnızca production). `/ogretmen` (`Ogretmen Talep`) ve KBS wizard (`Ogretmen Cekilis`) başarılı gönderimde `Lead`; `eventID` = talep/başvuru id |
 | Cloudflare | DNS (şu an proxy kapalı — gri bulut) |
 | edamla/data | Kanonik veri + `export_damla_site` → `damla_site.zip` |
 
