@@ -1137,6 +1137,12 @@ window.owOnRecaptchaReady = function() {
         return;
       }
       showSuccessView();
+      // Meta Pixel Lead: yalnızca Apps Script'ten ok:true geldikten sonra, her talep_id için bir kez
+      var leadKey = 'dmLeadSent:' + (payload && payload.talep_id || '');
+      if (window.fbq && payload && payload.talep_id && !sessionStorage.getItem(leadKey)) {
+        sessionStorage.setItem(leadKey, '1');
+        fbq('track', 'Lead', {content_name: 'Ogretmen Talep'}, {eventID: payload.talep_id});
+      }
       localStorage.removeItem(STORAGE_KEY);
       document.dispatchEvent(new Event('damlaokul:list'));
     }).catch(function(err) {

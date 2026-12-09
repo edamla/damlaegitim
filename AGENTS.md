@@ -234,7 +234,7 @@ Gizli anahtar config’e **yazılmaz** — Apps Script Script Properties → `RE
 
 1. `buildSheetRow()` → JSON (`talep_id`, iletişim, ürünler, `filtre_*`, `recaptcha_token`, `user_agent`, `urunler[]`); `user_agent` gönderimde ipify (~2.5 sn) + tarayıcı meta (KBS ile aynı format: `IP: … | UA: … | Platform: …`)
 2. `POST`, `Content-Type: text/plain;charset=utf-8`
-3. Yanıt `{ ok: true }` → başarı ekranı; `localStorage` temizlenir
+3. Yanıt `{ ok: true }` → başarı ekranı; Meta Pixel `Lead` (`content_name: 'Ogretmen Talep'`, `eventID` = `talep_id`; `sessionStorage` → `dmLeadSent:{talep_id}` ile her talep için bir kez); `localStorage` temizlenir. Hata, geçersiz yanıt veya reCAPTCHA reddinde `Lead` gitmez
 4. Hata → öğretmene genel mesaj; ayrıntı `console.log('Gönderim hatası:', …)`
 
 ### Google Workspace kurulumu
@@ -342,7 +342,7 @@ E-tablo başlık sırası bu listeyle aynı olmalıdır (`user_agent` en sonda).
 | `teacher-guide.html` | "Sınıfta kullanın" hizmetinin tanıtımı (içerik yok) |
 | `popup.html` | Kitap detay popup’ları (Satın Al / Bilgi, İncele iframe, YouTube, HDS); yerel `<dialog>` |
 | `eanimage.html` | Kitap kapağı; WebP varsa doğrudan `<img src>`. `loading`, `width` vb. parametre olarak verilir |
-| `tracking-header.html` / `tracking-footer.html` | Google Analytics |
+| `tracking-header.html` / `tracking-footer.html` | Google Analytics + Meta Pixel (`PageView`; yalnızca production) |
 
 ---
 
@@ -973,6 +973,7 @@ GitHub Pages **`main`** dalında **GitHub Jekyll build** kullanır (`github-page
 | `script.google.com` | Öğretmen talep formu Apps Script web app (`ogretmen_submit_url`) |
 | `google.com/recaptcha` | Form gönderiminde bot koruması (v2) |
 | Google Analytics | `G-PR1C1WGQB6` (`site.google_analytics`; yalnızca production) |
+| Meta Pixel | `1962659510991811` (`tracking-header.html`; yalnızca production). `/ogretmen` başarılı gönderimde `Lead` |
 | Cloudflare | DNS (şu an proxy kapalı — gri bulut) |
 | edamla/data | Kanonik veri + `export_damla_site` → `damla_site.zip` |
 
