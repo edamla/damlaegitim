@@ -16,7 +16,8 @@ oncelik: 9  # 0: En Öncelikli 9: En az öncelikli
 # Spesific Filterable Attributes
 genre: story
 grades: [5, 6, 7, 8]
-
+anatema: [Akademik Düşünme Dünyası, Bilim ve Teknoloji, Doğa ve İnsan, Hak ve Sorumluluklar, Ortak Mirasımız, Evimiz Dünya, Hayatımızdaki Ekonomi, Sesin Dünyası, Maddenin Ayırt Edici Özellikleri]
+degerler: [dürüstlük, adalet, yardımseverlik, merhamet, duyarlılık, dostluk]
 # For adding excerpt add <!--more--> and break the line
 ---
 Sardes’in arka sokaklarında buldukları kapıdan geçen Demir, Alp, Yıldız ve İnci, kendilerini zifiri bir karanlığın içinde buluyor. Meşalelerle aydınlanan yol onları Urartu Devleti’nin başkenti Tuşpa’ya çıkarıyor.

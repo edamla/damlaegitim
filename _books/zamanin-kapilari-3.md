@@ -16,7 +16,8 @@ oncelik: 9  # 0: En Öncelikli 9: En az öncelikli
 # Spesific Filterable Attributes
 genre: story
 grades: [5, 6, 7, 8]
-
+anatema: [Hak ve Sorumluluklar, Hayat Boyu Gelişim, İletişim ve Sosyal İlişkiler, Sanat ve Estetik, Hayatımızdaki Ekonomi, Ortak Mirasımız, Yaşayan Demokrasimiz]
+degerler: [dostluk, çalışkanlık, saygı, dürüstlük, temizlik, sorumluluk]
 # For adding excerpt add <!--more--> and break the line
 ---
 Hattuşaş ve Gordion’un ardından yeni bir kapıdan geçen Demir, Alp, Yıldız ve İnci, bu kez Lidya’nın başkenti Sardes’te. Tılsımın iki parçası bir araya gelmedikçe kapının nereye ve hangi zamana açılacağını kimse bilemiyor.

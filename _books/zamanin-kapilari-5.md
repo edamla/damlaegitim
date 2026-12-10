@@ -16,7 +16,8 @@ oncelik: 9  # 0: En Öncelikli 9: En az öncelikli
 # Spesific Filterable Attributes
 genre: story
 grades: [5, 6, 7, 8]
-
+anatema: [Akademik Düşünme Dünyası, Hayat Boyu Gelişim, Bilim ve Teknoloji, Sanat ve Estetik, Ortak Mirasımız, Yaşayan Demokrasimiz, Hayatımızdaki Ekonomi, Evimiz Dünya, Sesin Dünyası, Maddenin Doğasına Yolculuk, Vücudumuzdaki Sistemler]
+degerler: [saygı, çalışkanlık, mütevazılık, dostluk, sorumluluk]
 # For adding excerpt add <!--more--> and break the line
 ---
 Hattuşaş, Gordion, Sardes ve Tuşpa’dan sonra Demir, Alp, Yıldız ve İnci bu kez sallanan, küçük, ahşap bir odada buluyor kendini: Bir gemideler!

@@ -180,6 +180,8 @@ assets:
   - assets/images/ean/9786254114281.webp
   - assets/images/ean/9786254114540.webp
   - assets/images/ean/9786254115004.webp
+  - assets/images/ean/9786254115011.webp
+  - assets/images/ean/9786254115028.webp
   - assets/images/ean/9786254115042.webp
   - assets/images/ean/9786254115059.webp
   - assets/images/ean/9786254115066.webp
@@ -252,13 +254,14 @@ assets:
   - assets/images/ean/nisan-tatilim.webp
   - assets/images/ean/nur.webp
   - assets/images/ean/okul-oncesi-2025.webp
+  - assets/images/ean/oo-kis-tatili-seti.webp
   - assets/images/ean/ortaokul-atolye-1.webp
   - assets/images/ean/ortaokul-atolye-2.webp
   - assets/images/ean/ortaokul-katalogu.webp
+  - assets/images/ean/parag-dilbil.webp
   - assets/images/ean/parag-dilbil2.webp
   - assets/images/ean/parag-dilbil3.webp
   - assets/images/ean/parag-dilbil4.webp
-  - assets/images/ean/parag-dilbil.webp
   - assets/images/ean/penceredeki.webp
   - assets/images/ean/pudino-yaz-tatili.webp
   - assets/images/ean/sevimli-cana.webp
@@ -277,33 +280,33 @@ assets:
   - assets/images/ean/yaz-tatil-3ve4sınıf.webp
   - assets/images/ean/yaz-tatil-4sınıf.webp
   - assets/images/ean/yeni-nesil-kral-deneme.webp
-  - assets/images/slides/1m.webp
   - assets/images/slides/1.webp
-  - assets/images/slides/2m.webp
+  - assets/images/slides/1m.webp
   - assets/images/slides/2.webp
-  - assets/images/slides/3m.webp
+  - assets/images/slides/2m.webp
   - assets/images/slides/3.webp
-  - assets/images/slides/4m.webp
+  - assets/images/slides/3m.webp
   - assets/images/slides/4.webp
-  - assets/images/slides/5m.webp
+  - assets/images/slides/4m.webp
   - assets/images/slides/5.webp
-  - assets/images/slides/6m.webp
+  - assets/images/slides/5m.webp
   - assets/images/slides/6.webp
-  - assets/images/slides/7m.webp
+  - assets/images/slides/6m.webp
   - assets/images/slides/7.webp
-  - assets/images/slides/8m.webp
+  - assets/images/slides/7m.webp
   - assets/images/slides/8.webp
+  - assets/images/slides/8m.webp
   - assets/images/damla-okul.webp
   - assets/images/damlayayinevi-1974.webp
   - assets/images/damlayayinevi-1990.webp
   - assets/images/damlayayinevi-1997.webp
   - assets/images/e-damla-2012.webp
-  - assets/images/gencdamla2.webp
   - assets/images/genc-damla.webp
+  - assets/images/gencdamla2.webp
   - assets/images/hikaye-mufredati.webp
   - assets/images/humayun-yayinlari.webp
-  - assets/images/logo-bw.webp
   - assets/images/logo.webp
+  - assets/images/logo-bw.webp
   - assets/images/mihrabad-yayinlari.webp
   - assets/images/oykumatikle-tanisin.webp
   - assets/images/oykumatik-surecleri.webp

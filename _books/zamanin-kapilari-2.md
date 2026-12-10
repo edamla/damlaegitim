@@ -16,7 +16,8 @@ oncelik: 9  # 0: En Öncelikli 9: En az öncelikli
 # Spesific Filterable Attributes
 genre: story
 grades: [5, 6, 7, 8]
-
+anatema: [Hak ve Sorumluluklar, Sanat ve Estetik, Farklı Dünyalar, İletişim ve Sosyal İlişkiler, Yaşayan Demokrasimiz, Ortak Mirasımız, Hayatımızdaki Ekonomi]
+degerler: [adalet, dürüstlük, çalışkanlık, estetik, aile bütünlüğü, mütevazılık]
 # For adding excerpt add <!--more--> and break the line
 ---
 Hattuşaş’tan ayrılan Demir, Alp, Yıldız ve İnci, geçtikleri kapının onları İstanbul’a götüreceğini umuyordu. Oysa bu kez Frigya’nın başkenti Gordion’dalar!
