@@ -15,7 +15,7 @@ eans:
   - 9786254115103
   
 ## grades: [0]
-oncelik: 0
+oncelik: 9
 damlaurl: ""
 ---
 

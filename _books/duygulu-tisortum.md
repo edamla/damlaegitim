@@ -12,7 +12,7 @@ size: "22x24 cm"
 publish-number: ""
 cover: "Kuşe"
 examlink: ""
-preview_link: "https://cdn.e-damla.com.tr/PUBLIC/ornek-sayfalar/9786254115028/index.html"
+preview_link: "https://e-damla.ams3.cdn.digitaloceanspaces.com/PUBLIC/ornek-sayfalar/9786254115028/index.html"
 damlaurl: ""
 authors: ["Nehir Aydın Gökduman"]
 #illustrators: ["Ramila Aliyeva"]

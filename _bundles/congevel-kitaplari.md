@@ -14,7 +14,7 @@ eans:
 
   
 ## grades: [0]
-oncelik: 0
+oncelik: 9
 damlaurl: ""
 ---
 

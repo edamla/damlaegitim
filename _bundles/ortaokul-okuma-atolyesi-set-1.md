@@ -10,7 +10,7 @@ eans:
   - 9786053830498
 
 ## grades: [5]
-oncelik: 0
+oncelik: 9
 damlaurl: ""
 ---
 

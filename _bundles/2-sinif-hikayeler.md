@@ -14,7 +14,7 @@ eans:
   - 8697911224391
 
 ## grades: [2]
-oncelik: 0
+oncelik: 9
 damlaurl: ""
 ---
 
