@@ -16,9 +16,13 @@ oncelik: 9  # 0: En Öncelikli 9: En az öncelikli
 
 # Spesific Filterable Attributes
 genre: story
-grades: [5, 6, 7, 8]
-anatema: [Lider Ruhlar, Bilim ve Teknoloji, İletişim ve Sosyal İlişkiler, Hak ve Sorumluluklar, Evimiz Dünya, Hayatımızdaki Ekonomi, Teknoloji ve Sosyal Bilimler, Işığın Kırılması ve Mercekler, Sürdürülebilir Yaşam ve Geri Dönüşüm]
-degerler: [ dürüstlük, dostluk, sorumluluk, çalışkanlık, yardımseverlik]
+grades: [6, 7, 8]
+tags: [Ada Macerası, Kaçakçılar, Pazarlık, Takım Ruhu, Haberleşme, Sürpriz Son]
+degerler: [Dürüstlük, Dostluk, Sorumluluk, Çalışkanlık, Yardımseverlik]
+anatema: [Macera, Gizem]
+egilimler: [Güven, Sorumluluk, Azim ve Kararlılık, Muhakeme, Sistematiklik, Girişkenlik]
+beceriler: [İş Birliği Becerisi, İletişim Becerisi, Problem Çözme Becerisi, Karar Verme Becerisi, Esneklik Becerisi, Sorumlu Karar Verme Becerisi]
+unite: [Lider Ruhlar, Bilim ve Teknoloji, İletişim ve Sosyal İlişkiler, Hak ve Sorumluluklar]
 # For adding excerpt add <!--more--> and break the line
 ---
 Uçakları denize düşen sekiz öğrenci, sığındıkları adada yaşam mücadelesini sürdürüyor. Enkazdan kurtardıkları yaralı hava korsanı Loka’nın hikâyesini öğrendikten sonra aralarındaki buzlar da erimeye başlıyor.

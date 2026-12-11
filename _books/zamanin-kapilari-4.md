@@ -16,8 +16,12 @@ oncelik: 9  # 0: En Öncelikli 9: En az öncelikli
 # Spesific Filterable Attributes
 genre: story
 grades: [5, 6, 7, 8]
-anatema: [Akademik Düşünme Dünyası, Bilim ve Teknoloji, Doğa ve İnsan, Hak ve Sorumluluklar, Ortak Mirasımız, Evimiz Dünya, Hayatımızdaki Ekonomi, Sesin Dünyası, Maddenin Ayırt Edici Özellikleri]
-degerler: [dürüstlük, adalet, yardımseverlik, merhamet, duyarlılık, dostluk]
+tags: [Zaman Yolculuğu, Urartu, Batıl İnanç, Sahtekârlık, Madencilik, Kayıp Çocuk]
+degerler: [Dürüstlük, Adalet, Yardımseverlik, Merhamet, Duyarlılık, Dostluk]
+anatema: [Gizem, Macera, Merak ve Keşif]
+egilimler: [Şüphe Duyma, Gerçeği Arama, Eleştirel Bakma, Analitiklik, Empati, Soru Sorma]
+beceriler: [Eleştirel Düşünme Becerisi, Sorgulama Becerisi, Gözlemleme Becerisi, Çıkarım Yapma Becerisi, Problem Çözme Becerisi, İş Birliği Becerisi]
+unite: [Akademik Düşünme Dünyası, Bilim ve Teknoloji, Doğa ve İnsan, Hak ve Sorumluluklar]
 # For adding excerpt add <!--more--> and break the line
 ---
 Sardes’in arka sokaklarında buldukları kapıdan geçen Demir, Alp, Yıldız ve İnci, kendilerini zifiri bir karanlığın içinde buluyor. Meşalelerle aydınlanan yol onları Urartu Devleti’nin başkenti Tuşpa’ya çıkarıyor.

@@ -16,8 +16,12 @@ oncelik: 9  # 0: En Öncelikli 9: En az öncelikli
 # Spesific Filterable Attributes
 genre: story
 grades: [5, 6, 7, 8]
-anatema: [Hak ve Sorumluluklar, Hayat Boyu Gelişim, İletişim ve Sosyal İlişkiler, Sanat ve Estetik, Hayatımızdaki Ekonomi, Ortak Mirasımız, Yaşayan Demokrasimiz]
-degerler: [dostluk, çalışkanlık, saygı, dürüstlük, temizlik, sorumluluk]
+tags: [Zaman Yolculuğu, Lidya, Usta-Çırak, Rekabet, Barışma, Telif Hakkı]
+degerler: [ Dostluk, Çalışkanlık, Saygı, Dürüstlük, Temizlik, Sorumluluk]
+anatema: [Gizem, Macera]
+egilimler: [Empati, Sorumluluk, Azim ve Kararlılık, Açık Fikirlilik, Yaratıcılık, Güven]
+beceriler: [İletişim Becerisi, Sosyal Farkındalık Becerisi, Esneklik Becerisi, Çelişki Giderme Becerisi, İş Birliği Becerisi, Kendine Uyarlama (Öz Yansıtma Becerisi)]
+unite: [Hak ve Sorumluluklar, Hayat Boyu Gelişim, İletişim ve Sosyal İlişkiler, Sanat ve Estetik]
 # For adding excerpt add <!--more--> and break the line
 ---
 Hattuşaş ve Gordion’un ardından yeni bir kapıdan geçen Demir, Alp, Yıldız ve İnci, bu kez Lidya’nın başkenti Sardes’te. Tılsımın iki parçası bir araya gelmedikçe kapının nereye ve hangi zamana açılacağını kimse bilemiyor.

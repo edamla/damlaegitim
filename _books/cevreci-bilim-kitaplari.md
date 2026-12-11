@@ -14,8 +14,8 @@ cover: "Karton Kapak"
 examlink: ""
 preview_link: "https://e-damla.ams3.digitaloceanspaces.com/PUBLIC/ornek-sayfalar/9786053830849/index.html"
 damlaurl: ""
-paper: "2. Hamur"
-authors: ["RICHA SHARMA"]
+paper: "Kuşe"
+authors: ["TRIPTI NAINWAL,VIJITA MUKHERJMEE"]
 oncelik: 9  # 0: En Öncelikli 9: En az öncelikli
 
 # Spesific Filterable Attributes
@@ -35,6 +35,11 @@ youtube:
 
 # For adding excerpt add <!--more--> and break the line
 ---
-Uzman bilim insanları tarafından denetlenen içeriği, zor konuları bize kolayca anlatan basit dili, renkli grafik ve çizimleri ve eğlenceli deney sayfaları ile çocuklar bu kitapları ellerinden bırakamayacaklar. YEŞİL DÂHİ İLE DOĞAYI KEŞFETMEYE HAZIR MISINIZ? • Biricik dünyamızı nasıl koruyabiliriz? • Depremler nasıl olur? • Ozon nasıl deliniyor? • Dünyanın en küçük canlısı nasıl bir şey? • Yenilenebilir enerji ne demek? • Dinozorlar nasıl ortadan kayboldu? • Canlılar yaşamak için birbirine mi bağlı? • Bir pet şişe ne kadar süre çöplükte kalabilir? Bu harika resim ve grafiklerle süslü, bilgi ve eğlence dolu kitaplarda bunlar gibi daha pek çok sorunun cevabını bulacaksınız. "Yeşil Dâhi" hem bize doğayı tanıtıyor hem de onu nasıl koruyabileceğimizi öğretiyor. HAYDİ KEŞFETMEYE!.. TEMALAR: • Çevre ve Doğa Bilim Ansiklopedisi, Geri Dönüşüm, Doğal Afetler, Mikroplar, Ekosistem, Yenilebilir Enerji, Hava Kirliliği KAZANIMLAR: • Doğayı Tanıma, Çevre Bilinci Oluşturma, Doğal Afetler, Yanardağlar, Çığlar, Depremler, Geri Dönüşüm, Katı Atık, Sıvı Atık, Atık Yönetimi ETİKETLER: • Mikroplar, Bakteriler, Virüsler, Mantarlar, Yenilebilir Enerji, Güneş Enerjisi, Rüzgâr Enerjisi, Ekosistem, Biyomlar, Enerji Piramidi, Hava Kirliliği, Duman, Pis Sis, Seralar, Gazlar, Ozon, Asit Yağmuru Setin İçerdiği Kitaplar: 1- Geri Dönüşüm 2- Doğal Afetler 3- Mikroplar 4- Ekosistem 5- Yenilebilir Enerji 6- Hava Kirliliği
+Çevreci Bilim Kitapları ile çocuklar hem çevrelerini, dünyayı ve evreni daha yakından tanıyacaklar, hem de onu nasıl kirlettiğimizi nasıl bozduğumuzu ve bunu önlemenin yollarını öğrenecekler. 8 yaşındaki birine "Küresel Isınma" veya "Toprağın Önemi” nasıl anlatılır? Bu kitapların, konuları yüzlerce şekil ve grafikle nasıl kıvraklıkla anlattıklarına şaşıp kalacaksınız! Geleceğin çevreci nesillerine Damla Yayınevi'nden çok okunacak, çok konuşulacak, mükemmel kitaplar... 
+1- Dünya Mavi Mucize
+2- Güneş Muhteşem Ateş Topu 
+3- Rüzgâr Yerinde Duramayan Hava!
+4- Su Hayat veren Şırıltı 
+5- Toprak Yeryüzünün Hazinesi 6- Uzay Muhteşem Kâinat
 
 <!--more-->

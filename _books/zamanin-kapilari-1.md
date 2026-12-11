@@ -16,8 +16,12 @@ oncelik: 9  # 0: En Öncelikli 9: En az öncelikli
 # Spesific Filterable Attributes
 genre: story
 grades: [5, 6, 7, 8]
-anatema: [Lider Ruhlar, Bilim ve Teknoloji, İletişim ve Sosyal İlişkiler, Hak ve Sorumluluklar, Evimiz Dünya, Hayatımızdaki Ekonomi, Teknoloji ve Sosyal Bilimler, Işığın Kırılması ve Mercekler, Sürdürülebilir Yaşam ve Geri Dönüşüm]
-degerler: [ adalet, dostluk, yardımseverlik, aile bütünlüğü, saygı]
+tags: [Zaman Yolculuğu, Hititler, Robot Köpek, Saray Entrikası, Arkeoloji, Akıl Oyunları]
+degerler: [Adalet, Dostluk, Yardımseverlik, Aile Bütünlüğü, Saygı, Merhamet]
+anatema: [Macera, Merak ve Keşif]
+egilimler: [Merak, Empati, Açık Fikirlilik, Yaratıcılık, Girişkenlik, Muhakeme]
+beceriler: [İletişim Becerisi, Sosyal Farkındalık Becerisi, İş Birliği Becerisi, Uyum Becerisi, Problem Çözme Becerisi, Çıkarım Yapma Becerisi]
+unite: [Farklı Dünyalar, Bilim ve Teknoloji, İletişim ve Sosyal İlişkiler, Akademik Düşünme Dünyası]
 # For adding excerpt add <!--more--> and break the line
 ---
 Demir, Alp, Yıldız ve İnci, aynı mahallede oturan ve aynı okula giden dört yakın arkadaş. Yaz tatilinin ilk gününde tanıştıkları yaşlı bir adam ve köpeği, tatil planlarını bütünüyle değiştiriyor. Çünkü adı Diyez olan bu köpek konuşabiliyor, tasmasında da mistik güçleri olan bir tılsımın parçasını taşıyor.

@@ -14,7 +14,7 @@ cover: "Kuşe"
 examlink: ""
 preview_link: "https://e-damla.ams3.cdn.digitaloceanspaces.com/PUBLIC/ornek-sayfalar/9786254115028/index.html"
 damlaurl: ""
-authors: ["Nehir Aydın Gökduman"]
+authors: ["Nida Belma Kesimli"]
 #illustrators: ["Ramila Aliyeva"]
 oncelik: 9  # 0: En Öncelikli 9: En az öncelikli
 
@@ -35,6 +35,6 @@ youtube:
 
 # For adding excerpt add <!--more--> and break the line
 ---
-İyilik Heryerde serisi inceleme linki.
+Hey çocuklar, “Duygulu Tişörtüm” kitabının kahramanı Empa’yla tanışın! Üretildiği dikiş atölyesinden başlayan DUYGULARINI KEŞFETME YOLCULUĞUNDA ona eşlik etmeye ne dersiniz? Kahramanımız, mağazadan Doruk’un doğum günü partisine, mevsimden mevsime, kardeş evinden temizlik bezi dolabına sürekli yer değiştiriyor. En sonunda çöp tenekesine kadar uzanan yaşamında birçok duyguyla tanışıyor. Edindiği dostluklar, paylaştığı hisler, biriktirdiği anılar ona çok şey öğretiyor. Empa eskimeye direnen ama geçirdiği değişime uyum sağlayan bir karakter olarak bize şu şarkıyı söylüyor: “Sanma sadece bir tişörtüm Duygularım benim özüm Severim, gülerim, ağlarım Herkes gibi ben de yaşarım Zaman geçer ben coşarım
 
 <!--more-->
