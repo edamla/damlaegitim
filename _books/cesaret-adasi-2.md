@@ -8,9 +8,13 @@ categories: [Hikaye, Ortaokul]
 # Standart Book Attributes
 ean: 9786254116650
 languages: [Türkçe]
-publish-number: "3323"
+page: "224"
+size: "13,5x21 cm"
+#cover: "Karton Kapak"
+publish-number: "3323/085"
 preview_link: "https://daml.co/cesaret-adasi-2"
-damlaurl: ""
+damlaurl: "https://www.damlayayinevi.com.tr/cesaret-adasi-2-ziyaretciler"
+paper: "Kitap Kağıdı"
 authors: ["Kerim Fatih Cöngevel"]
 oncelik: 9  # 0: En Öncelikli 9: En az öncelikli
 

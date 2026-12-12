@@ -8,9 +8,13 @@ categories: [Hikaye, Ortaokul]
 # Standart Book Attributes
 ean: 9786254116643
 languages: [Türkçe]
-publish-number: "3322"
+page: "272"
+size: "13,5x21 cm"
+#cover: "Karton Kapak"
+publish-number: "3322/084"
 preview_link: "https://daml.co/cesaret-adasi-1"
-damlaurl: ""
+damlaurl: "https://www.damlayayinevi.com.tr/cesaret-adasi-1-kazazedeler"
+paper: "Kitap Kağıdı"
 authors: ["Kerim Fatih Cöngevel"]
 oncelik: 9  # 0: En Öncelikli 9: En az öncelikli
 

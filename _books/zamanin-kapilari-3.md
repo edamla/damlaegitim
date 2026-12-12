@@ -7,9 +7,13 @@ categories: [Hikaye, Ortaokul]
 # Standart Book Attributes
 ean: 9786254116612
 languages: [Türkçe]
-publish-number: "3326"
+page: "160"
+size: "13,5x21 cm"
+#cover: "Karton Kapak"
+publish-number: "3326/088"
 preview_link: "https://daml.co/zamanin-kapilari-3"
-damlaurl: ""
+damlaurl: "https://www.damlayayinevi.com.tr/zamanin-kapilari-3-sardes"
+paper: "Kitap Kağıdı"
 authors: ["Kerim Fatih Cöngevel"]
 oncelik: 9  # 0: En Öncelikli 9: En az öncelikli
 
@@ -24,8 +28,12 @@ beceriler: [İletişim Becerisi, Sosyal Farkındalık Becerisi, Esneklik Beceris
 unite: [Hak ve Sorumluluklar, Hayat Boyu Gelişim, İletişim ve Sosyal İlişkiler, Sanat ve Estetik]
 # For adding excerpt add <!--more--> and break the line
 ---
-Hattuşaş ve Gordion’un ardından yeni bir kapıdan geçen Demir, Alp, Yıldız ve İnci, bu kez Lidya’nın başkenti Sardes’te. Tılsımın iki parçası bir araya gelmedikçe kapının nereye ve hangi zamana açılacağını kimse bilemiyor.
+Gordion’daki maceralarını geride bırakan Demir, Alp, Yıldız ve İnci bu kez evlerine dönebileceklerini umut ederler. Ancak zamanın kapıları onları yine bambaşka bir döneme götürür. Yeni durakları Lidyalıların başkenti Sardes’tir!
 
-Çıraklık günleri, gizli bir buluşma ve tuhaf bir müşteri… Dört arkadaş ve konuşan köpek Diyez, Gustav Arbalet’e yakalanmadan günümüz İstanbul’una açılan kapıyı bulabilecek mi?
+Paranın ilk kez kullanılmaya başlandığı bu zengin şehirde dört arkadaş kendilerini hiç beklemedikleri bir durumun içinde bulur. İki ayrı gruba ayrılmış ve yıllardır birbirine rakip olan iki ünlü kozmetik ustasının çırakları olmuşlardır. Üstelik ustalar arasındaki bitmek bilmeyen rekabet yüzünden birlikte hareket etmeleri bile başlı başına bir sorun hâline gelmiştir. 
+
+Birbirinden komik yanlış anlaşılmalar, gizli buluşmalar, tiyatrocu gençlerin esrarengiz planları ve çözülmeyi bekleyen sırlar… Dört arkadaş bir yandan bütün bu karmaşanın içinden sıyrılmaya çalışırken diğer yandan onları evlerine götürecek gizemli kapının izini sürer. Fakat peşlerindeki acımasız düşman da onları bulmaya kararlıdır! Peki dört arkadaş hem bu karmaşık oyunun içinden çıkmayı hem de yeni bir zaman kapısı bulmayı başarabilecek midir? 
+
+Zamanın Kapıları serisiyle tarihin farklı dönemlerinde gizem, mizah ve heyecan dolu bir yolculuğa hazır olun! Her kapı başka bir zamana, her zaman başka bir maceraya açılır!
 
 <!--more-->

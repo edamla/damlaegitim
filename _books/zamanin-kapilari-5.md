@@ -7,9 +7,14 @@ categories: [Hikaye, Ortaokul]
 # Standart Book Attributes
 ean: 9786254116636
 languages: [Türkçe]
-publish-number: "3328"
+publish-number: "3327/089"
+page: "152"
+size: "13,5x21 cm"
+#cover: "Karton Kapak"
+publish-number: "3328/090"
 preview_link: "https://daml.co/zamanin-kapilari-5"
-damlaurl: ""
+damlaurl: "https://www.damlayayinevi.com.tr/zamanin-kapilari-5-milet"
+paper: "Kitap Kağıdı"
 authors: ["Kerim Fatih Cöngevel"]
 oncelik: 9  # 0: En Öncelikli 9: En az öncelikli
 
